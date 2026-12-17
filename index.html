@@ -247,6 +247,26 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
  .board{height:150px!important;}
 }
 </style>
+
+<style id="mobile-v42-piano-layout">
+/* V42: geometría tipo piano. Teclas naturales uniformes y cromáticas uniformes superpuestas. */
+@media(pointer:coarse) and (max-width:1366px){
+ .keys-viewport{overflow-x:auto!important;overflow-y:hidden!important;}
+ .board{height:176px!important;width:max(100%,1080px)!important;margin:0!important;}
+ .natural-row,.accidental-row{top:0!important;bottom:0!important;left:0!important;right:auto!important;grid-template-columns:repeat(15,68px)!important;gap:0!important;align-items:start!important;}
+ .natural-row{z-index:1!important;}
+ .accidental-row{z-index:3!important;pointer-events:none!important;}
+ .key.natural{height:164px!important;width:68px!important;min-height:164px!important;max-height:164px!important;align-self:start!important;transform:none!important;border-radius:9px 9px 12px 12px!important;}
+ .key.acc{height:88px!important;min-height:88px!important;max-height:88px!important;width:46px!important;align-self:start!important;justify-self:center!important;transform:none!important;top:0!important;position:relative!important;border-radius:0 0 9px 9px!important;z-index:4!important;}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,.key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(3px)!important;}
+ .key .note{font-size:11px!important}.key .oct{font-size:9px!important;margin-top:2px!important;}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ .board{height:156px!important;}
+ .key.natural{height:146px!important;min-height:146px!important;max-height:146px!important;}
+ .key.acc{height:78px!important;min-height:78px!important;max-height:78px!important;}
+}
+</style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
     <div class="orientation-icon" aria-hidden="true">↻</div>
