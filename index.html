@@ -352,7 +352,7 @@ function schedulePlaybackFrom(position){
    const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
    const button=isMetal?matchingKey(ev.note):null;
    const beginsNow=ev.start<=position;
-   scheduled.push({time:Math.max(0,ev.start-position)/tempoRate,priority:1,type:'on',ev,index,token,button,remaining:(end-Math.max(position,ev.start))});
+   scheduled.push({time:Math.max(0,ev.start-position)/tempoRate,priority:1,type:'on',ev,index,token,button,remaining:(end-Math.max(position,ev.start)),resumed:ev.start<=position});
    scheduled.push({time:(end-position)/tempoRate,priority:0,type:'off',ev,index,token,button});
  });
  scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
@@ -375,7 +375,8 @@ function schedulePlaybackFrom(position){
    },item.time*1000);
    midiTimers.push(timer);
  });
- const last=Math.max(...midiEvents.map(e=>e.start+e.duration));
+ const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
+ const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
  midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+220);
 }
 function pauseMidiPlayback(){
