@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v32-rail-position';
+const CACHE = 'metalofono-preview-v33-mobile-reference-one';
 const FILES = [
   './',
   './index.html',
