@@ -1,8 +1,6 @@
 (() => {
   const app=document.getElementById('instrumentApp');
   const panel=document.getElementById('notationPanel');
-  const fileInput=document.getElementById('musicXmlFile');
-  const loadButton=document.getElementById('loadMusicXml');
   const toggleButton=document.getElementById('notationToggle');
   const viewport=document.getElementById('notationViewport');
   const scoreHost=document.getElementById('notationScore');
@@ -114,8 +112,8 @@
       status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
     }
   }
-  loadButton.addEventListener('click',()=>fileInput.click());
-  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];fileInput.value='';loadScore(file);});
+  window.openMusicXmlFile=loadScore;
+  window.hideMusicXmlScore=()=>{scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}status.textContent='Archivo MIDI cargado. La partitura no se muestra para este formato.';};
   toggleButton.addEventListener('click',()=>{
     if(!scoreReady)return;
     const visible=panel.classList.toggle('ready');
@@ -135,6 +133,6 @@
   window.addEventListener('metalofono:channel',refreshChannel);
   window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
   window.addEventListener('metalofono:play-start',()=>{lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));lastHighlightedNotes=[];if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
-  window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
+  window.addEventListener('pageshow',()=>{midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo cargado';});
   refreshChannel();
 })();
