@@ -119,22 +119,24 @@ export async function initSoundFont() {
   return initPromise;
 }
 
-export async function noteOn(channel, note, velocity, program = 0) {
+export async function noteOn(channel, note, velocity, program = 0, scheduledTime) {
   const engine = await initSoundFont();
   if (context.state === "suspended") await context.resume();
+  const eventOptions = Number.isFinite(scheduledTime) ? { time: scheduledTime } : undefined;
   if (channel !== 9) {
     const previous = channelPrograms.get(channel);
     if (previous !== program) {
-      engine.programChange(channel, program);
+      engine.programChange(channel, program, eventOptions);
       channelPrograms.set(channel, program);
     }
   }
-  engine.noteOn(channel, note, Math.max(1, Math.min(127, velocity)));
+  engine.noteOn(channel, note, Math.max(1, Math.min(127, velocity)), eventOptions);
 }
 
-export async function noteOff(channel, note) {
+export async function noteOff(channel, note, scheduledTime) {
   if (!synth) return;
-  synth.noteOff(channel, note);
+  const eventOptions = Number.isFinite(scheduledTime) ? { time: scheduledTime } : undefined;
+  synth.noteOff(channel, note, eventOptions);
 }
 
 export async function stopAll() {
@@ -148,13 +150,14 @@ export async function setVolume(value) {
 }
 
 window.midiSoundfontInit = initSoundFont;
-window.sfNoteOn = (channel, note, velocity, program) => noteOn(channel, note, velocity, program).catch(error => {
+window.sfNoteOn = (channel, note, velocity, program, scheduledTime) => noteOn(channel, note, velocity, program, scheduledTime).catch(error => {
   console.error("SoundFont Note On:", error);
   const status = document.getElementById("status");
   if (status) status.textContent = "Error de audio: " + error.message;
   throw error;
 });
-window.sfNoteOff = (channel, note, generation) => noteOff(channel, note, generation);
+window.sfNoteOff = (channel, note, scheduledTime) => noteOff(channel, note, scheduledTime);
+window.sfGetCurrentTime = () => synth?.currentTime ?? context?.currentTime ?? 0;
 window.sfPlayMetalNote = async note => {
   await noteOn(0, note, 112, 9);
   window.setTimeout(() => noteOff(0, note), 1100);
