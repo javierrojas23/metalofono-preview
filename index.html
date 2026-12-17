@@ -32,7 +32,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 .notation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#203b4d;color:#f4f7f8}
 .notation-toolbar strong{font-size:14px}
 .notation-toolbar small{color:#c0d0d8}
-#notationViewport{max-height:44vh;min-height:180px;overflow:auto;padding:14px;background:#f7f8fa;overscroll-behavior:contain}
+#notationViewport{height:clamp(125px,21vh,205px);min-height:125px;overflow:auto;padding:10px 14px;background:#f7f8fa;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8999a2 #e3e8eb}
 #notationScore{min-width:640px;margin:0 auto;color:#172b3a}
 #notationScore svg{display:block;max-width:none}
 #notationStatus{padding:8px 14px;color:#52636d;background:#edf1f3;font-size:12px}
@@ -40,8 +40,8 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 #musicXmlFile{display:none}
 .instrument{min-width:0}
 #notationToggle[hidden]{display:none}
-@media(max-width:700px){#notationViewport{max-height:38vh;min-height:150px;padding:8px}#notationScore{min-width:600px}.notation-toolbar{padding:8px 10px}}
-@media(orientation:landscape) and (max-height:520px){#notationViewport{max-height:48vh;min-height:130px}}
+@media(max-width:700px){#notationViewport{height:clamp(115px,19vh,165px);min-height:115px;padding:7px 8px}#notationScore{min-width:600px}.notation-toolbar{padding:8px 10px}}
+@media(orientation:landscape) and (max-height:520px){#notationViewport{height:clamp(105px,23vh,145px);min-height:105px}}
 /* Pantalla de preparación del motor Glockenspiel */
 #soundfontLoader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(8,20,29,.96);backdrop-filter:blur(10px)}
 #soundfontLoader[hidden]{display:none}
