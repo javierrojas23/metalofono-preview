@@ -173,6 +173,21 @@
   }
   function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
   channelSelect.addEventListener('change',()=>{refreshChannel();window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));});
+  async function readMusicXmlFile(file){
+    const extension=(file.name.split('.').pop()||'').toLowerCase();
+    if(extension!=='mxl') return await file.text();
+    const {unzipSync,strFromU8}=await import('./vendor/fflate/esm/browser.js');
+    const archive=unzipSync(new Uint8Array(await file.arrayBuffer()));
+    const containerBytes=archive['META-INF/container.xml'];
+    let xmlPath='';
+    if(containerBytes){
+      const container=new DOMParser().parseFromString(strFromU8(containerBytes),'application/xml');
+      xmlPath=container.querySelector('rootfile')?.getAttribute('full-path')||'';
+    }
+    const xmlBytes=(xmlPath&&archive[xmlPath])||Object.entries(archive).find(([path])=>/\\.xml$/i.test(path)&&!path.startsWith('META-INF/'))?.[1];
+    if(!xmlBytes) throw new Error('El archivo MXL no contiene una partitura MusicXML reconocible.');
+    return strFromU8(xmlBytes);
+  }
   async function loadScore(file){
     if(!file)return;
     try{
@@ -199,7 +214,7 @@
           return new XMLSerializer().serializeToString(doc);
         };
       }
-      await osmd.load(file);
+      const xml=await readMusicXmlFile(file);\n      if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');\n      await osmd.load(xml);
       osmd.render();
       buildScoreSteps();
       viewport.scrollTop=0;viewport.scrollLeft=0;
