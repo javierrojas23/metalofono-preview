@@ -127,7 +127,7 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
 <button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
-  <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
+  <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,*/*" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
   <button class="action" id="pauseMidi" type="button" disabled>Ⅱ Pausar</button>
