@@ -64,7 +64,16 @@
               const step=pitch.querySelector('step')?.textContent,octave=Number(pitch.querySelector('octave')?.textContent),alter=Number(pitch.querySelector('alter')?.textContent||0);
               const pcs={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
               if(pcs[step]!==undefined&&Number.isFinite(octave)){
-                raw.push({channel:meta.channel,program:meta.program,note:(octave+1)*12+pcs[step]+alter+meta.semitones,velocity:100,startBeat:measureStart+start,durationBeats:Math.max(.03,duration)});
+                const tieTypes=[...child.querySelectorAll('tie,notations tied')].map(t=>t.getAttribute('type'));
+                raw.push({
+                  channel:meta.channel,program:meta.program,
+                  note:(octave+1)*12+pcs[step]+alter+meta.semitones,
+                  velocity:100,startBeat:measureStart+start,
+                  durationBeats:Math.max(.03,duration),
+                  voice:child.querySelector('voice')?.textContent||'1',
+                  staff:child.querySelector('staff')?.textContent||'1',
+                  tieStart:tieTypes.includes('start'),tieStop:tieTypes.includes('stop')
+                });
               }
             }
             if(!chord)cursor+=duration;maxCursor=Math.max(maxCursor,cursor);
@@ -72,9 +81,28 @@
         }
         measureStart+=maxCursor;
       });
+      // Unir las notas ligadas: una ligadura de prolongación no debe
+      // volver a atacar el sonido al cruzar una barra de compás.
+      raw.sort((a,b)=>a.startBeat-b.startBeat);
+      const merged=[],pendingTies=new Map();
+      for(const ev of raw){
+        const key=[ev.channel,ev.program,ev.note,ev.voice,ev.staff].join(':');
+        const previous=pendingTies.get(key);
+        if(ev.tieStop&&previous&&Math.abs(previous.startBeat+previous.durationBeats-ev.startBeat)<0.001){
+          previous.durationBeats+=ev.durationBeats;
+          previous.tieStart=ev.tieStart;
+          if(!ev.tieStart)pendingTies.delete(key);
+          continue;
+        }
+        const clean={...ev};
+        delete clean.tieStart;delete clean.tieStop;
+        merged.push(clean);
+        if(ev.tieStart)pendingTies.set(key,clean);
+        else pendingTies.delete(key);
+      }
       tempos.sort((a,b)=>a.beat-b.beat);
       const secondsAt=beat=>{let seconds=0,last=0,bpm=80;for(const t of tempos){if(t.beat>beat)break;seconds+=(t.beat-last)*60/bpm;last=t.beat;bpm=t.bpm;}return seconds+Math.max(0,beat-last)*60/bpm;};
-      raw.forEach(ev=>all.push({...ev,start:secondsAt(ev.startBeat),duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))}));
+      merged.forEach(ev=>all.push({...ev,start:secondsAt(ev.startBeat),duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))}));
     });
     return all.sort((a,b)=>a.start-b.start);
   }
