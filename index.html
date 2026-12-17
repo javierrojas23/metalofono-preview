@@ -497,9 +497,9 @@ async function resumeMidiPlayback(){
 }
 midiLoad.addEventListener('click',()=>{midiInput.value='';midiInput.click();});
 midiInput.addEventListener('change',async()=>{
- const file=midiInput.files?.[0];if(!file)return;stopMidiPlayback();
+ const file=midiInput.files?.[0];if(!file)return;midiInput.value='';stopMidiPlayback();
  const extension=(file.name.split('.').pop()||'').toLowerCase();
- const isMusicXml=['xml','musicxml','mxl'].includes(extension);
+ const isMusicXml=['xml','musicxml','mxl'].includes(extension)||/xml/.test(file.type);
  const isMidi=['mid','midi'].includes(extension)||/midi/.test(file.type);
  midiPlay.disabled=true;midiStop.disabled=true;midiEvents=[];
  midiName.textContent=file.name;midiName.title=file.name;
