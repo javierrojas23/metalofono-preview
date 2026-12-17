@@ -168,6 +168,23 @@ window.sfNoteOn = (channel, note, velocity, program, scheduledTime) => noteOn(ch
   throw error;
 });
 window.sfNoteOff = (channel, note, scheduledTime) => noteOff(channel, note, scheduledTime);
+window.sfScheduleNoteOn = (channel, note, velocity, program = 0, scheduledTime) => {
+  if (!synth || !context || context.state !== "running") throw new Error("El sintetizador no está activo.");
+  const eventOptions = Number.isFinite(scheduledTime) ? { time: scheduledTime } : undefined;
+  if (channel !== 9) {
+    const previous = channelPrograms.get(channel);
+    if (previous !== program) {
+      synth.programChange(channel, program, eventOptions);
+      channelPrograms.set(channel, program);
+    }
+  }
+  synth.noteOn(channel, note, Math.max(1, Math.min(127, velocity)), eventOptions);
+};
+window.sfScheduleNoteOff = (channel, note, scheduledTime) => {
+  if (!synth) return;
+  const eventOptions = Number.isFinite(scheduledTime) ? { time: scheduledTime } : undefined;
+  synth.noteOff(channel, note, eventOptions);
+};
 window.sfGetCurrentTime = () => synth?.currentTime ?? context?.currentTime ?? 0;
 window.sfPlayMetalNote = async note => {
   await noteOn(0, note, 112, 9);
