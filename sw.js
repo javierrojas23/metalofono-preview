@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v12-accidentals-lowered';
+const CACHE = 'metalofono-preview-v13-top-rail-lowered';
 const FILES = [
   './',
   './index.html',
