@@ -184,7 +184,7 @@
       const container=new DOMParser().parseFromString(strFromU8(containerBytes),'application/xml');
       xmlPath=container.querySelector('rootfile')?.getAttribute('full-path')||'';
     }
-    const xmlBytes=(xmlPath&&archive[xmlPath])||Object.entries(archive).find(([path])=>/\\.xml$/i.test(path)&&!path.startsWith('META-INF/'))?.[1];
+    const xmlBytes=(xmlPath&&archive[xmlPath])||Object.entries(archive).find(([path])=>/\.xml$/i.test(path)&&!path.startsWith('META-INF/'))?.[1];
     if(!xmlBytes) throw new Error('El archivo MXL no contiene una partitura MusicXML reconocible.');
     return strFromU8(xmlBytes);
   }
