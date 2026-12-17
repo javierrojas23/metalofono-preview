@@ -373,6 +373,13 @@ midiPlay.addEventListener('click',async()=>{
    midiPlay.textContent='♫ Reproduciendo';
    // Programar Note Off y Note On juntos desde el inicio. En tiempos iguales,
    // liberar primero la nota anterior evita que un Note Off tardío sea descartado.
+   const scoreTimeline=window.getMusicXmlScoreTimeline?.()||[];
+   scoreTimeline.forEach(step=>{
+     const timer=setTimeout(()=>{
+       if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
+     },step.time/tempoRate*1000);
+     midiTimers.push(timer);
+   });
    const scheduled=[];
    midiEvents.forEach((ev,index)=>{
      const token=index+'-'+ev.channel+'-'+ev.note;
