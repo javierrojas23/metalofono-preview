@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v2-musicxml-viewer';
+const CACHE = 'metalofono-preview-v3-musicxml-viewer';
 const FILES = [
   './',
   './index.html',
