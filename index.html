@@ -26,8 +26,9 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
 
 /* Visor MusicXML: partitura arriba e instrumento abajo en modo dividido */
-#notationPanel{display:block;margin:10px 0 16px;border:1px solid #607887;border-radius:18px;background:#f7f8fa;color:#172b3a;overflow:hidden}
+#notationPanel{display:none;margin:10px 0 16px;border:1px solid #607887;border-radius:18px;background:#f7f8fa;color:#172b3a;overflow:hidden}
 #notationPanel.ready{display:block}
+#notationPanel.collapsed #notationViewport,#notationPanel.collapsed #notationStatus{display:none}
 .notation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#203b4d;color:#f4f7f8}
 .notation-toolbar strong{font-size:14px}
 .notation-toolbar small{color:#c0d0d8}
