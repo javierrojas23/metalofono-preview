@@ -25,6 +25,22 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
 
+/* Visor MusicXML: partitura arriba e instrumento abajo en modo dividido */
+#notationPanel{display:none;margin:10px 0 16px;border:1px solid #607887;border-radius:18px;background:#f7f8fa;color:#172b3a;overflow:hidden}
+#notationPanel.ready{display:block}
+.notation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#203b4d;color:#f4f7f8}
+.notation-toolbar strong{font-size:14px}
+.notation-toolbar small{color:#c0d0d8}
+#notationViewport{max-height:44vh;min-height:180px;overflow:auto;padding:14px;background:#f7f8fa;overscroll-behavior:contain}
+#notationScore{min-width:640px;margin:0 auto;color:#172b3a}
+#notationScore svg{display:block;max-width:none}
+#notationStatus{padding:8px 14px;color:#52636d;background:#edf1f3;font-size:12px}
+.musicxml-current-note{fill:#d18a00!important;stroke:#d18a00!important}
+#musicXmlFile{display:none}
+.instrument{min-width:0}
+#notationToggle[hidden]{display:none}
+@media(max-width:700px){#notationViewport{max-height:38vh;min-height:150px;padding:8px}#notationScore{min-width:600px}.notation-toolbar{padding:8px 10px}}
+@media(orientation:landscape) and (max-height:520px){#notationViewport{max-height:48vh;min-height:130px}}
 /* Pantalla de preparación del motor Glockenspiel */
 #soundfontLoader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(8,20,29,.96);backdrop-filter:blur(10px)}
 #soundfontLoader[hidden]{display:none}
@@ -60,6 +76,18 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <div class="app" id="instrumentApp">
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>Metalófono</h1><div class="subtitle">Instrumento musical virtual</div></div></div><div class="pill">25 láminas · Cromático</div></header>
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
+<section id="notationPanel" aria-label="Visor de partituras MusicXML">
+  <div class="notation-toolbar">
+    <div><strong>Partitura MusicXML</strong><br><small>La partitura se muestra sobre el instrumento.</small></div>
+    <div class="controls" style="margin:0">
+      <input id="musicXmlFile" type="file" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml">
+      <button class="action" id="loadMusicXml" type="button">♫ Cargar MusicXML</button>
+      <button class="action" id="notationToggle" type="button" hidden>Ocultar partitura</button>
+    </div>
+  </div>
+  <div id="notationViewport"><div id="notationScore"></div></div>
+  <div id="notationStatus" aria-live="polite">Carga una partitura MusicXML para visualizarla.</div>
+</section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
@@ -344,4 +372,8 @@ document.getElementById('enharmonicButton').addEventListener('click',()=>{accide
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
 const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
-</script><script type="module" id="soundfontModule" src="./midi-soundfont.js"></script></body></html>
+</script>
+<script type="module" id="soundfontModule" src="./midi-soundfont.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@3.0.0/build/opensheetmusicdisplay.min.js"></script>
+<script src="./score-viewer.js"></script>
+</body></html>
