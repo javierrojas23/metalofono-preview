@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v38-keys-restored-score-expanded';
+const CACHE = 'metalofono-preview-v39-audio-scheduler';
 const FILES = [
   './',
   './index.html',
