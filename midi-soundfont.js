@@ -67,6 +67,9 @@ export async function initSoundFont() {
     if (!AudioContextClass) throw new Error("Este navegador no admite Web Audio.");
 
     context = new AudioContextClass();
+    // Iniciar la reanudación inmediatamente al crear el contexto; en iOS
+    // también se vuelve a solicitar desde el gesto explícito de Reproducir.
+    const initialResume = context.resume().catch(() => {});
     reportProgress(3, "Preparando el sintetizador Glockenspiel...");
     await context.audioWorklet.addModule("./vendor/spessasynth_lib/dist/spessasynth_processor.min.js");
     synth = new WorkletSynthesizer(context);
@@ -89,6 +92,8 @@ export async function initSoundFont() {
     await synth.soundBankManager.addSoundBank(soundFont, "musescore-general");
     reportProgress(95, "Finalizando la preparación del Glockenspiel...");
     await synth.isReady;
+    await initialResume;
+    if (context.state === "suspended") await context.resume();
 
     output = context.createGain();
     output.gain.value = Number(document.getElementById("volume")?.value || 72) / 100;
@@ -150,6 +155,12 @@ export async function setVolume(value) {
 }
 
 window.midiSoundfontInit = initSoundFont;
+// Debe invocarse directamente desde un click/tap para desbloquear audio en Safari iOS.
+window.midiSoundfontResume = async () => {
+  if (!context || context.state === "closed") await initSoundFont();
+  if (context && context.state !== "running") await context.resume();
+  if (context?.state !== "running") throw new Error("Safari no pudo activar el audio. Toca nuevamente Reproducir.");
+};
 window.sfNoteOn = (channel, note, velocity, program, scheduledTime) => noteOn(channel, note, velocity, program, scheduledTime).catch(error => {
   console.error("SoundFont Note On:", error);
   const status = document.getElementById("status");
