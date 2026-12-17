@@ -345,11 +345,11 @@ midiInput.addEventListener('change',async()=>{
 });
 window.addEventListener('metalofono:musicxml-loaded',e=>{
  const sourceEvents=e.detail?.events||[];
- const selected=Number(midiChannel.value);
- midiEvents=sourceEvents.map(ev=>({...ev,channel:selected,program:9,velocity:100}));
+ midiEvents=sourceEvents.map(ev=>({...ev,velocity:ev.velocity||100}));
  midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
  midiName.textContent='MusicXML: '+(midiName.title||'partitura cargada');
- statusEl.textContent='Partitura cargada: '+midiEvents.length+' notas. Presiona Reproducir para escucharla e iluminar las láminas.';
+ const channels=[...new Set(midiEvents.map(ev=>ev.channel+1))].sort((a,b)=>a-b).join(', ');
+ statusEl.textContent='Partitura cargada: '+midiEvents.length+' notas · Canales MIDI: '+channels+'. Se respetan los instrumentos y programas del archivo.';
 });
 midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
