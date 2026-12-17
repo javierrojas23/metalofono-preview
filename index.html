@@ -42,8 +42,10 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
  .wood{height:9px;margin-bottom:3px}
  .keys-viewport{padding:2px 1px 6px}
  .board{height:178px}
- .key.natural{height:calc(var(--natural-height) * .70)}
- .key.acc{height:calc(var(--acc-height) * .70)!important;top:0;padding-bottom:5px}
+ .key.natural{transform:scaleY(.70);transform-origin:bottom}
+ .key.acc{height:var(--acc-height)!important;top:0;padding-bottom:5px;transform:scaleY(.70);transform-origin:top}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.70)}
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.70)}
  .key .note{font-size:10px}.key .oct{font-size:8px;margin-top:1px}
  .controls{gap:4px;margin:6px auto 0}
  .control,.action{gap:5px;padding:5px 7px;border-radius:9px;font-size:11px}
@@ -59,8 +61,10 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
  #notationViewport{height:clamp(175px,48vh,235px);min-height:175px}
  .board{height:165px}
- .key.natural{height:calc(var(--natural-height) * .64)}
- .key.acc{height:calc(var(--acc-height) * .64)!important}
+ .key.natural{transform:scaleY(.64)}
+ .key.acc{transform:scaleY(.64)}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.64)}
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.64)}
 }
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
