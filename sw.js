@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v36-mobile-compact';
+const CACHE = 'metalofono-preview-v37-compact-score-taller';
 const FILES = [
   './',
   './index.html',
