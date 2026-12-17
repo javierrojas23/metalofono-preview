@@ -23,6 +23,61 @@
     }
   }
   let scorePlaybackEvents=[];
+  let musicXmlPlaybackEvents=[];
+  function parseMusicXmlPlayback(xml){
+    const doc=new DOMParser().parseFromString(xml,'application/xml');
+    if(doc.querySelector('parsererror'))throw new Error('MusicXML no válido para extraer los canales MIDI.');
+    const metadata=new Map();
+    doc.querySelectorAll('part-list > score-part').forEach((part,index)=>{
+      const id=part.getAttribute('id'),midi=part.querySelector('midi-instrument');
+      const channel=Number(midi?.querySelector('midi-channel')?.textContent||index+1)-1;
+      const program=Number(midi?.querySelector('midi-program')?.textContent||1)-1;
+      const transpose=part.querySelector('transpose');
+      const semitones=Number(transpose?.querySelector('chromatic')?.textContent||0)+12*Number(transpose?.querySelector('octave-change')?.textContent||0);
+      metadata.set(id,{channel:Math.max(0,Math.min(15,channel)),program:Math.max(0,Math.min(127,program)),semitones});
+    });
+    const all=[];
+    doc.querySelectorAll(':scope > part').forEach((part,index)=>{
+      const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
+      let divisions=1,measureStart=0;
+      const raw=[],tempos=[{beat:0,bpm:80}];
+      part.querySelectorAll(':scope > measure').forEach(measure=>{
+        let cursor=0,maxCursor=0,previousNoteStart=0;
+        for(const child of [...measure.children]){
+          const tag=child.localName;
+          if(tag==='attributes'){
+            const d=Number(child.querySelector('divisions')?.textContent);if(d>0)divisions=d;
+            const tr=child.querySelector('transpose');
+            if(tr)meta.semitones=Number(tr.querySelector('chromatic')?.textContent||0)+12*Number(tr.querySelector('octave-change')?.textContent||0);
+          }else if(tag==='backup'||tag==='forward'){
+            cursor+=(tag==='backup'?-1:1)*Number(child.querySelector('duration')?.textContent||0)/divisions;
+            maxCursor=Math.max(maxCursor,cursor);
+          }else if(tag==='direction'||tag==='sound'){
+            const bpm=Number(child.querySelector('sound')?.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
+            if(bpm>0)tempos.push({beat:measureStart+cursor,bpm});
+          }else if(tag==='note'){
+            const duration=Number(child.querySelector('duration')?.textContent||0)/divisions;
+            const chord=!!child.querySelector('chord'),start=chord?previousNoteStart:cursor;
+            if(!chord)previousNoteStart=cursor;
+            const pitch=child.querySelector('pitch');
+            if(pitch){
+              const step=pitch.querySelector('step')?.textContent,octave=Number(pitch.querySelector('octave')?.textContent),alter=Number(pitch.querySelector('alter')?.textContent||0);
+              const pcs={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+              if(pcs[step]!==undefined&&Number.isFinite(octave)){
+                raw.push({channel:meta.channel,program:meta.program,note:(octave+1)*12+pcs[step]+alter+meta.semitones,velocity:100,startBeat:measureStart+start,durationBeats:Math.max(.03,duration)});
+              }
+            }
+            if(!chord)cursor+=duration;maxCursor=Math.max(maxCursor,cursor);
+          }
+        }
+        measureStart+=maxCursor;
+      });
+      tempos.sort((a,b)=>a.beat-b.beat);
+      const secondsAt=beat=>{let seconds=0,last=0,bpm=80;for(const t of tempos){if(t.beat>beat)break;seconds+=(t.beat-last)*60/bpm;last=t.beat;bpm=t.bpm;}return seconds+Math.max(0,beat-last)*60/bpm;};
+      raw.forEach(ev=>all.push({...ev,start:secondsAt(ev.startBeat),duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))}));
+    });
+    return all.sort((a,b)=>a.start-b.start);
+  }
   function buildScoreSteps(){
     scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;
     const c=osmd.cursor;c.reset();c.show();
@@ -87,6 +142,7 @@
           cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
         });
         osmd.OnXMLRead=(xml)=>{
+          musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
           const doc=new DOMParser().parseFromString(xml,'application/xml');
           if(doc.querySelector('parsererror'))return xml;
           const hasWrittenTransposition=doc.querySelector('transpose');
@@ -107,6 +163,7 @@
       toggleButton.setAttribute('aria-pressed','true');
       status.textContent='Partitura cargada. '+scoreSteps.length+' posiciones musicales. Canal '+(selectedChannel+1)+'.';
       window.dispatchEvent(new CustomEvent('metalofono:score-ready',{detail:{events:scorePlaybackEvents.length}}));
+      scorePlaybackEvents=musicXmlPlaybackEvents.slice();
       window.dispatchEvent(new CustomEvent('metalofono:musicxml-loaded',{detail:{events:scorePlaybackEvents.slice(),positions:scoreSteps.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
