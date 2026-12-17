@@ -139,6 +139,26 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
  .controls,.midi-controls{margin-top:5px}
  .control,.action{padding:5px 7px}
 }
+/* V38: ajustes finales móviles; prevalecen sobre las reglas responsive anteriores */
+@media(pointer:coarse) and (max-width:1366px){
+ .key.natural,.key.acc{transform:none!important}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px)!important}
+ .board{height:225px!important}
+ #notationPanel{margin:4px 0 6px!important}
+ #notationViewport{height:clamp(220px,40vh,320px)!important;min-height:220px!important;padding:6px 8px!important;overflow:auto!important}
+ #notationScore{min-width:640px!important;width:max-content!important;margin:0 auto!important}
+ #notationScore svg{display:block;width:auto!important;max-width:none!important;height:auto!important}
+ .app{padding:5px 6px 9px!important}
+ .intro{margin:4px 0 6px!important}
+ .instrument{margin-top:5px!important;padding:6px!important}
+ .controls,.midi-controls{gap:4px!important;margin-top:5px!important}
+ .control,.action{padding:5px 7px!important;font-size:11px!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ #notationViewport{height:clamp(190px,42vh,270px)!important;min-height:190px!important}
+ .board{height:190px!important}
+}
 /* Pantalla de preparación del motor Glockenspiel */
 /* Orientación horizontal obligatoria en móviles y tablets */
 #orientationGate{display:none;position:fixed;inset:0;z-index:11000;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#294658,#101e29 70%);color:#f4f7f8;text-align:center}
