@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v41-ios-audio-keys';
+const CACHE = 'metalofono-preview-v42-piano-layout';
 const FILES = [
   './',
   './index.html',
