@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v18-reduced-panel-top-padding';
+const CACHE = 'metalofono-preview-v19-score-space-instrument-gap';
 const FILES = [
   './',
   './index.html',
