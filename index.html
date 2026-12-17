@@ -365,7 +365,7 @@ window.addEventListener('metalofono:musicxml-loaded',e=>{
 midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
- stopMidiPlayback();midiPlaying=true;updateTempo();midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
+ stopMidiPlayback();window.dispatchEvent(new CustomEvent('metalofono:play-start'));midiPlaying=true;updateTempo();midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
  const metalChannel=Number(midiChannel.value);
  try{
    await window.midiSoundfontInit();
