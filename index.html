@@ -80,8 +80,6 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <div class="notation-toolbar">
     <div><strong>Partitura MusicXML</strong><br><small>La partitura se muestra sobre el instrumento.</small></div>
     <div class="controls" style="margin:0">
-      <input id="musicXmlFile" type="file" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml">
-      <button class="action" id="loadMusicXml" type="button">♫ Cargar MusicXML</button>
       <button class="action" id="notationToggle" type="button" hidden>Ocultar partitura</button>
     </div>
   </div>
@@ -93,8 +91,8 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
 <button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
-  <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
-  <button class="action" id="loadMidi" type="button">♫ Cargar MIDI</button>
+  <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
+  <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
   <button class="action" id="stopMidi" type="button" disabled>■ Detener</button>
   <label class="midi-channel-label" for="midiChannel">Canal del metalófono (canal 10 reservado para percusión GM)</label><select id="midiChannel" class="midi-channel"><option value="0" selected>Canal 1</option><option value="1">Canal 2</option><option value="2">Canal 3</option><option value="3">Canal 4</option><option value="4">Canal 5</option><option value="5">Canal 6</option><option value="6">Canal 7</option><option value="7">Canal 8</option><option value="8">Canal 9</option><option value="9">Canal 10</option><option value="10">Canal 11</option><option value="11">Canal 12</option><option value="12">Canal 13</option><option value="13">Canal 14</option><option value="14">Canal 15</option><option value="15">Canal 16</option></select>
