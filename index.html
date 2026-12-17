@@ -25,6 +25,43 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(hover:hover) and (pointer:fine){#keyboardToggle{display:flex}}
 /* En pantallas táctiles, las láminas alteradas siguen la posición real de la escala. */
 @media(pointer:coarse) and (max-width:1366px){.instrument > .wood:first-child{transform:none}.keys-viewport{padding-bottom:14px}.natural-row,.accidental-row{grid-template-columns:repeat(15,68px);gap:4px}.key.acc{width:48px;top:0;height:var(--acc-height)!important;justify-self:center}}
+@media(pointer:coarse) and (max-width:1366px){
+ .app{padding:5px 6px 10px}
+ header{gap:6px;margin-bottom:5px}
+ .brand{gap:7px}.logo{width:34px;height:34px;border-radius:10px;font-size:19px}
+ h1{font-size:19px}.subtitle{font-size:10px;margin-top:0}
+ .pill{font-size:9px;padding:4px 6px}
+ .intro{margin:4px 0 6px}.intro h2{font-size:16px}
+ #notationPanel{margin:4px 0 6px;border-radius:12px}
+ .notation-toolbar{padding:5px 8px;gap:5px}
+ .notation-toolbar strong{font-size:11px}.notation-toolbar small{font-size:9px}
+ #notationViewport{height:clamp(165px,44vh,220px);min-height:165px;padding:4px 6px}
+ #notationScore{min-width:600px}
+ #notationStatus{padding:4px 8px;font-size:10px}
+ .instrument{margin-top:5px;padding:6px;border-radius:14px}
+ .wood{height:9px;margin-bottom:3px}
+ .keys-viewport{padding:2px 1px 6px}
+ .board{height:178px}
+ .key.natural{height:calc(var(--natural-height) * .70)}
+ .key.acc{height:calc(var(--acc-height) * .70)!important;top:0;padding-bottom:5px}
+ .key .note{font-size:10px}.key .oct{font-size:8px;margin-top:1px}
+ .controls{gap:4px;margin:6px auto 0}
+ .control,.action{gap:5px;padding:5px 7px;border-radius:9px;font-size:11px}
+ .control button{font-size:16px}
+ .midi-controls{gap:4px;margin:5px auto 0}
+ .midi-channel{padding:5px 7px;font-size:11px}
+ .midi-name,.midi-channel-label{font-size:9px}
+ .status{font-size:9px;margin-top:5px;min-height:12px}
+ .instrument-navigation{margin:4px 3px 1px;width:calc(100% - 6px);gap:5px;padding:4px 6px}
+ .instrument-navigation label{font-size:9px}
+ .instrument-navigation button{min-width:30px;min-height:28px;font-size:14px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ #notationViewport{height:clamp(175px,48vh,235px);min-height:175px}
+ .board{height:165px}
+ .key.natural{height:calc(var(--natural-height) * .64)}
+ .key.acc{height:calc(var(--acc-height) * .64)!important}
+}
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
 
