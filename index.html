@@ -226,6 +226,27 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
  .instrument{margin-top:0;padding-top:14px;padding-bottom:14px}
 }
 </style>
+
+<style id="mobile-v41-adjustments">
+/* V41: área de partitura e instrumento equilibradas; láminas a media longitud. */
+@media(pointer:coarse) and (max-width:1366px){
+ #notationViewport{height:clamp(135px,38vh,230px)!important;min-height:135px!important;}
+ .instrument{padding:5px!important;}
+ .keys-viewport{padding:2px 1px 5px!important;overflow-x:auto!important;overflow-y:hidden!important;}
+ .board{height:170px!important;width:max(100%,1080px)!important;margin:0!important;}
+ .natural-row,.accidental-row{top:0!important;bottom:0!important;grid-template-columns:repeat(15,68px)!important;gap:4px!important;align-items:start!important;}
+ .natural-row{z-index:1!important;}
+ .accidental-row{z-index:3!important;pointer-events:none!important;}
+ .key.natural{height:calc(var(--natural-height)*.5)!important;transform:none!important;align-self:start!important;}
+ .key.acc{height:calc(var(--acc-height)*.5)!important;width:48px!important;align-self:start!important;justify-self:center!important;transform:none!important;top:auto!important;}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,.key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(3px)!important;}
+ .key .note{font-size:10px!important}.key .oct{font-size:8px!important;margin-top:1px!important;}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ #notationViewport{height:36vh!important;min-height:110px!important;}
+ .board{height:150px!important;}
+}
+</style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
     <div class="orientation-icon" aria-hidden="true">↻</div>
@@ -682,7 +703,12 @@ midiPlay.addEventListener('click',async()=>{
  midiPlaying=true;playbackElapsed=0;playbackStartedAt=performance.now();
  updateTempo();midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Preparando audio';
  try{
+   // Safari/iOS exige que AudioContext.resume() se invoque dentro del gesto del usuario.
+   // Se dispara antes del primer await para conservar la activación de audio.
+   const audioUnlock=window.midiSoundfontResume?.();
    await window.midiSoundfontInit();
+   if(audioUnlock)await audioUnlock;
+   await window.midiSoundfontResume?.();
    if(!midiPlaying)return;
    midiPlay.textContent='♫ Reproduciendo';
    schedulePlaybackFrom(0);
