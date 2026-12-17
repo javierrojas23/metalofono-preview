@@ -112,7 +112,7 @@ window.addEventListener('soundfont-error',e=>{
  loaderRetry.textContent='Reintentar carga';loaderStatus.textContent='No se pudo cargar el sintetizador: '+(e.detail?.message||'Error desconocido.');
  loaderValue.textContent='—';loaderBar.style.width='0%';statusEl.textContent='Error al preparar Glockenspiel.';
 });
-document.getElementById('soundfontModule').addEventListener('error',()=>window.dispatchEvent(new CustomEvent('soundfont-error',{detail:{message:'No se pudo cargar el módulo del sintetizador.'}})));
+window.addEventListener('error',event=>{if(event.target?.id==='soundfontModule')window.dispatchEvent(new CustomEvent('soundfont-error',{detail:{message:'No se pudo cargar el módulo del sintetizador.'}}));},true);
 loaderRetry.addEventListener('click',async()=>{
  loaderRetry.disabled=true;loaderRetry.textContent='Reintentando...';setSoundfontProgress({percent:0,message:'Reintentando la carga de MuseScore General SF3...'});
  try{await window.midiSoundfontInit();}catch(error){/* El evento soundfont-error informa el fallo en pantalla. */}
