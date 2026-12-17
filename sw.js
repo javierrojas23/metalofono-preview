@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v19-score-space-instrument-gap';
+const CACHE = 'metalofono-preview-v20-score-cursor-restart';
 const FILES = [
   './',
   './index.html',
