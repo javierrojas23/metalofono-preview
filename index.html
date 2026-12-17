@@ -1,30 +1,29 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b3a"><meta name="description" content="Versión experimental del Metalófono LDM para pruebas de carga SoundFont y desarrollo MusicXML.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>Metalófono LDM · Experimental</title>
+<meta name="theme-color" content="#172b3a"><meta name="description" content="Metalófono cromático virtual de 25 láminas con visor de partituras MusicXML y reproducción MIDI.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icons/icon-192.png">
+<title>Metalófono · LDM</title>
 <style>
 :root{color-scheme:dark;--bg:#101e29;--ink:#f4f7f8;--muted:#a9bac4;--accent:#f2c66d;--wood1:#c18c58;--wood2:#68452e}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#294658 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.app{max-width:1500px;margin:auto;padding:18px clamp(10px,2.8vw,34px) 26px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f7d98d,#b9853d);display:grid;place-items:center;color:#1b2b35;font-size:24px}h1{font-size:clamp(22px,4vw,32px);margin:0}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}.pill{border:1px solid #607887;border-radius:999px;padding:7px 11px;color:#dce7eb;font-size:12px;white-space:nowrap}
-.intro{text-align:center;margin:12px 0 17px}.intro h2{font-size:clamp(18px,3vw,24px);margin:0}.instrument{background:linear-gradient(180deg,#233b4b,#172936);border:1px solid #496171;border-radius:22px;padding:clamp(10px,1.8vw,20px);box-shadow:0 22px 55px #0005;margin-top:18px}
-.instrument > .wood:first-child{transform:translateY(40px)}
+.intro{text-align:center;margin:12px 0 17px}.intro h2{font-size:clamp(18px,3vw,24px);margin:0}.instrument{background:linear-gradient(180deg,#233b4b,#172936);border:1px solid #496171;border-radius:22px;padding:clamp(10px,1.8vw,20px);box-shadow:0 22px 55px #0005}
 .wood{} .wood{height:13px;border-radius:8px;background:linear-gradient(180deg,#d0a06d,var(--wood1) 28%,var(--wood2) 82%,#39291f);box-shadow:inset 0 2px 3px #ffffff35,0 4px 8px #0007;margin:0 0 7px}
-.keys-viewport{overflow-x:auto;overscroll-behavior-x:contain;padding:5px 2px 14px;scrollbar-color:#607887 #1a2d3b;scrollbar-width:thin}.board{position:relative;width:max(100%,1080px);height:clamp(250px,27vw,330px);margin:auto}
-.natural-row{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(3px,.42vw,7px);align-items:end;z-index:1}
-.accidental-row{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(3px,.42vw,7px);align-items:start;pointer-events:none}
+.keys-viewport{overflow-x:auto;overscroll-behavior-x:contain;padding:5px 2px 22px;scrollbar-color:#607887 #1a2d3b;scrollbar-width:thin}.board{position:relative;width:max(100%,1080px);height:420px;margin:auto}
+.natural-row{position:absolute;top:43%;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(3px,.42vw,7px);align-items:start;z-index:1}
+.accidental-row{position:absolute;top:0;bottom:62%;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(3px,.42vw,7px);align-items:end;pointer-events:none}
 .key{position:relative;min-width:0;border:1px solid #ffffff78;border-radius:7px 7px 12px 12px;color:#fff;text-shadow:0 1px 2px #0008;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 1px 12px;box-shadow:inset 0 2px 4px #ffffff65,inset 0 -8px 12px #0002,0 6px 8px #0007;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .07s,filter .07s;overflow:visible}
 .key:active,.key.playing,.key.midi-playing{transform:translateY(4px);filter:brightness(1.25);box-shadow:inset 0 4px 10px #172b3b66,0 2px 3px #0008}
-.key.natural{height:var(--natural-height);width:100%;align-self:end;z-index:1}.key.acc{position:relative;top:48px;left:auto;grid-row:1;width:35%;height:var(--acc-height);justify-self:center;z-index:4;border-radius:7px 7px 10px 10px;padding-bottom:9px;pointer-events:auto;box-shadow:inset 0 2px 4px #ffffff65,inset 0 -8px 12px #0003,0 7px 10px #0009}
+.key.natural{height:var(--natural-height);width:100%;align-self:start;z-index:1}.key.acc{position:relative;top:auto;left:auto;grid-row:1;width:35%;height:var(--acc-height);align-self:end;justify-self:center;z-index:4;border-radius:7px 7px 10px 10px;padding-bottom:9px;pointer-events:auto;box-shadow:inset 0 2px 4px #ffffff65,inset 0 -8px 12px #0003,0 7px 10px #0009}
 .key .shine{position:absolute;top:7px;left:25%;width:50%;height:3px;border-radius:50%;background:#fff9;filter:blur(1px)}.key .note{font-weight:850;font-size:clamp(10px,1.05vw,14px);white-space:nowrap}.key .oct{font-size:10px;opacity:.9;margin-top:3px}.kbd{display:none;position:static;transform:none;align-self:center;margin:0 0 5px;padding:2px 6px;border:1px solid #ffffff80;border-radius:6px;background:#18232dcc;font-size:11px;font-weight:700;line-height:1.25;text-shadow:none;order:2}.key .note{order:3}.key .oct{order:4}.keyboard-mode .kbd{display:block}.keyboard-mode .key{padding-bottom:12px}.key.acc .note{font-size:clamp(9px,.9vw,12px)}.key.acc .kbd{margin-bottom:4px}
 .manual{margin:24px auto 0;max-width:1200px}.manual img{display:block;width:100%;height:auto;border:1px solid #496b7a;border-radius:18px;box-shadow:0 14px 36px #0005}.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto 0}.control,.action{display:flex;align-items:center;gap:9px;background:#203746;border:1px solid #496171;border-radius:13px;padding:9px 12px;color:var(--ink);font-size:13px}.action{cursor:pointer}.action:active{transform:translateY(1px);background:#2c4a5d}.control button{border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;padding:0 4px}input[type=range]{width:100px;accent-color:var(--accent)}#volumeValue{min-width:34px;text-align:right;color:var(--muted)}.action[aria-pressed=true]{background:#36566a;border-color:#91b2c3}
 .midi-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 0}.midi-name{font-size:12px;color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.midi-channel-label{font-size:12px;color:var(--muted)}.tempo-control{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #496171;border-radius:13px;background:#203746;color:var(--ink);font-size:13px}.tempo-control button{min-width:28px;height:28px;border:1px solid #607887;border-radius:8px;background:#29485b;color:#fff;font-size:19px;line-height:1;cursor:pointer}.tempo-control button:disabled{opacity:.4;cursor:not-allowed}#tempoValue{min-width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.midi-channel{background:#203746;color:var(--ink);border:1px solid #496171;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}.action:disabled{opacity:.42;cursor:not-allowed}.key .kbd{z-index:2}.keyboard-mode .key{justify-content:flex-end}\n.status{text-align:center;color:#b7c8d0;font-size:12px;margin-top:12px;min-height:18px}footer{text-align:center;color:#8196a2;font-size:11px;margin:16px 0 0}
 dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;color:#273640;width:min(92vw,500px);max-height:90vh;box-shadow:0 24px 80px #0009}dialog::backdrop{background:#0008;backdrop-filter:blur(3px)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #dce3e7;font-size:20px;font-weight:700}.close{border:0;background:transparent;color:#5a6870;font-size:27px;cursor:pointer}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;border-bottom:1px solid #e2e7ea;font-size:15px}.setting small{display:block;color:#66757d;font-size:11px;margin-top:3px}.setting select,.setting input[type=color]{border:1px solid #b9c4ca;border-radius:8px;background:#fff;color:#273640;padding:9px;max-width:220px}.palette-preview{display:flex;gap:4px;margin-top:7px}.palette-preview i{display:block;width:17px;height:17px;border-radius:4px}.modal-note{padding:13px 20px;color:#65747c;font-size:12px}
 @media(hover:hover) and (pointer:fine){#keyboardToggle{display:flex}}
 /* En pantallas táctiles, las láminas alteradas siguen la posición real de la escala. */
-@media(pointer:coarse) and (max-width:1366px){.instrument > .wood:first-child{transform:none}.keys-viewport{padding-bottom:14px}.natural-row,.accidental-row{grid-template-columns:repeat(15,68px);gap:4px}.key.acc{width:48px;top:0;height:var(--acc-height)!important;justify-self:center}}
+@media(pointer:coarse) and (max-width:1366px){.instrument > .wood:first-child{transform:none}.keys-viewport{padding-bottom:14px}.natural-row,.accidental-row{grid-template-columns:repeat(15,68px);gap:4px}.key.acc{width:48px;top:auto;height:var(--acc-height)!important;align-self:end;justify-self:center}}
 @media(pointer:coarse) and (max-width:1366px){
  .app{padding:5px 6px 10px}
  header{gap:6px;margin-bottom:5px}
@@ -41,11 +40,11 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
  .instrument{margin-top:5px;padding:6px;border-radius:14px}
  .wood{height:9px;margin-bottom:3px}
  .keys-viewport{padding:2px 1px 6px}
- .board{height:178px}
- .key.natural{transform:scaleY(.70);transform-origin:bottom}
- .key.acc{height:var(--acc-height)!important;top:0;padding-bottom:5px;transform:scaleY(.70);transform-origin:top}
- .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.70)}
- .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.70)}
+ .board{height:280px}
+ .key.natural{transform:scaleY(.70);transform-origin:top}
+ .key.acc{height:var(--acc-height)!important;top:auto;align-self:end;padding-bottom:5px;transform:scaleY(.70);transform-origin:bottom}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.70);transform-origin:top}
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.70);transform-origin:bottom}
  .key .note{font-size:10px}.key .oct{font-size:8px;margin-top:1px}
  .controls{gap:4px;margin:6px auto 0}
  .control,.action{gap:5px;padding:5px 7px;border-radius:9px;font-size:11px}
@@ -60,11 +59,11 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
  #notationViewport{height:clamp(175px,48vh,235px);min-height:175px}
- .board{height:165px}
- .key.natural{transform:scaleY(.64)}
- .key.acc{transform:scaleY(.64)}
- .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.64)}
- .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.64)}
+ .board{height:230px}
+ .key.natural{transform:scaleY(.64);transform-origin:top}
+ .key.acc{transform:scaleY(.64);transform-origin:bottom}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing{transform:translateY(4px) scaleY(.64);transform-origin:top}
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px) scaleY(.64);transform-origin:bottom}
 }
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
@@ -82,7 +81,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 #notationStatus{padding:8px 14px;color:#52636d;background:#edf1f3;font-size:12px}
 .musicxml-current-note{fill:#d18a00!important;stroke:#d18a00!important}
 #musicXmlFile{display:none}
-.instrument{min-width:0;padding-top:0}
+.instrument{min-width:0;padding-top:34px}
 #notationToggle[hidden]{display:none}
 /* Navegación horizontal del instrumento */
 .instrument-navigation{display:flex;align-items:center;gap:12px;width:min(100%,760px);margin:10px auto 2px;padding:9px 12px;border:1px solid #496171;border-radius:13px;background:#203746}
@@ -144,20 +143,20 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
  .key.natural,.key.acc{transform:none!important}
  .key.natural:active,.key.natural.playing,.key.natural.midi-playing,
  .key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(4px)!important}
- .board{height:225px!important}
+ .board{height:420px!important}
  #notationPanel{margin:4px 0 6px!important}
  #notationViewport{height:clamp(220px,40vh,320px)!important;min-height:220px!important;padding:6px 8px!important;overflow:auto!important}
  #notationScore{min-width:640px!important;width:max-content!important;margin:0 auto!important}
  #notationScore svg{display:block;width:auto!important;max-width:none!important;height:auto!important}
  .app{padding:5px 6px 9px!important}
  .intro{margin:4px 0 6px!important}
- .instrument{margin-top:5px!important;padding:6px!important}
+ .instrument{margin-top:5px!important;padding:34px 6px!important}
  .controls,.midi-controls{gap:4px!important;margin-top:5px!important}
  .control,.action{padding:5px 7px!important;font-size:11px!important}
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
  #notationViewport{height:clamp(190px,42vh,270px)!important;min-height:190px!important}
- .board{height:190px!important}
+ .board{height:420px!important}
 }
 /* Pantalla de preparación del motor Glockenspiel */
 /* Orientación horizontal obligatoria en móviles y tablets */
@@ -188,7 +187,15 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 </script>
 <style>
 .key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
-#manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;justify-content:flex-end;padding:2px 2px 10px}#manualDialog .manualClose{border:1px solid #829aa8;border-radius:10px;padding:8px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog img{display:block;width:100%;height:auto;max-height:calc(92vh - 70px);object-fit:contain;border-radius:10px}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
+#manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:94vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}#manualDialog .manualNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#manualDialog .manualClose,#manualDialog .manualNav button{border:1px solid #829aa8;border-radius:10px;padding:9px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog .manualNav button:disabled{opacity:.38;cursor:not-allowed}#manualDialog .manualPage{display:block;width:100%;height:auto;max-height:calc(94vh - 130px);object-fit:contain;border-radius:10px}#manualDialog .manualPageCount{color:#d5e0e6;font-size:13px;font-weight:700;white-space:nowrap}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
+
+/* Centra el conjunto del metalófono entre los bordes del contenedor */
+@media(min-width:1367px){
+ .instrument{margin-top:0;padding-top:34px;padding-bottom:34px}
+}
+@media(pointer:coarse) and (max-width:1366px){
+ .instrument{margin-top:0;padding-top:14px;padding-bottom:14px}
+}
 </style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
@@ -240,7 +247,7 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
   <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
 <div class="status" id="status" aria-live="polite">Toca una lámina para escuchar su nota.</div><footer>Metalófono · Recurso musical educativo</footer></div>
-<dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><button class="manualClose" id="closeManual" type="button">✕ Cerrar</button></div><img src="./manual-instrucciones.png" alt="Manual de instrucciones original del metalófono."></dialog>
+<dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><div class="manualNav"><button id="manualPrev" type="button" disabled>← Anterior</button><span class="manualPageCount" id="manualPageCount" aria-live="polite">Página 1 de 2</span><button id="manualNext" type="button">Siguiente →</button></div><button class="manualClose" id="closeManual" type="button">✕ Volver al instrumento</button></div><img class="manualPage" id="manualPageImage" src="./manual-instrucciones.png" alt="Manual de instrucciones del Metalófono LDM, página 1 de 2."></dialog>
 <dialog id="settings"><div class="modal-head"><span>Configuración</span><button class="close" id="closeSettings" aria-label="Cerrar">×</button></div>
 <div class="setting"><div><strong>Sistema de colores</strong><small>Selecciona la correspondencia cromática.</small></div><select id="palette"><option value="ldm">Boomwhackers (LDM)</option><option value="musicacolores">Música en Colores (Estela Cabezas)</option><option value="chroma">Boomwhackers (Chroma-Notes)</option><option value="mono">Monocromático</option></select></div>
 <div class="setting"><div><strong>Vista de teclado</strong><small>Mostrar las teclas QWERTY sobre las láminas (computador).</small></div><span id="keyboardSettingState">Táctil</span></div>
@@ -528,6 +535,8 @@ const pauseMidiButton=document.getElementById('pauseMidi');
 function schedulePlaybackFrom(position){
  clearPlaybackTimers();
  const metalChannel=Number(midiChannel.value);
+ const audioLeadTime=0.12;
+ const audioStartTime=window.sfGetCurrentTime()+audioLeadTime;
  const timeline=window.getMusicXmlScoreTimeline?.()||[];
  if(timeline.length){
    let current=timeline[0];
@@ -537,7 +546,7 @@ function schedulePlaybackFrom(position){
    // Así no se omiten posiciones consecutivas de silencios que compartan
    // una marca temporal, y la secuencia continúa correctamente al reanudar.
    timeline.filter(step=>step.index>current.index).forEach(step=>{
-     const delay=Math.max(0,(step.time-position)/tempoRate*1000);
+     const delay=Math.max(0,(step.time-position)/tempoRate*1000)+audioLeadTime*1000;
      const timer=setTimeout(()=>{
        if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
      },delay);
@@ -557,27 +566,32 @@ function schedulePlaybackFrom(position){
  });
  scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
  scheduled.forEach(item=>{
+   const {ev,token,button}=item;
+   const audioTime=audioStartTime+item.time;
+   if(item.type==='off'){
+     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note,audioTime);
+   }else{
+     const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
+     const program=isMetal?9:ev.program;
+     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program,audioTime).catch(()=>{});
+   }
    const timer=setTimeout(()=>{
      if(!midiPlaying)return;
-     const {ev,token,button}=item;
      if(item.type==='off'){
-       if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note);
        if(button)setMidiVisual(button,token,false);
        return;
      }
      const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
-     const program=isMetal?9:ev.program;
-     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
      if(!item.resumed)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
      if(isDrums)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
      else if(isMetal){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
      else statusEl.textContent='General MIDI · Canal '+(ev.channel+1)+' · Programa '+(ev.program+1);
-   },item.time*1000);
+   },item.time*1000+audioLeadTime*1000);
    midiTimers.push(timer);
  });
  const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
  const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
- midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+220);
+ midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+audioLeadTime*1000+220);
 }
 function pauseMidiPlayback(){
  if(!midiPlaying)return;
@@ -592,7 +606,7 @@ async function resumeMidiPlayback(){
  if(!midiPaused)return;
  try{
    await window.midiSoundfontInit();
-   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now();
+   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now()-120;
    pauseMidiButton.textContent='Ⅱ Pausar';pauseMidiButton.disabled=false;
    midiStop.disabled=false;midiPlay.disabled=true;updateTempo();
    schedulePlaybackFrom(playbackElapsed);
@@ -649,6 +663,7 @@ midiPlay.addEventListener('click',async()=>{
    await window.midiSoundfontInit();
    if(!midiPlaying)return;
    midiPlay.textContent='♫ Reproduciendo';
+   playbackStartedAt=performance.now()-120;
    schedulePlaybackFrom(0);
  }catch(err){
    stopMidiPlayback();statusEl.textContent='No se pudo iniciar el motor SoundFont: '+(err?.message||err);
@@ -660,7 +675,7 @@ document.getElementById('volume').addEventListener('input',e=>{volume=Number(e.t
 document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=Math.max(-2,octaveShift-1);refreshAll()});document.getElementById('octaveUp').addEventListener('click',()=>{octaveShift=Math.min(2,octaveShift+1);refreshAll()});
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
-const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
+const manualDialog=document.getElementById('manualDialog'),manualPageImage=document.getElementById('manualPageImage'),manualPageCount=document.getElementById('manualPageCount'),manualPrev=document.getElementById('manualPrev'),manualNext=document.getElementById('manualNext');let manualPage=1;function showManualPage(page){manualPage=Math.max(1,Math.min(2,page));manualPageImage.src=manualPage===1?'./manual-instrucciones.png':'./manual-instrucciones.png';manualPageImage.alt='Manual de instrucciones del Metalófono LDM, página '+manualPage+' de 2.';manualPageCount.textContent='Página '+manualPage+' de 2';manualPrev.disabled=manualPage===1;manualNext.disabled=manualPage===2;manualNext.textContent=manualPage===2?'Última página':'Siguiente →';}document.getElementById('manualButton').addEventListener('click',()=>{showManualPage(1);manualDialog.showModal();});manualPrev.addEventListener('click',()=>showManualPage(manualPage-1));manualNext.addEventListener('click',()=>showManualPage(manualPage+1));document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});manualDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showManualPage(manualPage-1);if(e.key==='ArrowRight')showManualPage(manualPage+1);});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script>
 <script type="module" id="soundfontModule" src="./midi-soundfont.js"></script>
