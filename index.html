@@ -96,7 +96,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
   <button class="action" id="stopMidi" type="button" disabled>■ Detener</button>
   <label class="midi-channel-label" for="midiChannel">Canal del metalófono (canal 10 reservado para percusión GM)</label><select id="midiChannel" class="midi-channel"><option value="0" selected>Canal 1</option><option value="1">Canal 2</option><option value="2">Canal 3</option><option value="3">Canal 4</option><option value="4">Canal 5</option><option value="5">Canal 6</option><option value="6">Canal 7</option><option value="7">Canal 8</option><option value="8">Canal 9</option><option value="9">Canal 10</option><option value="10">Canal 11</option><option value="11">Canal 12</option><option value="12">Canal 13</option><option value="13">Canal 14</option><option value="14">Canal 15</option><option value="15">Canal 16</option></select>
-  <span id="midiName" class="midi-name">Sin archivo MIDI</span>
+  <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
 <div class="status" id="status" aria-live="polite">Toca una lámina para escuchar su nota.</div><footer>Metalófono · Recurso musical educativo</footer></div>
 <dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><button class="manualClose" id="closeManual" type="button">✕ Cerrar</button></div><img src="./manual-instrucciones.png" alt="Manual de instrucciones original del metalófono."></dialog>
@@ -343,6 +343,14 @@ midiInput.addEventListener('change',async()=>{
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
  finally{midiInput.value='';}
 });
+window.addEventListener('metalofono:musicxml-loaded',e=>{
+ const sourceEvents=e.detail?.events||[];
+ const selected=Number(midiChannel.value);
+ midiEvents=sourceEvents.map(ev=>({...ev,channel:selected,program:9,velocity:100}));
+ midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
+ midiName.textContent='MusicXML: '+(midiName.title||'partitura cargada');
+ statusEl.textContent='Partitura cargada: '+midiEvents.length+' notas. Presiona Reproducir para escucharla e iluminar las láminas.';
+});
 midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
@@ -375,6 +383,7 @@ midiPlay.addEventListener('click',async()=>{
        const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
        const program=isMetal?9:ev.program;
        window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
+       window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
        else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
