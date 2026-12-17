@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v34-reference-geometry';
+const CACHE = 'metalofono-preview-v35-file-loading-ios';
 const FILES = [
   './',
   './index.html',
