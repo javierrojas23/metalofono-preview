@@ -214,7 +214,9 @@
           return new XMLSerializer().serializeToString(doc);
         };
       }
-      const xml=await readMusicXmlFile(file);\n      if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');\n      await osmd.load(xml);
+      const xml=await readMusicXmlFile(file);
+      if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');
+      await osmd.load(xml);
       osmd.render();
       buildScoreSteps();
       viewport.scrollTop=0;viewport.scrollLeft=0;
