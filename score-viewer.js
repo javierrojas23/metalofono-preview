@@ -107,6 +107,7 @@
       toggleButton.setAttribute('aria-pressed','true');
       status.textContent='Partitura cargada. '+scoreSteps.length+' posiciones musicales. Canal '+(selectedChannel+1)+'.';
       window.dispatchEvent(new CustomEvent('metalofono:score-ready',{detail:{events:scorePlaybackEvents.length}}));
+      window.dispatchEvent(new CustomEvent('metalofono:musicxml-loaded',{detail:{events:scorePlaybackEvents.slice(),positions:scoreSteps.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
       status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
