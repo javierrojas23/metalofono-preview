@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v24-pause-resume-rest-cursor';
+const CACHE = 'metalofono-preview-v25-musicxml-ties';
 const FILES = [
   './',
   './index.html',
