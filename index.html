@@ -588,8 +588,11 @@ function setMidiVisual(button,token,on,durationMs=500){
    if(!tokens.size){button.classList.remove('midi-playing');button.style.removeProperty('--midi-duration');midiVisualTokens.delete(button);}
  }
 }
+let midiAudioScheduler=null;
 function clearPlaybackTimers(){
- midiTimers.forEach(clearTimeout);midiTimers=[];if(midiEndTimer){clearTimeout(midiEndTimer);midiEndTimer=null;}
+ midiTimers.forEach(clearTimeout);midiTimers=[];
+ if(midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+ if(midiEndTimer){clearTimeout(midiEndTimer);midiEndTimer=null;}
 }
 function clearMidiVisuals(){
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
@@ -610,18 +613,13 @@ function schedulePlaybackFrom(position){
    let current=timeline[0];
    for(const step of timeline){if(step.time<=position)current=step;else break;}
    window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:current.index}}));
-   // Programar cada posición posterior por índice, no solo por tiempo.
-   // Así no se omiten posiciones consecutivas de silencios que compartan
-   // una marca temporal, y la secuencia continúa correctamente al reanudar.
    timeline.filter(step=>step.index>current.index).forEach(step=>{
      const delay=Math.max(0,(step.time-position)/tempoRate*1000);
-     const timer=setTimeout(()=>{
-       if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
-     },delay);
+     const timer=setTimeout(()=>{if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));},delay);
      midiTimers.push(timer);
    });
  }
- const scheduled=[];
+ const audioQueue=[],visualQueue=[];
  midiEvents.forEach((ev,index)=>{
    const end=ev.start+Math.max(.025,ev.duration);
    if(end<=position)return;
@@ -629,32 +627,46 @@ function schedulePlaybackFrom(position){
    const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
    const button=isMetal?matchingKey(ev.note):null;
    const beginsNow=ev.start<=position;
-   scheduled.push({time:Math.max(0,ev.start-position)/tempoRate,priority:1,type:'on',ev,index,token,button,remaining:(end-Math.max(position,ev.start)),resumed:ev.start<=position});
-   scheduled.push({time:(end-position)/tempoRate,priority:0,type:'off',ev,index,token,button});
+   const onAt=Math.max(0,ev.start-position),offAt=Math.max(0,end-position);
+   audioQueue.push({at:onAt,type:'on',ev,index,program:isMetal?9:ev.program});
+   audioQueue.push({at:offAt,type:'off',ev,index});
+   visualQueue.push({at:onAt,type:'on',ev,index,token,button,remaining:end-Math.max(position,ev.start),resumed:beginsNow});
+   visualQueue.push({at:offAt,type:'off',ev,index,token,button});
  });
- scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
- scheduled.forEach(item=>{
+ audioQueue.sort((a,b)=>a.at-b.at||(a.type==='on'?1:-1)||a.index-b.index);
+ visualQueue.sort((a,b)=>a.at-b.at||(a.type==='on'?1:-1)||a.index-b.index);
+ const audioLead=.18,audioStart=window.sfGetCurrentTime()+audioLead;
+ let audioIndex=0;
+ const pumpAudio=()=>{
+   if(!midiPlaying)return;
+   const horizon=(window.sfGetCurrentTime()-audioStart)+audioLead+.22;
+   while(audioIndex<audioQueue.length&&audioQueue[audioIndex].at/tempoRate<=horizon){
+     const item=audioQueue[audioIndex++],at=audioStart+item.at/tempoRate;
+     if(item.type==='off'){
+       if(!(muteGlockenspielPlayback&&item.ev.channel===0))window.sfScheduleNoteOff(item.ev.channel,item.ev.note,at);
+     }else if(!(muteGlockenspielPlayback&&item.ev.channel===0)){
+       window.sfScheduleNoteOn(item.ev.channel,item.ev.note,item.ev.velocity,item.program,at);
+     }
+   }
+   if(audioIndex>=audioQueue.length&&midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+ };
+ pumpAudio();
+ if(audioIndex<audioQueue.length)midiAudioScheduler=setInterval(pumpAudio,20);
+ visualQueue.forEach(item=>{
    const timer=setTimeout(()=>{
      if(!midiPlaying)return;
      const {ev,token,button}=item;
-     if(item.type==='off'){
-       if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note);
-       if(button)setMidiVisual(button,token,false);
-       return;
-     }
-     const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
-     const program=isMetal?9:ev.program;
-     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
+     if(item.type==='off'){if(button)setMidiVisual(button,token,false);return;}
      if(!item.resumed)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
-     if(isDrums)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
-     else if(isMetal){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
+     if(ev.channel===9)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
+     else if(ev.channel===metalChannel){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
      else statusEl.textContent='General MIDI · Canal '+(ev.channel+1)+' · Programa '+(ev.program+1);
-   },item.time*1000);
+   },item.at/tempoRate*1000);
    midiTimers.push(timer);
  });
  const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
  const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
- midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+220);
+ midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+260);
 }
 function pauseMidiPlayback(){
  if(!midiPlaying)return;
