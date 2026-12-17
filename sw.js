@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v1-experimental-sf3-loader';
+const CACHE = 'metalofono-preview-v2-musicxml-viewer';
 const FILES = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './midi-soundfont.js',
+  './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
   './vendor/spessasynth_core/dist/index.js',
