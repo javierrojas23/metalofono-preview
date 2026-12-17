@@ -95,7 +95,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
-  <button class="action" id="stopMidi" type="button" disabled>■ Detener</button><div class="tempo-control" role="group" aria-label="Ajustar tempo"><span>Tempo</span><button id="tempoDown" type="button" aria-label="Disminuir tempo">−</button><output id="tempoValue" aria-live="polite">100%</output><button id="tempoUp" type="button" aria-label="Aumentar tempo">+</button></div>
+  <button class="action" id="stopMidi" type="button" disabled>■ Detener</button><div class="tempo-control" role="group" aria-label="Ajustar tempo"><span>Tempo</span><button id="tempoDown" type="button" aria-label="Disminuir tempo">−</button><output id="tempoValue" aria-live="polite">100%</output><button id="tempoUp" type="button" aria-label="Aumentar tempo">+</button></div><button class="action" id="muteGlockenspiel" type="button" aria-pressed="false" title="Silencia el audio del canal 1 durante la reproducción; las láminas seguirán sonando al tocarlas">🔊 Silenciar Glockenspiel</button>
   <label class="midi-channel-label" for="midiChannel">Canal del metalófono (canal 10 reservado para percusión GM)</label><select id="midiChannel" class="midi-channel"><option value="0" selected>Canal 1</option><option value="1">Canal 2</option><option value="2">Canal 3</option><option value="3">Canal 4</option><option value="4">Canal 5</option><option value="5">Canal 6</option><option value="6">Canal 7</option><option value="7">Canal 8</option><option value="8">Canal 9</option><option value="9">Canal 10</option><option value="10">Canal 11</option><option value="11">Canal 12</option><option value="12">Canal 13</option><option value="13">Canal 14</option><option value="14">Canal 15</option><option value="15">Canal 16</option></select>
   <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
@@ -182,9 +182,12 @@ window.addEventListener('keydown',e=>{if(!soundfontReady||!keyboardMode||e.repea
 // MIDI Standard File reader. Only MIDI channel 1 (status low nibble 0) is played.
 const midiInput=document.getElementById('midiFile'),midiLoad=document.getElementById('loadMidi'),midiPlay=document.getElementById('playMidi'),midiStop=document.getElementById('stopMidi'),midiName=document.getElementById('midiName'),midiChannel=document.getElementById('midiChannel');
 let midiEvents=[],midiTimers=[],midiPlaying=false,midiEndTimer=null,midiVisualTokens=new Map();
+let muteGlockenspielPlayback=false;
+const muteGlockenspielButton=document.getElementById('muteGlockenspiel');
+muteGlockenspielButton.addEventListener('click',()=>{if(midiPlaying)return;muteGlockenspielPlayback=!muteGlockenspielPlayback;muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Glockenspiel silenciado':'🔊 Silenciar Glockenspiel';statusEl.textContent=muteGlockenspielPlayback?'Glockenspiel silenciado en la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del Glockenspiel activado para la reproducción.';});
 let tempoRate=1;
 const tempoDown=document.getElementById('tempoDown'),tempoUp=document.getElementById('tempoUp'),tempoValue=document.getElementById('tempoValue');
-function updateTempo(){tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||tempoRate<=.5;tempoUp.disabled=midiPlaying||tempoRate>=2;}
+function updateTempo(){tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||tempoRate<=.5;tempoUp.disabled=midiPlaying||tempoRate>=2;muteGlockenspielButton.disabled=midiPlaying;}
 tempoDown.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.max(.5,Math.round((tempoRate-.1)*100)/100);updateTempo();}});
 tempoUp.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.min(2,Math.round((tempoRate+.1)*100)/100);updateTempo();}});
 updateTempo();
@@ -383,13 +386,13 @@ midiPlay.addEventListener('click',async()=>{
        if(!midiPlaying)return;
        const {ev,token,button}=item;
        if(item.type==='off'){
-         window.sfNoteOff(ev.channel,ev.note);
+         if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note);
          if(button)setMidiVisual(button,token,false);
          return;
        }
        const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
        const program=isMetal?9:ev.program;
-       window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
+       if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
        window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
        else if(isMetal){setMidiVisual(button,token,true,ev.duration/tempoRate*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
