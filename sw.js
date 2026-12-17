@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v20-score-cursor-restart';
+const CACHE = 'metalofono-preview-v21-rest-cursor-timeline';
 const FILES = [
   './',
   './index.html',
