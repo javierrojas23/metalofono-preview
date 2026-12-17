@@ -37,11 +37,11 @@
       metadata.set(id,{channel:Math.max(0,Math.min(15,channel)),program:Math.max(0,Math.min(127,program)),semitones});
     });
     const all=[];
-    doc.querySelectorAll(':scope > part').forEach((part,index)=>{
+    [...doc.documentElement.children].filter(el=>el.localName==='part').forEach((part,index)=>{
       const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
       let divisions=1,measureStart=0;
       const raw=[],tempos=[{beat:0,bpm:80}];
-      part.querySelectorAll(':scope > measure').forEach(measure=>{
+      [...part.children].filter(el=>el.localName==='measure').forEach(measure=>{
         let cursor=0,maxCursor=0,previousNoteStart=0;
         for(const child of [...measure.children]){
           const tag=child.localName;
@@ -53,7 +53,7 @@
             cursor+=(tag==='backup'?-1:1)*Number(child.querySelector('duration')?.textContent||0)/divisions;
             maxCursor=Math.max(maxCursor,cursor);
           }else if(tag==='direction'||tag==='sound'){
-            const bpm=Number(child.querySelector('sound')?.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
+            const bpm=Number(child.getAttribute('tempo')||child.querySelector('sound')?.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
             if(bpm>0)tempos.push({beat:measureStart+cursor,bpm});
           }else if(tag==='note'){
             const duration=Number(child.querySelector('duration')?.textContent||0)/divisions;
