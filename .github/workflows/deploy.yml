@@ -2,7 +2,7 @@ name: Deploy Metalofono Preview
 
 on:
   push:
-    branches: [main]
+    branches: [metalofono-v43-audio-scheduler-experimental]
   workflow_dispatch:
 
 permissions:
