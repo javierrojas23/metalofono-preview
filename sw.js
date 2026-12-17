@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v6-musicxml-midi-playback';
+const CACHE = 'metalofono-preview-v7-tempo-control';
 const FILES = [
   './',
   './index.html',
