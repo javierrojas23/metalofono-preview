@@ -19,7 +19,7 @@ wood{} .wood{height:13px;border-radius:8px;background:linear-gradient(180deg,#d0
 .key.natural{height:var(--natural-height);width:100%;align-self:end;z-index:1}.key.acc{position:relative;top:0;left:auto;grid-row:1;width:35%;height:var(--acc-height);justify-self:center;z-index:4;border-radius:7px 7px 10px 10px;padding-bottom:9px;pointer-events:auto;box-shadow:inset 0 2px 4px #ffffff65,inset 0 -8px 12px #0003,0 7px 10px #0009}
 .key .shine{position:absolute;top:7px;left:25%;width:50%;height:3px;border-radius:50%;background:#fff9;filter:blur(1px)}.key .note{font-weight:850;font-size:clamp(10px,1.05vw,14px);white-space:nowrap}.key .oct{font-size:10px;opacity:.9;margin-top:3px}.kbd{display:none;position:static;transform:none;align-self:center;margin:0 0 5px;padding:2px 6px;border:1px solid #ffffff80;border-radius:6px;background:#18232dcc;font-size:11px;font-weight:700;line-height:1.25;text-shadow:none;order:2}.key .note{order:3}.key .oct{order:4}.keyboard-mode .kbd{display:block}.keyboard-mode .key{padding-bottom:12px}.key.acc .note{font-size:clamp(9px,.9vw,12px)}.key.acc .kbd{margin-bottom:4px}
 .manual{margin:24px auto 0;max-width:1200px}.manual img{display:block;width:100%;height:auto;border:1px solid #496b7a;border-radius:18px;box-shadow:0 14px 36px #0005}.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto 0}.control,.action{display:flex;align-items:center;gap:9px;background:#203746;border:1px solid #496171;border-radius:13px;padding:9px 12px;color:var(--ink);font-size:13px}.action{cursor:pointer}.action:active{transform:translateY(1px);background:#2c4a5d}.control button{border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;padding:0 4px}input[type=range]{width:100px;accent-color:var(--accent)}#volumeValue{min-width:34px;text-align:right;color:var(--muted)}.action[aria-pressed=true]{background:#36566a;border-color:#91b2c3}
-.midi-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 0}.midi-name{font-size:12px;color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.midi-channel-label{font-size:12px;color:var(--muted)}.midi-channel{background:#203746;color:var(--ink);border:1px solid #496171;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}.action:disabled{opacity:.42;cursor:not-allowed}.key .kbd{z-index:2}.keyboard-mode .key{justify-content:flex-end}\n.status{text-align:center;color:#b7c8d0;font-size:12px;margin-top:12px;min-height:18px}footer{text-align:center;color:#8196a2;font-size:11px;margin:16px 0 0}
+.midi-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 0}.midi-name{font-size:12px;color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.midi-channel-label{font-size:12px;color:var(--muted)}.tempo-control{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #496171;border-radius:13px;background:#203746;color:var(--ink);font-size:13px}.tempo-control button{min-width:28px;height:28px;border:1px solid #607887;border-radius:8px;background:#29485b;color:#fff;font-size:19px;line-height:1;cursor:pointer}.tempo-control button:disabled{opacity:.4;cursor:not-allowed}#tempoValue{min-width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.midi-channel{background:#203746;color:var(--ink);border:1px solid #496171;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}.action:disabled{opacity:.42;cursor:not-allowed}.key .kbd{z-index:2}.keyboard-mode .key{justify-content:flex-end}\n.status{text-align:center;color:#b7c8d0;font-size:12px;margin-top:12px;min-height:18px}footer{text-align:center;color:#8196a2;font-size:11px;margin:16px 0 0}
 dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;color:#273640;width:min(92vw,500px);max-height:90vh;box-shadow:0 24px 80px #0009}dialog::backdrop{background:#0008;backdrop-filter:blur(3px)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #dce3e7;font-size:20px;font-weight:700}.close{border:0;background:transparent;color:#5a6870;font-size:27px;cursor:pointer}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;border-bottom:1px solid #e2e7ea;font-size:15px}.setting small{display:block;color:#66757d;font-size:11px;margin-top:3px}.setting select,.setting input[type=color]{border:1px solid #b9c4ca;border-radius:8px;background:#fff;color:#273640;padding:9px;max-width:220px}.palette-preview{display:flex;gap:4px;margin-top:7px}.palette-preview i{display:block;width:17px;height:17px;border-radius:4px}.modal-note{padding:13px 20px;color:#65747c;font-size:12px}
 @media(hover:hover) and (pointer:fine){#keyboardToggle{display:flex}}
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
@@ -95,7 +95,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
-  <button class="action" id="stopMidi" type="button" disabled>■ Detener</button>
+  <button class="action" id="stopMidi" type="button" disabled>■ Detener</button><div class="tempo-control" role="group" aria-label="Ajustar tempo"><span>Tempo</span><button id="tempoDown" type="button" aria-label="Disminuir tempo">−</button><output id="tempoValue" aria-live="polite">100%</output><button id="tempoUp" type="button" aria-label="Aumentar tempo">+</button></div>
   <label class="midi-channel-label" for="midiChannel">Canal del metalófono (canal 10 reservado para percusión GM)</label><select id="midiChannel" class="midi-channel"><option value="0" selected>Canal 1</option><option value="1">Canal 2</option><option value="2">Canal 3</option><option value="3">Canal 4</option><option value="4">Canal 5</option><option value="5">Canal 6</option><option value="6">Canal 7</option><option value="7">Canal 8</option><option value="8">Canal 9</option><option value="9">Canal 10</option><option value="10">Canal 11</option><option value="11">Canal 12</option><option value="12">Canal 13</option><option value="13">Canal 14</option><option value="14">Canal 15</option><option value="15">Canal 16</option></select>
   <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
@@ -182,6 +182,12 @@ window.addEventListener('keydown',e=>{if(!soundfontReady||!keyboardMode||e.repea
 // MIDI Standard File reader. Only MIDI channel 1 (status low nibble 0) is played.
 const midiInput=document.getElementById('midiFile'),midiLoad=document.getElementById('loadMidi'),midiPlay=document.getElementById('playMidi'),midiStop=document.getElementById('stopMidi'),midiName=document.getElementById('midiName'),midiChannel=document.getElementById('midiChannel');
 let midiEvents=[],midiTimers=[],midiPlaying=false,midiEndTimer=null,midiVisualTokens=new Map();
+let tempoRate=1;
+const tempoDown=document.getElementById('tempoDown'),tempoUp=document.getElementById('tempoUp'),tempoValue=document.getElementById('tempoValue');
+function updateTempo(){tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||tempoRate<=.5;tempoUp.disabled=midiPlaying||tempoRate>=2;}
+tempoDown.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.max(.5,Math.round((tempoRate-.1)*100)/100);updateTempo();}});
+tempoUp.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.min(2,Math.round((tempoRate+.1)*100)/100);updateTempo();}});
+updateTempo();
 function readVLQ(bytes,state){let value=0,b;do{if(state.i>=bytes.length)throw Error('Archivo MIDI incompleto.');b=bytes[state.i++];value=(value<<7)|(b&127);}while(b&128);return value;}
 function parseMidi(buffer){
  const bytes=new Uint8Array(buffer);let pos=0;
@@ -308,7 +314,7 @@ function setMidiVisual(button,token,on,durationMs=500){
 }
 function stopMidiPlayback(){
  midiTimers.forEach(clearTimeout);midiTimers=[];if(midiEndTimer)clearTimeout(midiEndTimer);
- midiPlaying=false;midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';
+ midiPlaying=false;midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';updateTempo();
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
  if(window.sfStopAll)window.sfStopAll();
 }
@@ -355,7 +361,7 @@ window.addEventListener('metalofono:musicxml-loaded',e=>{
 midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
- stopMidiPlayback();midiPlaying=true;midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
+ stopMidiPlayback();midiPlaying=true;updateTempo();midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
  const metalChannel=Number(midiChannel.value);
  try{
    await window.midiSoundfontInit();
@@ -368,8 +374,8 @@ midiPlay.addEventListener('click',async()=>{
      const token=index+'-'+ev.channel+'-'+ev.note;
      const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
      const button=isMetal?matchingKey(ev.note):null;
-     scheduled.push({time:ev.start,priority:1,type:'on',ev,index,token,button});
-     scheduled.push({time:ev.start+Math.max(0.025,ev.duration),priority:0,type:'off',ev,index,token,button});
+     scheduled.push({time:ev.start/tempoRate,priority:1,type:'on',ev,index,token,button});
+     scheduled.push({time:(ev.start+Math.max(0.025,ev.duration))/tempoRate,priority:0,type:'off',ev,index,token,button});
    });
    scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
    scheduled.forEach(item=>{
@@ -386,13 +392,13 @@ midiPlay.addEventListener('click',async()=>{
        window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
        window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
-       else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
+       else if(isMetal){setMidiVisual(button,token,true,ev.duration/tempoRate*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
      },item.time*1000);
      midiTimers.push(timer);
    });
    const last=Math.max(...midiEvents.map(e=>e.start+e.duration));
-   midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción MIDI finalizada.';},last*1000+220);
+   midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción MIDI finalizada.';},last/tempoRate*1000+220);
  }catch(err){
    stopMidiPlayback();statusEl.textContent='No se pudo iniciar el motor SoundFont: '+(err?.message||err);
  }
