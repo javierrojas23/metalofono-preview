@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v39-audio-scheduler';
+const CACHE = 'metalofono-preview-v40-mobile-layout';
 const FILES = [
   './',
   './index.html',
