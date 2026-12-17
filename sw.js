@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v15-panel-rail-balance';
+const CACHE = 'metalofono-preview-v16-balanced-rail-gaps';
 const FILES = [
   './',
   './index.html',
