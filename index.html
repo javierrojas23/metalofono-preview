@@ -339,8 +339,14 @@ function schedulePlaybackFrom(position){
    let current=timeline[0];
    for(const step of timeline){if(step.time<=position)current=step;else break;}
    window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:current.index}}));
-   timeline.filter(step=>step.time>position).forEach(step=>{
-     const timer=setTimeout(()=>{if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));},(step.time-position)/tempoRate*1000);
+   // Programar cada posición posterior por índice, no solo por tiempo.
+   // Así no se omiten posiciones consecutivas de silencios que compartan
+   // una marca temporal, y la secuencia continúa correctamente al reanudar.
+   timeline.filter(step=>step.index>current.index).forEach(step=>{
+     const delay=Math.max(0,(step.time-position)/tempoRate*1000);
+     const timer=setTimeout(()=>{
+       if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
+     },delay);
      midiTimers.push(timer);
    });
  }
