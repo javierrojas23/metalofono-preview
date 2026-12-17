@@ -640,13 +640,20 @@ function schedulePlaybackFrom(position){
  const pumpAudio=()=>{
    if(!midiPlaying)return;
    const horizon=(window.sfGetCurrentTime()-audioStart)+audioLead+.22;
-   while(audioIndex<audioQueue.length&&audioQueue[audioIndex].at/tempoRate<=horizon){
-     const item=audioQueue[audioIndex++],at=audioStart+item.at/tempoRate;
-     if(item.type==='off'){
-       if(!(muteGlockenspielPlayback&&item.ev.channel===0))window.sfScheduleNoteOff(item.ev.channel,item.ev.note,at);
-     }else if(!(muteGlockenspielPlayback&&item.ev.channel===0)){
-       window.sfScheduleNoteOn(item.ev.channel,item.ev.note,item.ev.velocity,item.program,at);
+   try{
+     while(audioIndex<audioQueue.length&&audioQueue[audioIndex].at/tempoRate<=horizon){
+       const item=audioQueue[audioIndex++],at=audioStart+item.at/tempoRate;
+       if(item.type==='off'){
+         if(!(muteGlockenspielPlayback&&item.ev.channel===0))window.sfScheduleNoteOff(item.ev.channel,item.ev.note,at);
+       }else if(!(muteGlockenspielPlayback&&item.ev.channel===0)){
+         window.sfScheduleNoteOn(item.ev.channel,item.ev.note,item.ev.velocity,item.program,at);
+       }
      }
+   }catch(error){
+     if(midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+     statusEl.textContent='Error al programar el audio MIDI: '+(error?.message||error);
+     console.error('MIDI audio scheduler:',error);
+     return;
    }
    if(audioIndex>=audioQueue.length&&midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
  };
