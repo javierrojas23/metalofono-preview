@@ -41,9 +41,29 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 #musicXmlFile{display:none}
 .instrument{min-width:0;padding-top:0}
 #notationToggle[hidden]{display:none}
+/* Navegación horizontal del instrumento */
+.instrument-navigation{display:flex;align-items:center;gap:12px;width:min(100%,760px);margin:10px auto 2px;padding:9px 12px;border:1px solid #496171;border-radius:13px;background:#203746}
+.instrument-navigation[hidden]{display:none}
+.instrument-navigation label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:#dce7eb;font-size:12px}
+.instrument-navigation input[type=range]{width:100%;min-width:0;accent-color:var(--accent);cursor:pointer}
+.instrument-navigation button{flex:0 0 auto;min-width:42px;min-height:38px;justify-content:center;font-size:18px}
+.instrument-navigation button[aria-pressed=true]{background:#36566a;border-color:#f2c66d}
+.keys-viewport.scroll-locked{overflow-x:hidden;touch-action:pan-y}
+.instrument-navigation input:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.instrument-navigation{margin:8px 4px 2px;width:calc(100% - 8px);gap:8px;padding:8px 10px}}
 @media(max-width:700px){#notationViewport{height:clamp(125px,21vh,180px);min-height:125px;padding:7px 8px}#notationScore{min-width:600px}.notation-toolbar{padding:8px 10px}}
 @media(orientation:landscape) and (max-height:520px){#notationViewport{height:clamp(105px,23vh,145px);min-height:105px}}
 /* Pantalla de preparación del motor Glockenspiel */
+/* Orientación horizontal obligatoria en móviles y tablets */
+#orientationGate{display:none;position:fixed;inset:0;z-index:11000;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#294658,#101e29 70%);color:#f4f7f8;text-align:center}
+#orientationGate .orientation-card{width:min(100%,390px);padding:28px 22px;border:1px solid #607887;border-radius:22px;background:linear-gradient(160deg,#203b4d,#12232f);box-shadow:0 24px 80px #0009}
+#orientationGate .orientation-icon{font-size:48px;line-height:1;margin-bottom:16px}
+#orientationGate h2{margin:0 0 10px;font-size:23px}
+#orientationGate p{margin:0;color:#c0d0d8;font-size:14px;line-height:1.55}
+#orientationGate button{margin-top:18px;padding:11px 17px;border:1px solid #d7b56e;border-radius:12px;background:#d7b56e;color:#1a2a34;font:inherit;font-weight:750;cursor:pointer}
+body.mobile-device.portrait-mode #orientationGate{display:flex}
+body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
+@media(orientation:portrait) and (max-width:700px){#orientationGate{padding:16px}}
 #soundfontLoader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(8,20,29,.96);backdrop-filter:blur(10px)}
 #soundfontLoader[hidden]{display:none}
 .loader-card{width:min(100%,420px);padding:28px 24px;border:1px solid #607887;border-radius:22px;background:linear-gradient(160deg,#203b4d,#12232f);box-shadow:0 24px 80px #0009;text-align:center}
@@ -64,7 +84,15 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 .key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
 #manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;justify-content:flex-end;padding:2px 2px 10px}#manualDialog .manualClose{border:1px solid #829aa8;border-radius:10px;padding:8px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog img{display:block;width:100%;height:auto;max-height:calc(92vh - 70px);object-fit:contain;border-radius:10px}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
 </style>
-</head><body><div id="soundfontLoader" role="status" aria-live="polite">
+</head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
+  <div class="orientation-card">
+    <div class="orientation-icon" aria-hidden="true">↻</div>
+    <h2 id="orientationTitle">Gira tu dispositivo</h2>
+    <p>Metalófono LDM está diseñado para utilizarse en pantalla horizontal. Gira tu celular o tablet para continuar.</p>
+    <button id="orientationTry" type="button">Intentar activar pantalla horizontal</button>
+  </div>
+</div>
+<div id="soundfontLoader" role="status" aria-live="polite">
   <div class="loader-card">
     <div class="loader-logo" aria-hidden="true">♫</div>
     <h2>Metalófono LDM</h2>
@@ -89,6 +117,10 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <div id="notationStatus" aria-live="polite">Carga una partitura MusicXML para visualizarla.</div>
 </section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
+<div class="instrument-navigation" id="instrumentNavigation" hidden>
+  <label for="instrumentScroll"><span>Desplazar instrumento</span><input id="instrumentScroll" type="range" min="0" max="0" value="0" step="1" aria-label="Desplazamiento horizontal de las láminas"></label>
+  <button class="action" id="instrumentLock" type="button" aria-pressed="false" aria-label="Bloquear posición del instrumento" title="Bloquear posición">🔓</button>
+</div>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
 <button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
@@ -108,6 +140,28 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <div class="setting"><div><strong>Vista de teclado</strong><small>Mostrar las teclas QWERTY sobre las láminas (computador).</small></div><span id="keyboardSettingState">Táctil</span></div>
 <div class="modal-note">Los colores de Boomwhackers (LDM) reproducen la codificación de los metalófonos del Liceo de Música.</div></dialog>
 <script>
+// En móviles y tablets, la interfaz solo se habilita en orientación horizontal.
+const mobileDeviceQuery=window.matchMedia('(pointer: coarse) and (max-width: 1366px)');
+const portraitQuery=window.matchMedia('(orientation: portrait)');
+function updateOrientationGate(){
+ const mobile=mobileDeviceQuery.matches;
+ const portrait=portraitQuery.matches;
+ document.body.classList.toggle('mobile-device',mobile);
+ document.body.classList.toggle('portrait-mode',mobile&&portrait);
+}
+mobileDeviceQuery.addEventListener?.('change',updateOrientationGate);
+portraitQuery.addEventListener?.('change',updateOrientationGate);
+window.addEventListener('orientationchange',updateOrientationGate);
+window.addEventListener('resize',updateOrientationGate);
+updateOrientationGate();
+document.getElementById('orientationTry').addEventListener('click',async()=>{
+ try{
+  if(screen.orientation?.lock)await screen.orientation.lock('landscape');
+ }catch(error){
+  // El navegador puede restringir el bloqueo; el aviso de giro manual permanece activo.
+ }
+ updateOrientationGate();
+});
 // Extensión cromática de SOL5 a SOL7: 25 semitonos, con 15 naturales y 10 alteradas.
 const naturalMidis=[79,81,83,84,86,88,89,91,93,95,96,98,100,101,103];
 const accidentalMidis=[80,82,85,87,90,92,94,97,99,102];
@@ -153,8 +207,42 @@ function pitchName(midi,acc){const pc=midi%12;return acc?(accidentalMode==='shar
 function labelFor(midi,acc){return `${pitchName(midi,acc)} ${Math.floor(midi/12)-1}`}
 function colorFor(midi,acc){const pc=midi%12;if(palette==='mono')return '#9aaab2';if(palette==='ldm')return acc?ldmAccidental:naturalColors[pc];const map=palette==='musicacolores'?musicColors:chromaColors;if(!acc)return map[pc];const lower=(pc+11)%12,upper=(pc+1)%12;return mix(map[lower]||'#888888',map[upper]||'#888888',.5)}
 function refreshKey(b){const m=Number(b.dataset.midi),acc=b.dataset.acc==='1',sounding=m+octaveShift*12,c=colorFor(m,acc);b.querySelector('.note').textContent=pitchName(sounding,acc);b.querySelector('.oct').textContent=Math.floor(sounding/12)-1;b.setAttribute('aria-label',labelFor(sounding,acc));b.style.background=`linear-gradient(145deg,${mix(c,'#ffffff',.22)},${c} 55%,${mix(c,'#000000',.2)})`;b.querySelector('.kbd').textContent=b.dataset.kbd}
-function addKey(m,acc,parent,i){const b=document.createElement('button');b.type='button';b.disabled=!soundfontReady;b.className='key '+(acc?'acc':'natural');b.dataset.midi=m;b.dataset.acc=acc?'1':'0';b.dataset.kbd=(acc?accidentalKeys:naturalKeys)[i];if(acc){const after=accidentalAfter[i];b.style.gridColumn=`${after+1} / span 2`;b.style.setProperty('--acc-height',`${Math.round(151-i*2.7)}px`)}else{const h=244-i*5.2;b.style.setProperty('--natural-height',`${h}px`)}b.innerHTML='<span class="shine"></span><span class="kbd"></span><span class="note"></span><span class="oct"></span>';b.addEventListener('pointerdown',e=>{e.preventDefault();playNote(m,b)});b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();playNote(m,b)}});parent.appendChild(b);refreshKey(b)}
+function addKey(m,acc,parent,i){const b=document.createElement('button');b.type='button';b.disabled=!soundfontReady;b.className='key '+(acc?'acc':'natural');b.dataset.midi=m;b.dataset.acc=acc?'1':'0';b.dataset.kbd=(acc?accidentalKeys:naturalKeys)[i];if(acc){const after=accidentalAfter[i];b.style.gridColumn=`${after+1} / span 2`;b.style.setProperty('--acc-height',`${Math.round(151-i*2.7)}px`)}else{const h=244-i*5.2;b.style.setProperty('--natural-height',`${h}px`)}b.innerHTML='<span class="shine"></span><span class="kbd"></span><span class="note"></span><span class="oct"></span>';let pointerStart=null;b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY}});b.addEventListener('pointerup',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved<9)playNote(m,b)});b.addEventListener('pointercancel',()=>{pointerStart=null});b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();playNote(m,b)}});parent.appendChild(b);refreshKey(b)}
 naturalMidis.forEach((m,i)=>addKey(m,false,naturalsEl,i));accidentalMidis.forEach((m,i)=>addKey(m,true,accidentalsEl,i));
+// Control de desplazamiento: solo aparece cuando el ancho real del teclado excede el viewport.
+const instrumentViewport=document.getElementById('viewport'),instrumentNavigation=document.getElementById('instrumentNavigation'),instrumentScroll=document.getElementById('instrumentScroll'),instrumentLock=document.getElementById('instrumentLock');
+let instrumentScrollLocked=false;
+function updateInstrumentNavigation(){
+ const max=Math.max(0,instrumentViewport.scrollWidth-instrumentViewport.clientWidth);
+ const needed=max>2;
+ instrumentNavigation.hidden=!needed;
+ instrumentScroll.max=String(Math.round(max));
+ instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
+ if(!needed&&instrumentScrollLocked)setInstrumentScrollLocked(false);
+}
+function setInstrumentScrollLocked(locked){
+ instrumentScrollLocked=locked;
+ instrumentViewport.classList.toggle('scroll-locked',locked);
+ instrumentScroll.disabled=locked;
+ instrumentLock.setAttribute('aria-pressed',String(locked));
+ instrumentLock.textContent=locked?'🔒':'🔓';
+ instrumentLock.setAttribute('aria-label',locked?'Desbloquear posición del instrumento':'Bloquear posición del instrumento');
+ instrumentLock.title=locked?'Desbloquear posición':'Bloquear posición';
+}
+instrumentScroll.addEventListener('input',()=>{
+ if(!instrumentScrollLocked)instrumentViewport.scrollLeft=Number(instrumentScroll.value);
+});
+instrumentViewport.addEventListener('scroll',()=>{
+ if(!instrumentScrollLocked)instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
+},{passive:true});
+instrumentLock.addEventListener('click',()=>setInstrumentScrollLocked(!instrumentScrollLocked));
+if('ResizeObserver'in window){
+ const instrumentResizeObserver=new ResizeObserver(updateInstrumentNavigation);
+ instrumentResizeObserver.observe(instrumentViewport);
+ instrumentResizeObserver.observe(document.getElementById('board'));
+}else window.addEventListener('resize',updateInstrumentNavigation);
+window.addEventListener('orientationchange',()=>setTimeout(updateInstrumentNavigation,120));
+requestAnimationFrame(updateInstrumentNavigation);
 function refreshAll(){document.querySelectorAll('.key').forEach(refreshKey);document.getElementById('octaveLabel').textContent=`Octava ${octaveShift>0?'+':''}${octaveShift}`;document.getElementById('enharmonicButton').textContent=accidentalMode==='sharp'?'♯ Sostenidos':'♭ Bemoles';document.getElementById('keyboardToggle').setAttribute('aria-pressed',String(keyboardMode));document.getElementById('board').classList.toggle('keyboard-mode',keyboardMode);document.getElementById('keyboardSettingState').textContent=keyboardMode?'QWERTY activo':'Táctil'}
 function initAudio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();master=audioCtx.createGain();master.gain.value=volume;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();return true}
 function triggerTone(midi,button=null,highlightMs=170,source='touch'){
