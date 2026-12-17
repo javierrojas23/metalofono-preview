@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v29-mobile-keys';
+const CACHE = 'metalofono-preview-v30-reference-geometry';
 const FILES = [
   './',
   './index.html',
