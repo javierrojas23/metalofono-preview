@@ -1,0 +1,140 @@
+(() => {
+  const app=document.getElementById('instrumentApp');
+  const panel=document.getElementById('notationPanel');
+  const fileInput=document.getElementById('musicXmlFile');
+  const loadButton=document.getElementById('loadMusicXml');
+  const toggleButton=document.getElementById('notationToggle');
+  const viewport=document.getElementById('notationViewport');
+  const scoreHost=document.getElementById('notationScore');
+  const status=document.getElementById('notationStatus');
+  const channelSelect=document.getElementById('midiChannel');
+  const channelLabel=document.getElementById('notationChannel');
+  const midiInput=document.getElementById('midiFile');
+  const midiName=document.getElementById('midiName');
+  let osmd=null,scoreSteps=[],cursorIndex=0,selectedChannel=0,octaveCompensation=24,hasMidi=false,scoreReady=false,lastHighlightedNotes=[];
+  const notePitchToMidi=(note)=>{
+    const m=/^([A-G])([#b]?)(-?\d+)$/.exec(note||'');if(!m)return null;
+    const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);
+    return (Number(m[3])+1)*12+pc;
+  };
+  function scrollCursorIntoView(){
+    const el=osmd?.cursor?.cursorElement;if(!el)return;
+    const r=el.getBoundingClientRect(),v=viewport.getBoundingClientRect();
+    if(r.left<v.left+95||r.right>v.right-35){
+      viewport.scrollTo({left:Math.max(0,viewport.scrollLeft+(r.left-v.left)-viewport.clientWidth*.55),behavior:'auto'});
+    }
+  }
+  let scorePlaybackEvents=[];
+  function buildScoreSteps(){
+    scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;
+    const c=osmd.cursor;c.reset();c.show();
+    const it=c.Iterator;let guard=0,elapsed=0,previousBeat=0,previousBpm=80;
+    while(!it.EndReached&&guard++<100000){
+      const t=it.CurrentEnrolledTimestamp;
+      const beat=Number(t?.RealValue??t?.realValue??0)*4;
+      const bpm=Number(it.CurrentBpm||it.CurrentMeasure?.TempoInBPM||80)||80;
+      if(guard>1)elapsed+=Math.max(0,beat-previousBeat)*60/previousBpm;
+      const notes=c.NotesUnderCursor();
+      const pitches=notes.filter(n=>n&&!n.isRest()).map(n=>notePitchToMidi(n.Pitch?.ToStringShort?.(3))).filter(Number.isFinite);
+      scoreSteps.push({beat,pitches});
+      for(const note of notes){
+        if(!note||note.isRest())continue;
+        const pitch=notePitchToMidi(note.Pitch?.ToStringShort?.(3));
+        if(!Number.isFinite(pitch))continue;
+        const length=Number(note.Length?.RealValue??note.Length?.realValue??0);
+        const duration=Math.max(.045,length*4*60/bpm);
+        scorePlaybackEvents.push({channel:0,note:pitch+24,velocity:100,program:9,start:elapsed,startBeat:beat,duration});
+      }
+      previousBeat=beat;previousBpm=bpm;c.next();
+    }
+    c.reset();c.show();c.hide();
+    window.getMusicXmlPlaybackEvents=()=>scorePlaybackEvents.slice();
+  }
+  function advanceToMidiEvent(ev){
+    if(!osmd?.cursor||!scoreSteps.length)return;
+    const beat=Number(ev.startBeat??0);
+    const sounding=Number(ev.note);
+    let best=0,bestCost=Infinity;
+    for(let i=0;i<scoreSteps.length;i++){
+      const step=scoreSteps[i],timeCost=Math.abs(step.beat-beat);
+      const pitchMatch=step.pitches.some(p=>p+octaveCompensation===sounding);
+      const cost=timeCost+(pitchMatch?0:0.16);
+      if(cost<bestCost){bestCost=cost;best=i;}
+      if(step.beat>beat+.5&&timeCost>bestCost)break;
+    }
+    const cursor=osmd.cursor;
+    if(cursorIndex>best){cursor.reset();cursorIndex=0;}
+    cursor.show();
+    while(cursorIndex<best&&!cursor.Iterator.EndReached){cursor.next();cursorIndex++;}
+    lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));
+    lastHighlightedNotes=[];
+    if(typeof cursor.GNotesUnderCursor==='function'){
+      lastHighlightedNotes=cursor.GNotesUnderCursor().map(note=>note.getSVGGElement?.()).filter(Boolean);
+      lastHighlightedNotes.forEach(el=>el.classList.add('musicxml-current-note'));
+    }
+    scrollCursorIntoView();
+  }
+  function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
+  channelSelect.addEventListener('change',()=>{refreshChannel();window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));});
+  async function loadScore(file){
+    if(!file)return;
+    try{
+      status.textContent='Procesando partitura MusicXML…';
+      if(!osmd){
+        if(!window.opensheetmusicdisplay?.OpenSheetMusicDisplay)throw new Error('No se pudo cargar el motor de notación musical.');
+        osmd=new window.opensheetmusicdisplay.OpenSheetMusicDisplay(scoreHost,{
+          backend:'svg',autoResize:true,renderSingleHorizontalStaffline:true,
+          followCursor:false,drawTitle:false,drawComposer:false,drawCredits:false,
+          drawPartNames:false,drawPartAbbreviations:false,pageBackgroundColor:'#f7f8fa',
+          cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
+        });
+        osmd.OnXMLRead=(xml)=>{
+          const doc=new DOMParser().parseFromString(xml,'application/xml');
+          if(doc.querySelector('parsererror'))return xml;
+          const hasWrittenTransposition=doc.querySelector('transpose');
+          octaveCompensation=24;
+          if(!hasWrittenTransposition){
+            doc.querySelectorAll('note pitch octave').forEach(node=>{
+              const n=Number(node.textContent);if(Number.isFinite(n))node.textContent=String(n-2);
+            });
+          }
+          return new XMLSerializer().serializeToString(doc);
+        };
+      }
+      await osmd.load(file);
+      osmd.render();
+      buildScoreSteps();
+      scoreReady=true;panel.classList.add('ready');app.classList.add('split-mode');
+      toggleButton.hidden=false;toggleButton.textContent='Ocultar partitura';
+      toggleButton.setAttribute('aria-pressed','true');
+      status.textContent='Partitura cargada. '+scoreSteps.length+' posiciones musicales. Canal '+(selectedChannel+1)+'.';
+      window.dispatchEvent(new CustomEvent('metalofono:score-ready',{detail:{events:scorePlaybackEvents.length}}));
+    }catch(err){
+      scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
+      status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
+    }
+  }
+  loadButton.addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];fileInput.value='';loadScore(file);});
+  toggleButton.addEventListener('click',()=>{
+    if(!scoreReady)return;
+    const visible=panel.classList.toggle('ready');
+    app.classList.toggle('split-mode',visible);
+    toggleButton.textContent=visible?'Ocultar partitura':'Ver partitura';
+    toggleButton.setAttribute('aria-pressed',String(visible));
+    if(visible&&osmd){osmd.render();buildScoreSteps();}
+  });
+    window.addEventListener('metalofono:midi-loaded',e=>{
+    hasMidi=true;const events=e.detail?.events||[];
+    status.textContent='MIDI cargado: '+events.length+' notas. '+(scoreReady?'Listo para sincronizar.':'Carga también el MusicXML correspondiente.');
+  });
+  window.addEventListener('metalofono:note',e=>{
+    const ev=e.detail?.event;if(!scoreReady||!ev||Number(ev.channel)!==selectedChannel)return;
+    advanceToMidiEvent(ev);
+  });
+  window.addEventListener('metalofono:channel',refreshChannel);
+  window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
+  window.addEventListener('metalofono:play-start',()=>{lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));lastHighlightedNotes=[];if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
+  window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
+  refreshChannel();
+})();
