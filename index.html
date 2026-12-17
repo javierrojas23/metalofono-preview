@@ -311,13 +311,37 @@ function stopMidiPlayback(){
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
  if(window.sfStopAll)window.sfStopAll();
 }
-midiLoad.addEventListener('click',()=>midiInput.click());
+midiLoad.addEventListener('click',()=>{midiInput.value='';midiInput.click();});
 midiInput.addEventListener('change',async()=>{
  const file=midiInput.files?.[0];if(!file)return;stopMidiPlayback();
- try{midiEvents=parseMidi(await file.arrayBuffer());midiName.textContent=file.name;midiName.title=file.name;midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
-   const channelCounts=[...new Set(midiEvents.map(e=>e.channel+1))].sort((a,b)=>a-b).join(', ');
-   statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}.`;
+ const extension=(file.name.split('.').pop()||'').toLowerCase();
+ const isMusicXml=['xml','musicxml','mxl'].includes(extension);
+ const isMidi=['mid','midi'].includes(extension)||/midi/.test(file.type);
+ midiPlay.disabled=true;midiStop.disabled=true;midiEvents=[];
+ midiName.textContent=file.name;midiName.title=file.name;
+ if(isMusicXml){
+  if(typeof window.openMusicXmlFile!=='function'){
+   statusEl.textContent='El visor MusicXML todavía no está disponible. Recarga la aplicación e inténtalo nuevamente.';
+   return;
+  }
+  midiName.textContent='MusicXML: '+file.name;
+  statusEl.textContent='Abriendo partitura…';
+  window.hideMusicXmlScore?.();
+  window.openMusicXmlFile(file);
+  return;
+ }
+ if(!isMidi){
+  midiName.textContent='Formato no compatible';
+  statusEl.textContent='Selecciona MusicXML (.xml, .musicxml, .mxl) o MIDI (.mid, .midi).';
+  return;
+ }
+ window.hideMusicXmlScore?.();
+ try{
+  midiEvents=parseMidi(await file.arrayBuffer());midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
+  const channelCounts=[...new Set(midiEvents.map(e=>e.channel+1))].sort((a,b)=>a-b).join(', ');
+  statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}. La reproducción iluminará las láminas sin mostrar partitura.`;
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
+ finally{midiInput.value='';}
 });
 midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
