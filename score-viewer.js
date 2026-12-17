@@ -158,6 +158,7 @@
       await osmd.load(file);
       osmd.render();
       buildScoreSteps();
+      viewport.scrollTop=0;viewport.scrollLeft=0;
       scoreReady=true;panel.classList.add('ready');panel.classList.remove('collapsed');app.classList.add('split-mode');
       toggleButton.hidden=false;toggleButton.textContent='Ocultar partitura';
       toggleButton.setAttribute('aria-pressed','true');
