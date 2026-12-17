@@ -182,6 +182,35 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 #soundfontRetry[hidden]{display:none}
 @keyframes loaderPulse{from{opacity:.45}to{opacity:1}}
 .key:disabled{cursor:wait;opacity:.72;filter:saturate(.65)}
+
+/* Diseño móvil compacto: láminas naturales y alteradas alineadas arriba,
+   con alteradas más cortas, como en la referencia del usuario. */
+@media(pointer:coarse) and (max-width:1366px){
+ .board{height:280px!important}
+ .natural-row,.accidental-row{
+  top:0!important;bottom:0!important;
+  grid-template-columns:repeat(15,68px)!important;
+  gap:4px!important;align-items:start!important;
+ }
+ .key.natural{
+  height:var(--natural-height)!important;
+  transform:none!important;transform-origin:top!important;
+ }
+ .key.acc{
+  height:var(--acc-height)!important;
+  width:48px!important;align-self:start!important;
+  transform:none!important;transform-origin:top!important;
+  padding-bottom:5px;
+ }
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{
+  transform:translateY(4px)!important;
+ }
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ .board{height:245px!important}
+}
+
 </style><script type="importmap">
 {"imports":{"spessasynth_lib":"./vendor/spessasynth_lib/dist/index.js","spessasynth_core":"./vendor/spessasynth_core/dist/index.js","fflate":"./vendor/fflate/esm/browser.js","stb-vorbis":"./vendor/stb-vorbis/dist/index.js"}}
 </script>
@@ -535,8 +564,6 @@ const pauseMidiButton=document.getElementById('pauseMidi');
 function schedulePlaybackFrom(position){
  clearPlaybackTimers();
  const metalChannel=Number(midiChannel.value);
- const audioLeadTime=0.12;
- const audioStartTime=window.sfGetCurrentTime()+audioLeadTime;
  const timeline=window.getMusicXmlScoreTimeline?.()||[];
  if(timeline.length){
    let current=timeline[0];
@@ -546,7 +573,7 @@ function schedulePlaybackFrom(position){
    // Así no se omiten posiciones consecutivas de silencios que compartan
    // una marca temporal, y la secuencia continúa correctamente al reanudar.
    timeline.filter(step=>step.index>current.index).forEach(step=>{
-     const delay=Math.max(0,(step.time-position)/tempoRate*1000)+audioLeadTime*1000;
+     const delay=Math.max(0,(step.time-position)/tempoRate*1000);
      const timer=setTimeout(()=>{
        if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
      },delay);
@@ -566,32 +593,27 @@ function schedulePlaybackFrom(position){
  });
  scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
  scheduled.forEach(item=>{
-   const {ev,token,button}=item;
-   const audioTime=audioStartTime+item.time;
-   if(item.type==='off'){
-     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note,audioTime);
-   }else{
-     const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
-     const program=isMetal?9:ev.program;
-     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program,audioTime).catch(()=>{});
-   }
    const timer=setTimeout(()=>{
      if(!midiPlaying)return;
+     const {ev,token,button}=item;
      if(item.type==='off'){
+       if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note);
        if(button)setMidiVisual(button,token,false);
        return;
      }
      const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
+     const program=isMetal?9:ev.program;
+     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
      if(!item.resumed)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
      if(isDrums)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
      else if(isMetal){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
      else statusEl.textContent='General MIDI · Canal '+(ev.channel+1)+' · Programa '+(ev.program+1);
-   },item.time*1000+audioLeadTime*1000);
+   },item.time*1000);
    midiTimers.push(timer);
  });
  const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
  const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
- midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+audioLeadTime*1000+220);
+ midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+220);
 }
 function pauseMidiPlayback(){
  if(!midiPlaying)return;
@@ -606,7 +628,7 @@ async function resumeMidiPlayback(){
  if(!midiPaused)return;
  try{
    await window.midiSoundfontInit();
-   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now()-120;
+   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now();
    pauseMidiButton.textContent='Ⅱ Pausar';pauseMidiButton.disabled=false;
    midiStop.disabled=false;midiPlay.disabled=true;updateTempo();
    schedulePlaybackFrom(playbackElapsed);
@@ -663,7 +685,6 @@ midiPlay.addEventListener('click',async()=>{
    await window.midiSoundfontInit();
    if(!midiPlaying)return;
    midiPlay.textContent='♫ Reproduciendo';
-   playbackStartedAt=performance.now()-120;
    schedulePlaybackFrom(0);
  }catch(err){
    stopMidiPlayback();statusEl.textContent='No se pudo iniciar el motor SoundFont: '+(err?.message||err);
