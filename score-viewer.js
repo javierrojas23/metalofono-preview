@@ -76,21 +76,44 @@
     scans.forEach(measures=>measures.forEach((m,i)=>{
       globalMeasureLengths[i]=Math.max(globalMeasureLengths[i],m.length);
     }));
-    const globalMeasureStarts=[];
-    let globalBeat=0;
+    // Expandir el orden de reproducción según las barras de repetición.
+    // Se toma la primera parte como referencia; en partituras orquestales
+    // las marcas de repetición suelen estar replicadas en todas las partes.
+    const referenceMeasures=[...parts[0]?.children||[]].filter(el=>el.localName==='measure');
+    let repeatStart=0;
+    const playOrder=[];
     for(let i=0;i<measureCount;i++){
-      globalMeasureStarts[i]=globalBeat;
-      globalBeat+=globalMeasureLengths[i];
+      const measure=referenceMeasures[i];
+      const repeats=[...(measure?.children||[])].filter(el=>el.localName==='barline')
+        .map(barline=>barline.querySelector('repeat')).filter(Boolean);
+      if(repeats.some(rep=>rep.getAttribute('direction')==='forward'))repeatStart=i;
+      playOrder.push(i);
+      const backward=repeats.find(rep=>rep.getAttribute('direction')==='backward');
+      if(backward){
+        const times=Math.max(2,Number(backward.getAttribute('times')||2));
+        for(let pass=1;pass<times;pass++){
+          for(let j=repeatStart;j<=i;j++)playOrder.push(j);
+        }
+      }
     }
+    const measureOccurrences=new Map();
+    let globalBeat=0;
+    playOrder.forEach(measureIndex=>{
+      if(!measureOccurrences.has(measureIndex))measureOccurrences.set(measureIndex,[]);
+      measureOccurrences.get(measureIndex).push(globalBeat);
+      globalBeat+=globalMeasureLengths[measureIndex]||0;
+    });
 
     // El tempo es global: se reúnen las indicaciones de todas las partes
     // y se construye un único mapa temporal compartido por todos los canales.
     const tempoByBeat=new Map([[0,80]]);
     scans.forEach(measures=>measures.forEach((m,i)=>{
-      const measureStart=globalMeasureStarts[i]||0;
-      m.tempos.forEach(t=>{
-        const beat=Math.max(0,measureStart+t.offset);
-        tempoByBeat.set(Number(beat.toFixed(6)),t.bpm);
+      const occurrences=measureOccurrences.get(i)||[];
+      occurrences.forEach(measureStart=>{
+        m.tempos.forEach(t=>{
+          const beat=Math.max(0,measureStart+t.offset);
+          tempoByBeat.set(Number(beat.toFixed(6)),t.bpm);
+        });
       });
     }));
     const tempos=[...tempoByBeat.entries()]
@@ -113,7 +136,7 @@
       const raw=[];
       [...part.children].filter(el=>el.localName==='measure').forEach((measure,measureIndex)=>{
         let cursor=0,previousNoteStart=0;
-        const measureStart=globalMeasureStarts[measureIndex]||0;
+        const measureStart=0; // El inicio absoluto se asigna al expandir cada aparición del compás.
         for(const child of [...measure.children]){
           const tag=child.localName;
           if(tag==='attributes'){
@@ -135,7 +158,7 @@
                 raw.push({
                   channel:meta.channel,program:meta.program,
                   note:(octave+1)*12+pcs[step]+alter+meta.semitones,
-                  velocity:100,startBeat:measureStart+start,
+                  velocity:100,startBeat:start,sourceMeasureIndex:measureIndex,
                   durationBeats:Math.max(.03,duration),
                   voice:child.querySelector('voice')?.textContent||'1',
                   staff:child.querySelector('staff')?.textContent||'1',
@@ -164,11 +187,17 @@
         if(ev.tieStart)pendingTies.set(key,clean);
         else pendingTies.delete(key);
       }
-      merged.forEach(ev=>all.push({
-        ...ev,
-        start:secondsAt(ev.startBeat),
-        duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))
-      }));
+      merged.forEach(ev=>{
+        const occurrences=measureOccurrences.get(ev.sourceMeasureIndex)||[];
+        occurrences.forEach(measureStart=>{
+          const startBeat=measureStart+ev.startBeat;
+          all.push({
+            ...ev,startBeat,
+            start:secondsAt(startBeat),
+            duration:Math.max(.045,secondsAt(startBeat+ev.durationBeats)-secondsAt(startBeat))
+          });
+        });
+      });
     });
     return all.sort((a,b)=>a.start-b.start);
   }
