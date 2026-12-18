@@ -435,9 +435,13 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
    button.classList.remove('playing');void button.offsetWidth;button.classList.add('playing');
    clearTimeout(button._keyGlowTimer);button._keyGlowTimer=setTimeout(()=>button.classList.remove('playing'),highlightMs);
  }
- // Las notas tocadas manualmente usan el motor Web Audio independiente.
- // Así permanecen audibles aunque el canal MIDI de acompañamiento esté silenciado
- // dentro de SpessaSynth.
+ if(source!=='midi'){
+   // Recupera el mismo motor SpessaSynth de la versión main: respuesta táctil
+   // inmediata y mismo volumen que el instrumento durante la reproducción.
+   window.sfPlayMetalNote(midi).then(()=>{if(source==='touch')statusEl.textContent='Nota: '+labelFor(midi,button?.dataset.acc==='1');})
+   .catch(err=>{statusEl.textContent='No se pudo reproducir Glockenspiel: '+err.message;});
+   return;
+ }
  if(!initAudio()){statusEl.textContent='Este navegador no permite reproducir audio.';return}
  const now=audioCtx.currentTime,f=440*Math.pow(2,(midi-69)/12),voice=audioCtx.createGain();
  voice.gain.setValueAtTime(.0001,now);voice.gain.exponentialRampToValueAtTime(.8,now+.004);voice.gain.exponentialRampToValueAtTime(.0001,now+2.9);voice.connect(master);
@@ -459,7 +463,6 @@ const muteGlockenspielButton=document.getElementById('muteGlockenspiel');
 muteGlockenspielButton.addEventListener('click',()=>{
  muteGlockenspielPlayback=!muteGlockenspielPlayback;
  mutedPlaybackChannel=Number(midiChannel.value);
- window.sfMuteChannel?.(mutedPlaybackChannel,muteGlockenspielPlayback);
  muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));
  muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Metalófono silenciado':'🔊 Silenciar metalófono';
  statusEl.textContent=muteGlockenspielPlayback?'Canal '+(mutedPlaybackChannel+1)+' silenciado durante la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del canal '+(mutedPlaybackChannel+1)+' activado.';
@@ -598,9 +601,16 @@ function stopSequencerPlayback(){
 async function playWithSequencer(){
  const audioUnlock=window.midiSoundfontResume?.();
  await window.midiSoundfontInit();if(audioUnlock)await audioUnlock;await window.midiSoundfontResume?.();
- const buffer=midiSequenceBuffer||eventsToMidiBuffer(midiEvents);
+ const selectedChannel=Number(midiChannel.value);
+ // El mute se aplica únicamente al MIDI de la secuencia, nunca al canal
+ // global del sintetizador. Las notas táctiles siguen usando SpessaSynth.
+ const sequenceEvents=muteGlockenspielPlayback
+   ?midiEvents.filter(ev=>ev.channel!==selectedChannel)
+   :null;
+ const buffer=sequenceEvents
+   ?eventsToMidiBuffer(sequenceEvents)
+   :(midiSequenceBuffer||eventsToMidiBuffer(midiEvents));
  await window.sfLoadSequence(buffer);
- window.sfMuteChannel?.(Number(midiChannel.value),muteGlockenspielPlayback);
  window.sfPlaySequence();midiPlaying=true;midiPaused=false;playbackElapsed=0;
  midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Reproduciendo';
  startSequencerVisuals(0);
@@ -817,11 +827,7 @@ window.addEventListener('metalofono:musicxml-loaded',e=>{
 });
 midiChannel.addEventListener('change',()=>{
  const nextChannel=Number(midiChannel.value);
- if(muteGlockenspielPlayback){
-  window.sfMuteChannel?.(mutedPlaybackChannel,false);
-  mutedPlaybackChannel=nextChannel;
-  window.sfMuteChannel?.(mutedPlaybackChannel,true);
- }
+ if(muteGlockenspielPlayback)mutedPlaybackChannel=nextChannel;
  statusEl.textContent=nextChannel===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(nextChannel+1)+' seleccionado para el metalófono.';
 });
 midiPlay.addEventListener('click',async()=>{
