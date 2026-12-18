@@ -546,10 +546,22 @@ function encodeMidiVLQ(value){
 }
 function eventsToMidiBuffer(events){
  const ppq=480, raw=[{tick:0,order:0,data:[0xFF,0x51,0x03,0x07,0xA1,0x20]}];
- events.forEach((ev,index)=>{
-  const ch=Math.max(0,Math.min(15,Number(ev.channel)||0)),start=Math.max(0,Math.round(ev.start*960)),end=Math.max(start+1,Math.round((ev.start+Math.max(.025,ev.duration))*960));
-  const program=ch===Number(midiChannel.value)?9:Math.max(0,Math.min(127,Number(ev.program)||0)),note=Math.max(0,Math.min(127,Number(ev.note)||0)),velocity=Math.max(1,Math.min(127,Number(ev.velocity)||100));
-  raw.push({tick:start,order:1,data:[0xC0|ch,program]},{tick:start,order:2,data:[0x90|ch,note,velocity]},{tick:end,order:0,data:[0x80|ch,note,0]});
+ const channelPrograms=new Map();
+ const ordered=[...events].sort((a,b)=>a.start-b.start);
+ ordered.forEach(ev=>{
+  const ch=Math.max(0,Math.min(15,Number(ev.channel)||0));
+  const start=Math.max(0,Math.round(ev.start*960));
+  const end=Math.max(start+1,Math.round((ev.start+Math.max(.025,ev.duration))*960));
+  const program=ch===Number(midiChannel.value)?9:Math.max(0,Math.min(127,Number(ev.program)||0));
+  const note=Math.max(0,Math.min(127,Number(ev.note)||0));
+  const velocity=Math.max(1,Math.min(127,Number(ev.velocity)||100));
+  // Emitir Program Change solo cuando el programa del canal realmente cambia.
+  // Evita cientos o miles de mensajes redundantes en partituras extensas.
+  if(channelPrograms.get(ch)!==program){
+   raw.push({tick:start,order:1,data:[0xC0|ch,program]});
+   channelPrograms.set(ch,program);
+  }
+  raw.push({tick:start,order:2,data:[0x90|ch,note,velocity]},{tick:end,order:0,data:[0x80|ch,note,0]});
  });
  raw.sort((a,b)=>a.tick-b.tick||a.order-b.order);
  const track=[];let last=0;for(const e of raw){track.push(...encodeMidiVLQ(e.tick-last),...e.data);last=e.tick;}track.push(0,0xFF,0x2F,0);
