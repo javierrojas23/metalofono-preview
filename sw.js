@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v53-stop-mute-controls';
+const CACHE = 'metalofono-preview-v54-channel-mute-api';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
