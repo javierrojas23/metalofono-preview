@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v54-channel-mute-api';
+const CACHE = 'metalofono-preview-v55-force-fresh-module';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -7,7 +7,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js',
+  './midi-soundfont.js?v=55',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
