@@ -572,7 +572,7 @@ function startSequencerVisuals(position=0){
  midiVisualCursor=0;
  const updateScore=()=>{
   if(!timeline.length)return;
-  const now=Math.max(0,window.sfSequenceTime()-0.125);
+  const now=window.sfSequenceTime();
   let lo=0,hi=timeline.length-1,best=0;
   while(lo<=hi){const mid=(lo+hi)>>1;if(timeline[mid].time<=now){best=mid;lo=mid+1;}else hi=mid-1;}
   window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:timeline[best].index}}));
