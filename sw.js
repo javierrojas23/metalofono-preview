@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v48-restore-v46-visual';
+const CACHE = 'metalofono-preview-v49-native-sequencer';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
