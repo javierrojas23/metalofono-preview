@@ -264,7 +264,12 @@ window.sfStopSequence = () => {
   if (synth) synth.stopAll(true);
 };
 window.sfMuteChannel = (channel, muted) => {
-  if (synth) synth.muteChannel(Number(channel), Boolean(muted));
+  if (!synth) return;
+  const midiChannel = synth.midiChannels?.[Number(channel)];
+  if (!midiChannel || typeof midiChannel.setSystemParameter !== "function") {
+    throw new Error("SpessaSynth no expone el canal MIDI " + (Number(channel) + 1) + " para silenciarlo.");
+  }
+  midiChannel.setSystemParameter("isMuted", Boolean(muted));
 };
 window.sfSeekSequence = time => { if (midiSequencer) midiSequencer.currentTime = time; };
 window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSequencer?.currentTime ?? 0;
