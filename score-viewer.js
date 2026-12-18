@@ -333,7 +333,10 @@
       window.dispatchEvent(new CustomEvent('metalofono:musicxml-loaded',{detail:{events:scorePlaybackEvents.slice(),positions:scoreSteps.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
-      status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
+      const message='No se pudo abrir el MusicXML: '+(err?.message||err);
+      status.textContent=message;
+      window.dispatchEvent(new CustomEvent('metalofono:musicxml-error',{detail:{message}}));
+      console.error('[Metalófono] Error al abrir MusicXML:',err);
     }
   }
   window.openMusicXmlFile=loadScore;
