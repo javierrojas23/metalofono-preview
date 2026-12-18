@@ -435,11 +435,9 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
    button.classList.remove('playing');void button.offsetWidth;button.classList.add('playing');
    clearTimeout(button._keyGlowTimer);button._keyGlowTimer=setTimeout(()=>button.classList.remove('playing'),highlightMs);
  }
- if(source!=='midi'){
-   window.sfPlayMetalNote(midi).then(()=>{if(source==='touch')statusEl.textContent='Nota: '+labelFor(midi,button?.dataset.acc==='1');})
-   .catch(err=>{statusEl.textContent='No se pudo reproducir Glockenspiel: '+err.message;});
-   return;
- }
+ // Las notas tocadas manualmente usan el motor Web Audio independiente.
+ // Así permanecen audibles aunque el canal MIDI de acompañamiento esté silenciado
+ // dentro de SpessaSynth.
  if(!initAudio()){statusEl.textContent='Este navegador no permite reproducir audio.';return}
  const now=audioCtx.currentTime,f=440*Math.pow(2,(midi-69)/12),voice=audioCtx.createGain();
  voice.gain.setValueAtTime(.0001,now);voice.gain.exponentialRampToValueAtTime(.8,now+.004);voice.gain.exponentialRampToValueAtTime(.0001,now+2.9);voice.connect(master);
