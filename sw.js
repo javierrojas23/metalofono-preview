@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v44-sf3-init';
+const CACHE = 'metalofono-preview-v45-ios-unlock';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
