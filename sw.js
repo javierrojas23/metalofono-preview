@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v60-pointerdown-fixed-glockenspiel';
+const CACHE = 'metalofono-preview-v61-extra-manual-channel';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -7,7 +7,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js?v=60',
+  './midi-soundfont.js?v=61',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
