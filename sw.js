@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v51-sequencer-input-fix';
+const CACHE = 'metalofono-preview-v52-midi-header-validation';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
