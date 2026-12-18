@@ -108,7 +108,7 @@ export async function initSoundFont() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) throw new Error("Este navegador no admite Web Audio.");
 
-    context = new AudioContextClass();
+    context = new AudioContextClass({ latencyHint: "interactive" });
     // Iniciar la reanudación inmediatamente al crear el contexto; en iOS
     // también se vuelve a solicitar desde el gesto explícito de Reproducir.
     const initialResume = context.resume().catch(() => {});
@@ -319,6 +319,14 @@ window.sfMuteChannel = (channel, muted) => {
 window.sfSeekSequence = time => { if (midiSequencer) midiSequencer.currentTime = time; };
 window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSequencer?.currentTime ?? 0;
 window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
+
+window.sfResetManualInstrument = () => {
+  if (!synth || !context || context.state === "closed") return false;
+  if (synth.midiChannels.length <= MANUAL_CHANNEL) return false;
+  synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  return true;
+};
 
 window.sfPlayMetalNote = note => {
   // Ruta rápida: canal adicional exclusivo, fuera de los 16 canales MIDI estándar.
