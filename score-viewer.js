@@ -294,8 +294,10 @@
   }
   async function loadScore(file){
     if(!file)return;
+    let diagnosticStage='inicio';
     try{
       status.textContent='Procesando partitura MusicXML…';
+      diagnosticStage='inicializar visor';
       if(!osmd){
         if(!window.opensheetmusicdisplay?.OpenSheetMusicDisplay)throw new Error('No se pudo cargar el motor de notación musical.');
         osmd=new window.opensheetmusicdisplay.OpenSheetMusicDisplay(scoreHost,{
@@ -305,18 +307,24 @@
           cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
         });
       }
+      diagnosticStage='leer archivo';
       let xml=await readMusicXmlFile(file);
       if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');
+      diagnosticStage='analizar contenido MusicXML';
       musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
       const hasWrittenTransposition=/<transpose(?:\\s|>)/i.test(xml);
       octaveCompensation=24;
+      diagnosticStage='ajustar transposición';
       if(!hasWrittenTransposition){
         xml=xml.replace(/<pitch\\b[^>]*>[\\s\\S]*?<\\/pitch>/gi,pitchBlock=>
           pitchBlock.replace(/<octave(\\s[^>]*)?>(-?\\d+)<\\/octave>/i,(_,attrs,value)=>'<octave'+(attrs||'')+'>'+String(Number(value)-2)+'</octave>')
         );
       }
+      diagnosticStage='cargar XML en OpenSheetMusicDisplay';
       await osmd.load(xml);
+      diagnosticStage='dibujar partitura';
       osmd.render();
+      diagnosticStage='construir cursor y posiciones';
       buildScoreSteps();
       viewport.scrollTop=0;viewport.scrollLeft=0;
       scoreReady=true;panel.classList.add('ready');panel.classList.remove('collapsed');app.classList.add('split-mode');
@@ -328,10 +336,11 @@
       window.dispatchEvent(new CustomEvent('metalofono:musicxml-loaded',{detail:{events:scorePlaybackEvents.slice(),positions:scoreSteps.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
-      const message='No se pudo abrir el MusicXML: '+(err?.message||err);
+      const detail=err?.stack||err?.message||String(err);
+      const message='Error en etapa «'+diagnosticStage+'»: '+(err?.message||err);
       status.textContent=message;
       window.dispatchEvent(new CustomEvent('metalofono:musicxml-error',{detail:{message}}));
-      console.error('[Metalófono] Error al abrir MusicXML:',err);
+      console.error('[Metalófono] Error al abrir MusicXML en etapa '+diagnosticStage+':',detail);
     }
   }
   window.openMusicXmlFile=loadScore;
