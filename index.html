@@ -588,10 +588,11 @@ function setMidiVisual(button,token,on,durationMs=500){
    if(!tokens.size){button.classList.remove('midi-playing');button.style.removeProperty('--midi-duration');midiVisualTokens.delete(button);}
  }
 }
-let midiAudioScheduler=null;
+let midiAudioScheduler=null,midiVisualScheduler=null;
 function clearPlaybackTimers(){
  midiTimers.forEach(clearTimeout);midiTimers=[];
  if(midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+ if(midiVisualScheduler!==null){clearInterval(midiVisualScheduler);midiVisualScheduler=null;}
  if(midiEndTimer){clearTimeout(midiEndTimer);midiEndTimer=null;}
 }
 function clearMidiVisuals(){
@@ -659,18 +660,28 @@ function schedulePlaybackFrom(position){
  };
  pumpAudio();
  if(audioIndex<audioQueue.length)midiAudioScheduler=setInterval(pumpAudio,20);
- visualQueue.forEach(item=>{
-   const timer=setTimeout(()=>{
-     if(!midiPlaying)return;
-     const {ev,token,button}=item;
-     if(item.type==='off'){if(button)setMidiVisual(button,token,false);return;}
+ // Un solo reloj visual procesa la cola ordenada. Evita crear miles de
+ // setTimeout individuales, que saturan el hilo principal en móviles.
+ const visualStart=performance.now();
+ let visualIndex=0;
+ const pumpVisual=()=>{
+   if(!midiPlaying)return;
+   const elapsed=(performance.now()-visualStart)/1000*tempoRate;
+   while(visualIndex<visualQueue.length&&visualQueue[visualIndex].at<=elapsed){
+     const item=visualQueue[visualIndex++],{ev,token,button}=item;
+     if(item.type==='off'){
+       if(button)setMidiVisual(button,token,false);
+       continue;
+     }
      if(!item.resumed)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
      if(ev.channel===9)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
      else if(ev.channel===metalChannel){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
      else statusEl.textContent='General MIDI · Canal '+(ev.channel+1)+' · Programa '+(ev.program+1);
-   },item.at/tempoRate*1000);
-   midiTimers.push(timer);
- });
+   }
+   if(visualIndex>=visualQueue.length&&midiVisualScheduler!==null){clearInterval(midiVisualScheduler);midiVisualScheduler=null;}
+ };
+ pumpVisual();
+ if(visualIndex<visualQueue.length)midiVisualScheduler=setInterval(pumpVisual,16);
  const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
  const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
  midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+260);
