@@ -152,13 +152,13 @@ export async function initSoundFont() {
   return initPromise;
 }
 
-export async function noteOn(channel, note, velocity, program = 0, scheduledTime) {
+export async function noteOn(channel, note, velocity, program = 0, scheduledTime, forceProgramChange = false) {
   const engine = await initSoundFont();
   if (context.state === "suspended") await context.resume();
   const eventOptions = Number.isFinite(scheduledTime) ? { time: scheduledTime } : undefined;
   if (channel !== 9) {
     const previous = channelPrograms.get(channel);
-    if (previous !== program) {
+    if (forceProgramChange || previous !== program) {
       engine.programChange(channel, program, eventOptions);
       channelPrograms.set(channel, program);
     }
@@ -276,7 +276,9 @@ window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSe
 window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
 
 window.sfPlayMetalNote = async note => {
-  await noteOn(0, note, 112, 9);
+  // El secuenciador puede cambiar el programa del canal sin actualizar
+  // channelPrograms. Forzamos Glockenspiel GM 10 antes de cada toque manual.
+  await noteOn(0, note, 112, 9, undefined, true);
   window.setTimeout(() => noteOff(0, note), 1100);
 };
 window.sfStopAll = stopAll;
