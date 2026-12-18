@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v73-osmd-option';
+const CACHE = 'metalofono-preview-v74-no-xml-callback';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
