@@ -36,13 +36,84 @@
       const semitones=Number(transpose?.querySelector('chromatic')?.textContent||0)+12*Number(transpose?.querySelector('octave-change')?.textContent||0);
       metadata.set(id,{channel:Math.max(0,Math.min(15,channel)),program:Math.max(0,Math.min(127,program)),semitones});
     });
-    const all=[];
-    [...doc.documentElement.children].filter(el=>el.localName==='part').forEach((part,index)=>{
-      const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
-      let divisions=1,measureStart=0;
-      const raw=[],tempos=[{beat:0,bpm:80}];
+
+    const parts=[...doc.documentElement.children].filter(el=>el.localName==='part');
+    const scans=parts.map(part=>{
+      let divisions=1;
+      const measures=[];
       [...part.children].filter(el=>el.localName==='measure').forEach(measure=>{
-        let cursor=0,maxCursor=0,previousNoteStart=0;
+        let cursor=0,maxCursor=0;
+        const localTempos=[];
+        for(const child of [...measure.children]){
+          const tag=child.localName;
+          if(tag==='attributes'){
+            const d=Number(child.querySelector('divisions')?.textContent);if(d>0)divisions=d;
+          }else if(tag==='backup'||tag==='forward'){
+            cursor+=(tag==='backup'?-1:1)*Number(child.querySelector('duration')?.textContent||0)/divisions;
+            maxCursor=Math.max(maxCursor,cursor);
+          }else if(tag==='direction'||tag==='sound'){
+            const sound=tag==='sound'?child:child.querySelector('sound');
+            const bpm=Number(sound?.getAttribute('tempo')||child.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
+            if(bpm>0){
+              const offset=Number(child.querySelector('offset')?.textContent||0)/divisions;
+              localTempos.push({offset:cursor+offset,bpm});
+            }
+          }else if(tag==='note'){
+            const duration=Number(child.querySelector('duration')?.textContent||0)/divisions;
+            if(!child.querySelector('chord'))cursor+=duration;
+            maxCursor=Math.max(maxCursor,cursor);
+          }
+        }
+        measures.push({length:Math.max(0,maxCursor),tempos:localTempos});
+      });
+      return measures;
+    });
+
+    // El inicio de cada compás se calcula una sola vez para toda la partitura.
+    // Así, una parte con silencios o compases incompletos no desplaza el resto.
+    const measureCount=Math.max(0,...scans.map(x=>x.length));
+    const globalMeasureLengths=Array(measureCount).fill(0);
+    scans.forEach(measures=>measures.forEach((m,i)=>{
+      globalMeasureLengths[i]=Math.max(globalMeasureLengths[i],m.length);
+    }));
+    const globalMeasureStarts=[];
+    let globalBeat=0;
+    for(let i=0;i<measureCount;i++){
+      globalMeasureStarts[i]=globalBeat;
+      globalBeat+=globalMeasureLengths[i];
+    }
+
+    // El tempo es global: se reúnen las indicaciones de todas las partes
+    // y se construye un único mapa temporal compartido por todos los canales.
+    const tempoByBeat=new Map([[0,80]]);
+    scans.forEach(measures=>measures.forEach((m,i)=>{
+      const measureStart=globalMeasureStarts[i]||0;
+      m.tempos.forEach(t=>{
+        const beat=Math.max(0,measureStart+t.offset);
+        tempoByBeat.set(Number(beat.toFixed(6)),t.bpm);
+      });
+    }));
+    const tempos=[...tempoByBeat.entries()]
+      .map(([beat,bpm])=>({beat:Number(beat),bpm}))
+      .sort((a,b)=>a.beat-b.beat);
+    const secondsAt=beat=>{
+      let seconds=0,last=0,bpm=tempos[0]?.bpm||80;
+      for(const t of tempos){
+        if(t.beat>beat)break;
+        seconds+=(t.beat-last)*60/bpm;
+        last=t.beat;bpm=t.bpm;
+      }
+      return seconds+Math.max(0,beat-last)*60/bpm;
+    };
+
+    const all=[];
+    parts.forEach((part,index)=>{
+      const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
+      let divisions=1;
+      const raw=[];
+      [...part.children].filter(el=>el.localName==='measure').forEach((measure,measureIndex)=>{
+        let cursor=0,previousNoteStart=0;
+        const measureStart=globalMeasureStarts[measureIndex]||0;
         for(const child of [...measure.children]){
           const tag=child.localName;
           if(tag==='attributes'){
@@ -51,10 +122,6 @@
             if(tr)meta.semitones=Number(tr.querySelector('chromatic')?.textContent||0)+12*Number(tr.querySelector('octave-change')?.textContent||0);
           }else if(tag==='backup'||tag==='forward'){
             cursor+=(tag==='backup'?-1:1)*Number(child.querySelector('duration')?.textContent||0)/divisions;
-            maxCursor=Math.max(maxCursor,cursor);
-          }else if(tag==='direction'||tag==='sound'){
-            const bpm=Number(child.getAttribute('tempo')||child.querySelector('sound')?.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
-            if(bpm>0)tempos.push({beat:measureStart+cursor,bpm});
           }else if(tag==='note'){
             const duration=Number(child.querySelector('duration')?.textContent||0)/divisions;
             const chord=!!child.querySelector('chord'),start=chord?previousNoteStart:cursor;
@@ -76,13 +143,10 @@
                 });
               }
             }
-            if(!chord)cursor+=duration;maxCursor=Math.max(maxCursor,cursor);
+            if(!chord)cursor+=duration;
           }
         }
-        measureStart+=maxCursor;
       });
-      // Unir las notas ligadas: una ligadura de prolongación no debe
-      // volver a atacar el sonido al cruzar una barra de compás.
       raw.sort((a,b)=>a.startBeat-b.startBeat);
       const merged=[],pendingTies=new Map();
       for(const ev of raw){
@@ -100,9 +164,11 @@
         if(ev.tieStart)pendingTies.set(key,clean);
         else pendingTies.delete(key);
       }
-      tempos.sort((a,b)=>a.beat-b.beat);
-      const secondsAt=beat=>{let seconds=0,last=0,bpm=80;for(const t of tempos){if(t.beat>beat)break;seconds+=(t.beat-last)*60/bpm;last=t.beat;bpm=t.bpm;}return seconds+Math.max(0,beat-last)*60/bpm;};
-      merged.forEach(ev=>all.push({...ev,start:secondsAt(ev.startBeat),duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))}));
+      merged.forEach(ev=>all.push({
+        ...ev,
+        start:secondsAt(ev.startBeat),
+        duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))
+      }));
     });
     return all.sort((a,b)=>a.start-b.start);
   }
