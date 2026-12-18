@@ -199,7 +199,21 @@
         });
       });
     });
-    return all.sort((a,b)=>a.start-b.start);
+    const sorted=all.sort((a,b)=>a.start-b.start);
+    // Diagnóstico temporal de la secuencia convertida: permite comparar
+    // la duración real entregada al secuenciador con el recorrido MusicXML.
+    const lastEventEnd=sorted.reduce((max,ev)=>Math.max(max,ev.start+ev.duration),0);
+    window.musicXmlPlaybackDiagnostics={
+      sourceMeasures:measureCount,
+      playbackMeasures:playOrder.length,
+      sourceBeats:globalMeasureLengths.reduce((sum,n)=>sum+n,0),
+      playbackBeats:globalBeat,
+      eventCount:sorted.length,
+      lastEventEndSeconds:Number(lastEventEnd.toFixed(3)),
+      repeatedMeasureCount:playOrder.length-measureCount
+    };
+    console.info('[Metalófono MusicXML playback]',window.musicXmlPlaybackDiagnostics);
+    return sorted;
   }
   function buildScoreSteps(){
     scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;
