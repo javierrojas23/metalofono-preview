@@ -808,22 +808,9 @@ midiInput.addEventListener('change',async()=>{
    return;
   }
   midiName.textContent='MusicXML: '+file.name;
-  statusEl.textContent='Leyendo y preparando la partitura…';
+  statusEl.textContent='Abriendo partitura…';
   window.hideMusicXmlScore?.();
-  let loadTimeout;
-  try{
-   await Promise.race([
-    window.openMusicXmlFile(file),
-    new Promise((_,reject)=>{loadTimeout=setTimeout(()=>reject(new Error('La apertura superó los 30 segundos. El visor de partituras no logró terminar de procesar el archivo.')),30000);})
-   ]);
-  }catch(err){
-   statusEl.textContent='No se pudo completar la apertura: '+(err?.message||err);
-   midiPlay.disabled=true;midiStop.disabled=true;
-   console.error('[Metalófono] Apertura MusicXML detenida:',err);
-  }finally{
-   clearTimeout(loadTimeout);
-   midiInput.value='';
-  }
+  window.openMusicXmlFile(file);
   return;
  }
  if(!isMidi){
@@ -838,12 +825,6 @@ midiInput.addEventListener('change',async()=>{
   statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}. La reproducción iluminará las láminas sin mostrar partitura.`;
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
  finally{midiInput.value='';}
-});
-window.addEventListener('metalofono:musicxml-error',e=>{
- const message=e.detail?.message||'No se pudo abrir la partitura MusicXML.';
- statusEl.textContent=message;
- midiPlay.disabled=true;midiStop.disabled=true;
- console.error('[Metalófono] '+message);
 });
 window.addEventListener('metalofono:musicxml-loaded',e=>{
  const sourceEvents=e.detail?.events||[];
@@ -876,5 +857,5 @@ refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEven
 </script>
 <script type="module" id="soundfontModule" src="./midi-soundfont.js?v=67"></script>
 <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@3.0.0/build/opensheetmusicdisplay.min.js"></script>
-<script src="./score-viewer.js?v=77" onerror="document.getElementById(\'status\').textContent=\'No se pudo descargar score-viewer.js. Comprueba la conexión y vuelve a cargar.\';console.error(\'[Metalófono] Falló la carga de score-viewer.js?v=77\')"></script>
+<script src="./score-viewer.js"></script>
 </body></html>
