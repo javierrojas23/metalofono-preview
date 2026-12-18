@@ -302,24 +302,19 @@
           backend:'svg',autoResize:true,renderSingleHorizontalStaffline:true,
           followCursor:false,drawTitle:false,drawComposer:false,drawCredits:false,
           drawPartNames:false,drawPartAbbreviations:false,pageBackgroundColor:'#f7f8fa',
-          cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}],
-          onXMLRead:(xml)=>{
-            musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
-            const doc=new DOMParser().parseFromString(xml,'application/xml');
-            if(doc.querySelector('parsererror'))return xml;
-            const hasWrittenTransposition=doc.querySelector('transpose');
-            octaveCompensation=24;
-            if(!hasWrittenTransposition){
-              doc.querySelectorAll('note pitch octave').forEach(node=>{
-                const n=Number(node.textContent);if(Number.isFinite(n))node.textContent=String(n-2);
-              });
-            }
-            return new XMLSerializer().serializeToString(doc);
-          }
+          cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
         });
       }
-      const xml=await readMusicXmlFile(file);
+      let xml=await readMusicXmlFile(file);
       if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');
+      musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
+      const hasWrittenTransposition=/<transpose(?:\\s|>)/i.test(xml);
+      octaveCompensation=24;
+      if(!hasWrittenTransposition){
+        xml=xml.replace(/<pitch\\b[^>]*>[\\s\\S]*?<\\/pitch>/gi,pitchBlock=>
+          pitchBlock.replace(/<octave(\\s[^>]*)?>(-?\\d+)<\\/octave>/i,(_,attrs,value)=>'<octave'+(attrs||'')+'>'+String(Number(value)-2)+'</octave>')
+        );
+      }
       await osmd.load(xml);
       osmd.render();
       buildScoreSteps();
