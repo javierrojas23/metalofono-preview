@@ -456,12 +456,20 @@ window.addEventListener('keydown',e=>{if(!soundfontReady||!keyboardMode||e.repea
 const midiInput=document.getElementById('midiFile'),midiLoad=document.getElementById('loadMidi'),midiPlay=document.getElementById('playMidi'),midiStop=document.getElementById('stopMidi'),midiName=document.getElementById('midiName'),midiChannel=document.getElementById('midiChannel');
 let midiEvents=[],midiTimers=[],midiPlaying=false,midiPaused=false,midiEndTimer=null,midiVisualTokens=new Map(),playbackElapsed=0,playbackStartedAt=0,midiSequenceBuffer=null,midiVisualFrame=0,midiVisualCursor=0,midiVisualQueue=[];
 let muteGlockenspielPlayback=false;
+let mutedPlaybackChannel=Number(midiChannel.value);
 const muteGlockenspielButton=document.getElementById('muteGlockenspiel');
-muteGlockenspielButton.addEventListener('click',()=>{if(midiPlaying)return;muteGlockenspielPlayback=!muteGlockenspielPlayback;muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Metalófono silenciado':'🔊 Silenciar metalófono';statusEl.textContent=muteGlockenspielPlayback?'Metalófono silenciado en la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del metalófono activado para la reproducción.';});
+muteGlockenspielButton.addEventListener('click',()=>{
+ muteGlockenspielPlayback=!muteGlockenspielPlayback;
+ mutedPlaybackChannel=Number(midiChannel.value);
+ window.sfMuteChannel?.(mutedPlaybackChannel,muteGlockenspielPlayback);
+ muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));
+ muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Metalófono silenciado':'🔊 Silenciar metalófono';
+ statusEl.textContent=muteGlockenspielPlayback?'Canal '+(mutedPlaybackChannel+1)+' silenciado durante la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del canal '+(mutedPlaybackChannel+1)+' activado.';
+});
 let tempoRate=1;
 window.metalofonoTempoRate=tempoRate;
 const tempoDown=document.getElementById('tempoDown'),tempoUp=document.getElementById('tempoUp'),tempoValue=document.getElementById('tempoValue');
-function updateTempo(){window.metalofonoTempoRate=tempoRate;tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||midiPaused||tempoRate<=.5;tempoUp.disabled=midiPlaying||midiPaused||tempoRate>=2;muteGlockenspielButton.disabled=midiPlaying||midiPaused;}
+function updateTempo(){window.metalofonoTempoRate=tempoRate;tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||midiPaused||tempoRate<=.5;tempoUp.disabled=midiPlaying||midiPaused||tempoRate>=2;muteGlockenspielButton.disabled=false;}
 tempoDown.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.max(.5,Math.round((tempoRate-.1)*100)/100);updateTempo();}});
 tempoUp.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.min(2,Math.round((tempoRate+.1)*100)/100);updateTempo();}});
 updateTempo();
@@ -594,6 +602,7 @@ async function playWithSequencer(){
  await window.midiSoundfontInit();if(audioUnlock)await audioUnlock;await window.midiSoundfontResume?.();
  const buffer=midiSequenceBuffer||eventsToMidiBuffer(midiEvents);
  await window.sfLoadSequence(buffer);
+ window.sfMuteChannel?.(Number(midiChannel.value),muteGlockenspielPlayback);
  window.sfPlaySequence();midiPlaying=true;midiPaused=false;playbackElapsed=0;
  midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Reproduciendo';
  startSequencerVisuals(0);
@@ -671,10 +680,13 @@ function clearMidiVisuals(){
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
 }
 function stopMidiPlayback(){
- clearPlaybackTimers();midiPlaying=false;midiPaused=false;playbackElapsed=0;
+ clearPlaybackTimers();
+ if(midiVisualFrame)cancelAnimationFrame(midiVisualFrame);midiVisualFrame=0;
+ midiPlaying=false;midiPaused=false;playbackElapsed=0;
  midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';
  pauseMidiButton.disabled=true;pauseMidiButton.textContent='Ⅱ Pausar';updateTempo();
- clearMidiVisuals();if(window.sfStopAll)window.sfStopAll();
+ clearMidiVisuals();
+ if(window.sfStopSequence)window.sfStopSequence();else if(window.sfStopAll)window.sfStopAll();
  window.dispatchEvent(new CustomEvent('metalofono:play-stop'));
 }
 const pauseMidiButton=document.getElementById('pauseMidi');
@@ -805,7 +817,15 @@ window.addEventListener('metalofono:musicxml-loaded',e=>{
  const channels=[...new Set(midiEvents.map(ev=>ev.channel+1))].sort((a,b)=>a-b).join(', ');
  statusEl.textContent='Partitura cargada: '+midiEvents.length+' notas · Canales MIDI: '+channels+'. Se respetan los instrumentos y programas del archivo.';
 });
-midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
+midiChannel.addEventListener('change',()=>{
+ const nextChannel=Number(midiChannel.value);
+ if(muteGlockenspielPlayback){
+  window.sfMuteChannel?.(mutedPlaybackChannel,false);
+  mutedPlaybackChannel=nextChannel;
+  window.sfMuteChannel?.(mutedPlaybackChannel,true);
+ }
+ statusEl.textContent=nextChannel===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(nextChannel+1)+' seleccionado para el metalófono.';
+});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
  stopMidiPlayback();window.dispatchEvent(new CustomEvent('metalofono:play-start'));
