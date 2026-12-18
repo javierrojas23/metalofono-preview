@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v57-sequence-only-mute';
+const CACHE = 'metalofono-preview-v58-force-glockenspiel-program';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
