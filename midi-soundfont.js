@@ -14,7 +14,13 @@ const MANUAL_PROGRAM = 9;
 
 async function ensureManualChannel() {
   if (!synth) throw new Error("El sintetizador no está inicializado.");
-  if (synth.midiChannels.length > MANUAL_CHANNEL) return;
+  if (synth.midiChannels.length > MANUAL_CHANNEL) {
+    if (channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM) {
+      synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+      channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    }
+    return;
+  }
   await new Promise((resolve, reject) => {
     const id = "metalofono-manual-channel";
     let timeout;
@@ -159,9 +165,8 @@ export async function initSoundFont() {
 
     reportProgress(98.5, "Configurando el instrumento...");
     await new Promise(resolve => setTimeout(resolve, 0));
-    // El programa GM 10 se asigna al primer Note On. Evitamos enviar
-    // Program Change durante la precarga, cuando AudioContext puede estar suspendido.
-    channelPrograms.clear();
+    // El canal manual ya quedó configurado como Glockenspiel al cargar el SoundFont.
+    // Conservamos el estado para no enviar Program Change en cada pulsación.
 
     reportProgress(99.5, "Verificando el motor de audio...");
     await new Promise(resolve => setTimeout(resolve, 0));
@@ -319,18 +324,23 @@ window.sfPlayMetalNote = note => {
   // Ruta rápida: canal adicional exclusivo, fuera de los 16 canales MIDI estándar.
   // El secuenciador de archivos no puede cambiar su programa ni sus notas.
   if (synth && context?.state === "running" && synth.midiChannels.length > MANUAL_CHANNEL) {
-    // Reafirmar GM 10 inmediatamente antes de cada nota manual.
-    // El canal 17 es exclusivo: esto no altera los canales del archivo MIDI.
-    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
-    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    // El canal 17 se prepara como Glockenspiel durante la inicialización.
+    // Solo corregimos el programa si el estado interno indica que cambió;
+    // nunca enviamos Program Change en cada pulsación normal.
+    if (channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM) {
+      synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+      channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    }
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
     return Promise.resolve();
   }
   // Primera activación o recuperación tras suspensión de audio.
   return window.midiSoundfontResume().then(() => {
-    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
-    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    if (channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM) {
+      synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+      channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    }
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
   });
