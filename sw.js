@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v71-musicxml-errors';
+const CACHE = 'metalofono-preview-v72-musicxml-timeout';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
