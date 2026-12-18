@@ -302,21 +302,21 @@
           backend:'svg',autoResize:true,renderSingleHorizontalStaffline:true,
           followCursor:false,drawTitle:false,drawComposer:false,drawCredits:false,
           drawPartNames:false,drawPartAbbreviations:false,pageBackgroundColor:'#f7f8fa',
-          cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
-        });
-        osmd.OnXMLRead=(xml)=>{
-          musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
-          const doc=new DOMParser().parseFromString(xml,'application/xml');
-          if(doc.querySelector('parsererror'))return xml;
-          const hasWrittenTransposition=doc.querySelector('transpose');
-          octaveCompensation=24;
-          if(!hasWrittenTransposition){
-            doc.querySelectorAll('note pitch octave').forEach(node=>{
-              const n=Number(node.textContent);if(Number.isFinite(n))node.textContent=String(n-2);
-            });
+          cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}],
+          onXMLRead:(xml)=>{
+            musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
+            const doc=new DOMParser().parseFromString(xml,'application/xml');
+            if(doc.querySelector('parsererror'))return xml;
+            const hasWrittenTransposition=doc.querySelector('transpose');
+            octaveCompensation=24;
+            if(!hasWrittenTransposition){
+              doc.querySelectorAll('note pitch octave').forEach(node=>{
+                const n=Number(node.textContent);if(Number.isFinite(n))node.textContent=String(n-2);
+              });
+            }
+            return new XMLSerializer().serializeToString(doc);
           }
-          return new XMLSerializer().serializeToString(doc);
-        };
+        });
       }
       const xml=await readMusicXmlFile(file);
       if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');
