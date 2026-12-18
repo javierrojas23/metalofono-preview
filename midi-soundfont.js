@@ -240,8 +240,15 @@ window.sfLoadSequence = async buffer => {
       reject(new Error("SpessaSynth rechazó el MIDI: " + detail));
     });
     try {
-      // SpessaSynth espera objetos { binary, fileName }, no ArrayBuffer directo.
-      const sequenceBuffer = buffer instanceof ArrayBuffer ? buffer : buffer.buffer;
+      // Normalizar el buffer y aislar exactamente sus bytes antes de transferirlo al worker.
+      let bytes;
+      if (buffer instanceof ArrayBuffer) bytes = new Uint8Array(buffer);
+      else if (ArrayBuffer.isView(buffer)) bytes = new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+      else throw new TypeError("La secuencia no es un ArrayBuffer ni una vista binaria.");
+      if (bytes.byteLength < 14) throw new Error("La secuencia MIDI está vacía o incompleta (" + bytes.byteLength + " bytes).");
+      const signature = String.fromCharCode(...bytes.subarray(0, 4));
+      if (signature !== "MThd") throw new Error("La secuencia generada no tiene cabecera MIDI válida: " + JSON.stringify(signature) + " (" + bytes.byteLength + " bytes).");
+      const sequenceBuffer = bytes.slice().buffer;
       midiSequencer.loadNewSongList([{ binary: sequenceBuffer, fileName: "metalofono-sequence.mid" }]);
     }
     catch (error) { cleanup(); reject(error); }
