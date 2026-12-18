@@ -24,6 +24,7 @@
   }
   let scorePlaybackEvents=[];
   let musicXmlPlaybackEvents=[];
+  let musicXmlPlaybackMeasureOrder=[],musicXmlSourceMeasureStarts=[],musicXmlMeasureLengths=[],musicXmlSecondsAt=beat=>beat*60/80;
   function parseMusicXmlPlayback(xml){
     const doc=new DOMParser().parseFromString(xml,'application/xml');
     if(doc.querySelector('parsererror'))throw new Error('MusicXML no válido para extraer los canales MIDI.');
@@ -92,6 +93,9 @@
       for(let pass=1;pass<repeatTimes;pass++)for(let i=repeatStart;i<=repeatEnd;i++)playOrder.push(i);
       for(let i=repeatEnd+1;i<measureCount;i++)playOrder.push(i);
     }else for(let i=0;i<measureCount;i++)playOrder.push(i);
+    const musicXmlSourceMeasureStarts=[];
+    let sourceBeat=0;
+    globalMeasureLengths.forEach(length=>{musicXmlSourceMeasureStarts.push(sourceBeat);sourceBeat+=length;});
     const measureOccurrences=new Map();
     let globalBeat=0;
     playOrder.forEach((sourceIndex,playIndex)=>{
@@ -110,6 +114,9 @@
       });
     }));
     const tempos=[...tempoByBeat.entries()].map(([beat,bpm])=>({beat:Number(beat),bpm})).sort((a,b)=>a.beat-b.beat);
+    musicXmlPlaybackMeasureOrder=playOrder.slice();
+    musicXmlSourceMeasureStarts=musicXmlSourceMeasureStarts.slice();
+    musicXmlMeasureLengths=globalMeasureLengths.slice();
     const secondsAt=beat=>{
       let seconds=0,last=0,bpm=tempos[0]?.bpm||80;
       for(const t of tempos){
@@ -119,6 +126,7 @@
       }
       return seconds+Math.max(0,beat-last)*60/bpm;
     };
+    musicXmlSecondsAt=secondsAt;
 
     const all=[];
     parts.forEach((part,index)=>{
@@ -210,7 +218,23 @@
     }
     c.reset();c.show();c.hide();
     window.getMusicXmlPlaybackEvents=()=>scorePlaybackEvents.slice();
-    window.getMusicXmlScoreTimeline=()=>scoreSteps.map((step,index)=>({index,time:step.time}));
+    window.getMusicXmlScoreTimeline=()=>{
+      if(!musicXmlPlaybackMeasureOrder.length)return scoreSteps.map((step,index)=>({index,time:step.time}));
+      const timeline=[];
+      let playbackBeat=0;
+      musicXmlPlaybackMeasureOrder.forEach(sourceMeasure=>{
+        const sourceStart=musicXmlSourceMeasureStarts[sourceMeasure]||0;
+        const length=musicXmlMeasureLengths[sourceMeasure]||0;
+        scoreSteps.forEach((step,index)=>{
+          if(step.beat>=sourceStart-0.001&&step.beat<sourceStart+length-0.001){
+            const repeatedBeat=playbackBeat+(step.beat-sourceStart);
+            timeline.push({index,time:musicXmlSecondsAt(repeatedBeat)});
+          }
+        });
+        playbackBeat+=length;
+      });
+      return timeline.length?timeline:scoreSteps.map((step,index)=>({index,time:step.time}));
+    };
   }
   function advanceToMidiEvent(ev){
     if(!osmd?.cursor||!scoreSteps.length)return;
