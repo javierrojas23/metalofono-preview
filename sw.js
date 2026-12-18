@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v77-network-score-viewer';
+const CACHE = 'metalofono-preview-v70-repeat-cursor-sync';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -8,7 +8,7 @@ const FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './midi-soundfont.js?v=67',
-  './score-viewer.js?v=77',
+  './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
   './vendor/spessasynth_core/dist/index.js',
@@ -40,18 +40,6 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
-  // El visor MusicXML se solicita siempre a la red para evitar JS obsoleto.
-  if (url.pathname.endsWith('/score-viewer.js')) {
-    event.respondWith(fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy));
-      }
-      return response;
-    }).catch(() => caches.match(request)));
-    return;
-  }
 
   event.respondWith(
     caches.match(request).then(cached => {
