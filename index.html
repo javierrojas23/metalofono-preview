@@ -808,9 +808,22 @@ midiInput.addEventListener('change',async()=>{
    return;
   }
   midiName.textContent='MusicXML: '+file.name;
-  statusEl.textContent='Abriendo partitura…';
+  statusEl.textContent='Leyendo y preparando la partitura…';
   window.hideMusicXmlScore?.();
-  window.openMusicXmlFile(file);
+  let loadTimeout;
+  try{
+   await Promise.race([
+    window.openMusicXmlFile(file),
+    new Promise((_,reject)=>{loadTimeout=setTimeout(()=>reject(new Error('La apertura superó los 30 segundos. El visor de partituras no logró terminar de procesar el archivo.')),30000);})
+   ]);
+  }catch(err){
+   statusEl.textContent='No se pudo completar la apertura: '+(err?.message||err);
+   midiPlay.disabled=true;midiStop.disabled=true;
+   console.error('[Metalófono] Apertura MusicXML detenida:',err);
+  }finally{
+   clearTimeout(loadTimeout);
+   midiInput.value='';
+  }
   return;
  }
  if(!isMidi){
