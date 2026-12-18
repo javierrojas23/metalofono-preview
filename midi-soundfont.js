@@ -220,17 +220,27 @@ window.sfLoadSequence = async buffer => {
   if (!midiSequencer) midiSequencer = new Sequencer(synth, { skipToFirstNoteOn: false });
   return new Promise((resolve, reject) => {
     const id = "metalofono-load-" + Date.now();
-    const timeout = setTimeout(() => {
-      midiSequencer.eventHandler.removeEvent("songChange", id);
-      reject(new Error("El secuenciador no confirmó la carga del archivo MIDI."));
-    }, 15000);
-    midiSequencer.eventHandler.addEvent("songChange", id, data => {
+    const cleanup = () => {
       clearTimeout(timeout);
       midiSequencer.eventHandler.removeEvent("songChange", id);
+      midiSequencer.eventHandler.removeEvent("midiError", id);
+    };
+    const timeout = setTimeout(() => {
+      cleanup();
+      const state = midiSequencer.isLoading ? "El motor sigue ocupado procesando la secuencia." : "El motor no confirmó la secuencia.";
+      reject(new Error(state + " Comprueba el formato MIDI generado desde MusicXML."));
+    }, 20000);
+    midiSequencer.eventHandler.addEvent("songChange", id, data => {
+      cleanup();
       resolve(data);
     });
+    midiSequencer.eventHandler.addEvent("midiError", id, data => {
+      cleanup();
+      const detail = data?.message || data?.error?.message || (typeof data === "string" ? data : JSON.stringify(data));
+      reject(new Error("SpessaSynth rechazó el MIDI: " + detail));
+    });
     try { midiSequencer.loadNewSongList([buffer]); }
-    catch (error) { clearTimeout(timeout); midiSequencer.eventHandler.removeEvent("songChange", id); reject(error); }
+    catch (error) { cleanup(); reject(error); }
   });
 };
 window.sfPlaySequence = () => { if (!midiSequencer) throw new Error("No hay secuencia cargada."); midiSequencer.playbackRate = Number(window.metalofonoTempoRate || 1); midiSequencer.play(); };
