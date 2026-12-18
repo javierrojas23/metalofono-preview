@@ -239,7 +239,11 @@ window.sfLoadSequence = async buffer => {
       const detail = data?.message || data?.error?.message || (typeof data === "string" ? data : JSON.stringify(data));
       reject(new Error("SpessaSynth rechazó el MIDI: " + detail));
     });
-    try { midiSequencer.loadNewSongList([buffer]); }
+    try {
+      // SpessaSynth espera objetos { binary, fileName }, no ArrayBuffer directo.
+      const sequenceBuffer = buffer instanceof ArrayBuffer ? buffer : buffer.buffer;
+      midiSequencer.loadNewSongList([{ binary: sequenceBuffer, fileName: "metalofono-sequence.mid" }]);
+    }
     catch (error) { cleanup(); reject(error); }
   });
 };
