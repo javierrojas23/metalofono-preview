@@ -88,10 +88,24 @@ export async function initSoundFont() {
     }
 
     const soundFont = await readSoundFont(response);
-    reportProgress(88, "Cargando muestras e instrumentos del SoundFont...");
+    reportProgress(88, "Preparando el decodificador de audio...");
+    // Esperar a que el AudioWorklet confirme que su núcleo está listo ANTES
+    // de transferir el SoundFont. Así evitamos quedar esperando en 95 % si
+    // la inicialización del decodificador aún no terminó.
+    let readyTimer;
+    try {
+      await Promise.race([
+        synth.isReady,
+        new Promise((_, reject) => {
+          readyTimer = setTimeout(() => reject(new Error("El motor de audio no respondió a tiempo al preparar el decodificador SF3.")), 20000);
+        })
+      ]);
+    } finally {
+      clearTimeout(readyTimer);
+    }
+    reportProgress(92, "Cargando muestras e instrumentos del SoundFont...");
     await synth.soundBankManager.addSoundBank(soundFont, "musescore-general");
-    reportProgress(95, "Finalizando la preparación del Glockenspiel...");
-    await synth.isReady;
+    reportProgress(97, "Finalizando la preparación del Glockenspiel...");
     await initialResume;
     if (context.state === "suspended") await context.resume();
 
