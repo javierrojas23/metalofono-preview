@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v68-restored-clean-cache';
+const CACHE = 'metalofono-preview-v68-repeat-audio-test';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
