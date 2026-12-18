@@ -111,14 +111,24 @@ export async function initSoundFont() {
     // El audio se reanudará desde midiSoundfontResume()/noteOn al tocar o reproducir.
     initialResume.catch(() => {});
 
+    reportProgress(97.5, "Conectando la salida de audio...");
+    await new Promise(resolve => setTimeout(resolve, 0));
     output = context.createGain();
     output.gain.value = Number(document.getElementById("volume")?.value || 72) / 100;
     synth.connect(output);
     output.connect(context.destination);
 
-    // Programa GM 10: Glockenspiel (índice cero-basado 9).
-    synth.programChange(0, 9);
-    channelPrograms.set(0, 9);
+    reportProgress(98.5, "Configurando el instrumento...");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    // El programa GM 10 se asigna al primer Note On. Evitamos enviar
+    // Program Change durante la precarga, cuando AudioContext puede estar suspendido.
+    channelPrograms.clear();
+
+    reportProgress(99.5, "Verificando el motor de audio...");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    if (!synth || !context || context.state === "closed") {
+      throw new Error("El motor de audio se cerró durante la preparación final.");
+    }
 
     reportProgress(100, "¡Glockenspiel listo! Ya puedes tocar.");
     window.dispatchEvent(new CustomEvent("soundfont-ready"));
