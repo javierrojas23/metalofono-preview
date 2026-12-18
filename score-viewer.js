@@ -96,6 +96,8 @@
         }
       }
     }
+    const sourceMeasureStarts=Array(measureCount).fill(0);
+    for(let i=1;i<measureCount;i++)sourceMeasureStarts[i]=sourceMeasureStarts[i-1]+(globalMeasureLengths[i-1]||0);
     const measureOccurrences=new Map();
     let globalBeat=0;
     playOrder.forEach(measureIndex=>{
@@ -158,7 +160,7 @@
                 raw.push({
                   channel:meta.channel,program:meta.program,
                   note:(octave+1)*12+pcs[step]+alter+meta.semitones,
-                  velocity:100,startBeat:start,sourceMeasureIndex:measureIndex,
+                  velocity:100,startBeat:sourceMeasureStarts[measureIndex]+start,sourceMeasureIndex:measureIndex,
                   durationBeats:Math.max(.03,duration),
                   voice:child.querySelector('voice')?.textContent||'1',
                   staff:child.querySelector('staff')?.textContent||'1',
@@ -170,6 +172,8 @@
           }
         }
       });
+      // Las ligaduras se unen en la línea de tiempo original (sin expandir),
+      // para que las que cruzan barras de compás conserven su duración.
       raw.sort((a,b)=>a.startBeat-b.startBeat);
       const merged=[],pendingTies=new Map();
       for(const ev of raw){
@@ -190,7 +194,8 @@
       merged.forEach(ev=>{
         const occurrences=measureOccurrences.get(ev.sourceMeasureIndex)||[];
         occurrences.forEach(measureStart=>{
-          const startBeat=measureStart+ev.startBeat;
+          const localStart=ev.startBeat-sourceMeasureStarts[ev.sourceMeasureIndex];
+          const startBeat=measureStart+localStart;
           all.push({
             ...ev,startBeat,
             start:secondsAt(startBeat),
