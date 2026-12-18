@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v55-force-fresh-module';
+const CACHE = 'metalofono-preview-v56-touch-audio-independent';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
