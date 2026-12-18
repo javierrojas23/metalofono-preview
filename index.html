@@ -826,6 +826,12 @@ midiInput.addEventListener('change',async()=>{
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
  finally{midiInput.value='';}
 });
+window.addEventListener('metalofono:musicxml-error',e=>{
+ const message=e.detail?.message||'No se pudo abrir la partitura MusicXML.';
+ statusEl.textContent=message;
+ midiPlay.disabled=true;midiStop.disabled=true;
+ console.error('[Metalófono] '+message);
+});
 window.addEventListener('metalofono:musicxml-loaded',e=>{
  const sourceEvents=e.detail?.events||[];
  midiEvents=sourceEvents.map(ev=>({...ev,velocity:ev.velocity||100}));midiSequenceBuffer=eventsToMidiBuffer(midiEvents);
