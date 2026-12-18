@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v67-restore-manual-after-stop';
+const CACHE = 'metalofono-preview-v68-global-musicxml-tempo';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
