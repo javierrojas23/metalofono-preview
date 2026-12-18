@@ -286,8 +286,11 @@ window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
 window.sfPlayMetalNote = note => {
   // Ruta rápida: canal dedicado y programa Glockenspiel preparado una sola vez.
   // No esperar initSoundFont ni enviar Program Change en cada pulsación.
-  if (synth && context?.state === "running" &&
-      channelPrograms.get(MANUAL_CHANNEL) === MANUAL_PROGRAM) {
+  if (synth && context?.state === "running") {
+    // Reafirmar Glockenspiel en la ruta síncrona: ningún Program Change del
+    // archivo debe dejar el canal manual con sonido de piano.
+    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
     return Promise.resolve();
