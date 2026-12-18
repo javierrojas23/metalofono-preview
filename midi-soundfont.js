@@ -106,8 +106,10 @@ export async function initSoundFont() {
     reportProgress(92, "Cargando muestras e instrumentos del SoundFont...");
     await synth.soundBankManager.addSoundBank(soundFont, "musescore-general");
     reportProgress(97, "Finalizando la preparación del Glockenspiel...");
-    await initialResume;
-    if (context.state === "suspended") await context.resume();
+    // La carga del instrumento no debe esperar el desbloqueo de audio.
+    // En Safari/iOS resume() puede quedar pendiente hasta un gesto del usuario.
+    // El audio se reanudará desde midiSoundfontResume()/noteOn al tocar o reproducir.
+    initialResume.catch(() => {});
 
     output = context.createGain();
     output.gain.value = Number(document.getElementById("volume")?.value || 72) / 100;
