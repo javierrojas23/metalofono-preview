@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v45-ios-unlock';
+const CACHE = 'metalofono-preview-v46-mobile-audio-init';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
