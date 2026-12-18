@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v43-audio-scheduler';
+const CACHE = 'metalofono-preview-v44-sf3-init';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
