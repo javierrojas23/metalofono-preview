@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v69-repeats-score-sync';
+const CACHE = 'metalofono-preview-v70-repeat-cursor-sync';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
