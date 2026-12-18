@@ -7,6 +7,10 @@ let output = null;
 let initPromise = null;
 const SOUNDFONT_URL = "https://recursos.javierrojas.cl/metalofono/MuseScore_General.sf3";
 const channelPrograms = new Map();
+// Canal MIDI 16 reservado para las notas manuales; evita que el secuenciador
+// cambie su instrumento mientras reproduce los canales del archivo.
+const MANUAL_CHANNEL = 15;
+const MANUAL_PROGRAM = 9;
 
 function reportProgress(percent, message) {
   window.dispatchEvent(new CustomEvent("soundfont-progress", {
@@ -188,6 +192,10 @@ window.midiSoundfontResume = async () => {
   if (!context || context.state === "closed") await initSoundFont();
   if (context && context.state !== "running") await context.resume();
   if (context?.state !== "running") throw new Error("Safari no pudo activar el audio. Toca nuevamente Reproducir.");
+  if (synth && channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM) {
+    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  }
 };
 window.sfNoteOn = (channel, note, velocity, program, scheduledTime) => noteOn(channel, note, velocity, program, scheduledTime).catch(error => {
   console.error("SoundFont Note On:", error);
@@ -275,11 +283,20 @@ window.sfSeekSequence = time => { if (midiSequencer) midiSequencer.currentTime =
 window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSequencer?.currentTime ?? 0;
 window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
 
-window.sfPlayMetalNote = async note => {
-  // El secuenciador puede cambiar el programa del canal sin actualizar
-  // channelPrograms. Forzamos Glockenspiel GM 10 antes de cada toque manual.
-  await noteOn(0, note, 112, 9, undefined, true);
-  window.setTimeout(() => noteOff(0, note), 1100);
+window.sfPlayMetalNote = note => {
+  // Ruta rápida: canal dedicado y programa Glockenspiel preparado una sola vez.
+  // No esperar initSoundFont ni enviar Program Change en cada pulsación.
+  if (synth && context?.state === "running" &&
+      channelPrograms.get(MANUAL_CHANNEL) === MANUAL_PROGRAM) {
+    synth.noteOn(MANUAL_CHANNEL, note, 112);
+    window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
+    return Promise.resolve();
+  }
+  // Primera activación o recuperación tras suspensión de audio.
+  return window.midiSoundfontResume().then(() => {
+    synth.noteOn(MANUAL_CHANNEL, note, 112);
+    window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
+  });
 };
 window.sfStopAll = stopAll;
 window.sfSetVolume = setVolume;
