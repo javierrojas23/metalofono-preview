@@ -1,7 +1,8 @@
-import { WorkletSynthesizer } from "spessasynth_lib";
+import { WorkletSynthesizer, Sequencer } from "spessasynth_lib";
 
 let context = null;
 let synth = null;
+let midiSequencer = null;
 let output = null;
 let initPromise = null;
 const SOUNDFONT_URL = "https://recursos.javierrojas.cl/metalofono/MuseScore_General.sf3";
@@ -73,6 +74,7 @@ export async function initSoundFont() {
     reportProgress(3, "Preparando el sintetizador Glockenspiel...");
     await context.audioWorklet.addModule("./vendor/spessasynth_lib/dist/spessasynth_processor.min.js");
     synth = new WorkletSynthesizer(context);
+    midiSequencer = new Sequencer(synth, { skipToFirstNoteOn: false });
     reportProgress(7, "Conectando con el banco de sonidos MuseScore General SF3...");
 
     const response = await fetch(SOUNDFONT_URL, {
@@ -212,6 +214,31 @@ window.sfScheduleNoteOff = (channel, note, scheduledTime) => {
   synth.noteOff(channel, note, eventOptions);
 };
 window.sfGetCurrentTime = () => synth?.currentTime ?? context?.currentTime ?? 0;
+
+window.sfLoadSequence = async buffer => {
+  await initSoundFont();
+  if (!midiSequencer) midiSequencer = new Sequencer(synth, { skipToFirstNoteOn: false });
+  return new Promise((resolve, reject) => {
+    const id = "metalofono-load-" + Date.now();
+    const timeout = setTimeout(() => {
+      midiSequencer.eventHandler.removeEvent("songChange", id);
+      reject(new Error("El secuenciador no confirmó la carga del archivo MIDI."));
+    }, 15000);
+    midiSequencer.eventHandler.addEvent("songChange", id, data => {
+      clearTimeout(timeout);
+      midiSequencer.eventHandler.removeEvent("songChange", id);
+      resolve(data);
+    });
+    try { midiSequencer.loadNewSongList([buffer]); }
+    catch (error) { clearTimeout(timeout); midiSequencer.eventHandler.removeEvent("songChange", id); reject(error); }
+  });
+};
+window.sfPlaySequence = () => { if (!midiSequencer) throw new Error("No hay secuencia cargada."); midiSequencer.playbackRate = Number(window.metalofonoTempoRate || 1); midiSequencer.play(); };
+window.sfPauseSequence = () => midiSequencer?.pause();
+window.sfSeekSequence = time => { if (midiSequencer) midiSequencer.currentTime = time; };
+window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSequencer?.currentTime ?? 0;
+window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
+
 window.sfPlayMetalNote = async note => {
   await noteOn(0, note, 112, 9);
   window.setTimeout(() => noteOff(0, note), 1100);
