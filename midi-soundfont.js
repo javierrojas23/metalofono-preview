@@ -319,12 +319,18 @@ window.sfPlayMetalNote = note => {
   // Ruta rápida: canal adicional exclusivo, fuera de los 16 canales MIDI estándar.
   // El secuenciador de archivos no puede cambiar su programa ni sus notas.
   if (synth && context?.state === "running" && synth.midiChannels.length > MANUAL_CHANNEL) {
+    // Reafirmar GM 10 inmediatamente antes de cada nota manual.
+    // El canal 17 es exclusivo: esto no altera los canales del archivo MIDI.
+    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
     return Promise.resolve();
   }
   // Primera activación o recuperación tras suspensión de audio.
   return window.midiSoundfontResume().then(() => {
+    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
   });
