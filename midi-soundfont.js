@@ -256,6 +256,16 @@ window.sfLoadSequence = async buffer => {
 };
 window.sfPlaySequence = () => { if (!midiSequencer) throw new Error("No hay secuencia cargada."); midiSequencer.playbackRate = Number(window.metalofonoTempoRate || 1); midiSequencer.play(); };
 window.sfPauseSequence = () => midiSequencer?.pause();
+window.sfStopSequence = () => {
+  if (midiSequencer) {
+    midiSequencer.pause();
+    try { midiSequencer.currentTime = 0; } catch (_) {}
+  }
+  if (synth) synth.stopAll(true);
+};
+window.sfMuteChannel = (channel, muted) => {
+  if (synth) synth.muteChannel(Number(channel), Boolean(muted));
+};
 window.sfSeekSequence = time => { if (midiSequencer) midiSequencer.currentTime = time; };
 window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSequencer?.currentTime ?? 0;
 window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
