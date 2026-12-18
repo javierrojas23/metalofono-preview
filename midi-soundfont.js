@@ -307,6 +307,10 @@ window.sfStopSequence = () => {
     try { midiSequencer.currentTime = 0; } catch (_) {}
   }
   if (synth) synth.stopAll(true);
+  // Detener reinicia la posición del secuenciador y puede restablecer
+  // todos los canales MIDI. Reafirmar el Glockenspiel del canal manual
+  // después de completar el reset, sin afectar la reproducción ni la pausa.
+  window.sfResetManualInstrument?.();
 };
 window.sfMuteChannel = (channel, muted) => {
   if (!synth) return;
