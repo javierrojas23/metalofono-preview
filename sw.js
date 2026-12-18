@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v75-diagnostics';
+const CACHE = 'metalofono-preview-v76-force-score-viewer';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -8,7 +8,7 @@ const FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './midi-soundfont.js?v=67',
-  './score-viewer.js',
+  './score-viewer.js?v=76',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
   './vendor/spessasynth_core/dist/index.js',
