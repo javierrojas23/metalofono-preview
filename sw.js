@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v64-interactive-audio-reset-manual';
+const CACHE = 'metalofono-preview-v65-normalized-midi-programs';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -7,7 +7,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js?v=64',
+  './midi-soundfont.js?v=65',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
