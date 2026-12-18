@@ -7,10 +7,41 @@ let output = null;
 let initPromise = null;
 const SOUNDFONT_URL = "https://recursos.javierrojas.cl/metalofono/MuseScore_General.sf3";
 const channelPrograms = new Map();
-// Canal MIDI 16 reservado para las notas manuales; evita que el secuenciador
-// cambie su instrumento mientras reproduce los canales del archivo.
-const MANUAL_CHANNEL = 15;
+// Canal MIDI adicional (índice 16 = canal 17) reservado para las notas manuales.
+// Los archivos MIDI conservan disponibles sus 16 canales estándar.
+const MANUAL_CHANNEL = 16;
 const MANUAL_PROGRAM = 9;
+
+async function ensureManualChannel() {
+  if (!synth) throw new Error("El sintetizador no está inicializado.");
+  if (synth.midiChannels.length > MANUAL_CHANNEL) return;
+  await new Promise((resolve, reject) => {
+    const id = "metalofono-manual-channel";
+    let timeout;
+    const cleanup = () => {
+      clearTimeout(timeout);
+      synth?.eventHandler.removeEvent("channelAdded", id);
+    };
+    synth.eventHandler.addEvent("channelAdded", id, () => {
+      if (synth && synth.midiChannels.length > MANUAL_CHANNEL) {
+        cleanup();
+        resolve();
+      } else {
+        synth?.addNewChannel();
+      }
+    });
+    timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("SpessaSynth no confirmó la creación del canal adicional para las notas manuales."));
+    }, 10000);
+    synth.addNewChannel();
+  });
+  if (!synth || synth.midiChannels.length <= MANUAL_CHANNEL) {
+    throw new Error("El canal adicional del metalófono no está disponible.");
+  }
+  synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+}
 
 function reportProgress(percent, message) {
   window.dispatchEvent(new CustomEvent("soundfont-progress", {
@@ -111,6 +142,8 @@ export async function initSoundFont() {
     }
     reportProgress(92, "Cargando muestras e instrumentos del SoundFont...");
     await synth.soundBankManager.addSoundBank(soundFont, "musescore-general");
+    reportProgress(96, "Preparando un canal independiente para las láminas...");
+    await ensureManualChannel();
     reportProgress(97, "Finalizando la preparación del Glockenspiel...");
     // La carga del instrumento no debe esperar el desbloqueo de audio.
     // En Safari/iOS resume() puede quedar pendiente hasta un gesto del usuario.
@@ -192,9 +225,8 @@ window.midiSoundfontResume = async () => {
   if (!context || context.state === "closed") await initSoundFont();
   if (context && context.state !== "running") await context.resume();
   if (context?.state !== "running") throw new Error("Safari no pudo activar el audio. Toca nuevamente Reproducir.");
-  if (synth && channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM) {
-    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
-    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  if (synth && (synth.midiChannels.length <= MANUAL_CHANNEL || channelPrograms.get(MANUAL_CHANNEL) !== MANUAL_PROGRAM)) {
+    await ensureManualChannel();
   }
 };
 window.sfNoteOn = (channel, note, velocity, program, scheduledTime) => noteOn(channel, note, velocity, program, scheduledTime).catch(error => {
@@ -284,13 +316,9 @@ window.sfSequenceTime = () => midiSequencer?.currentHighResolutionTime ?? midiSe
 window.sfSequenceFinished = () => !!midiSequencer?.isFinished;
 
 window.sfPlayMetalNote = note => {
-  // Ruta rápida: canal dedicado y programa Glockenspiel preparado una sola vez.
-  // No esperar initSoundFont ni enviar Program Change en cada pulsación.
-  if (synth && context?.state === "running") {
-    // Reafirmar Glockenspiel en la ruta síncrona: ningún Program Change del
-    // archivo debe dejar el canal manual con sonido de piano.
-    synth.programChange(MANUAL_CHANNEL, MANUAL_PROGRAM);
-    channelPrograms.set(MANUAL_CHANNEL, MANUAL_PROGRAM);
+  // Ruta rápida: canal adicional exclusivo, fuera de los 16 canales MIDI estándar.
+  // El secuenciador de archivos no puede cambiar su programa ni sus notas.
+  if (synth && context?.state === "running" && synth.midiChannels.length > MANUAL_CHANNEL) {
     synth.noteOn(MANUAL_CHANNEL, note, 112);
     window.setTimeout(() => synth?.noteOff(MANUAL_CHANNEL, note), 1100);
     return Promise.resolve();
