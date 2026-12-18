@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v62-manual-gm10-reassert';
+const CACHE = 'metalofono-preview-v63-no-programchange-per-tap';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -7,7 +7,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js?v=62',
+  './midi-soundfont.js?v=63',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
