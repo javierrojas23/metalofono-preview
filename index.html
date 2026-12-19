@@ -267,6 +267,32 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
  .key.acc{height:78px!important;min-height:78px!important;max-height:78px!important;}
 }
 </style>
+
+<style id="solo-play-view-styles">
+.solo-play-view[hidden]{display:none!important}
+.solo-play-view{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 0;background:radial-gradient(ellipse at 50% -10%,#294658 0%,#101e29 70%);overflow:hidden}
+body.solo-play-active #instrumentApp{display:none!important}
+body.solo-play-active #soloPlayView{display:flex!important}
+.solo-back-button{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;z-index:20;border:1px solid #718795;border-radius:12px;padding:9px 14px;background:#203746ed;color:#f4f7f8;font:600 14px system-ui;box-shadow:0 4px 14px #0005}
+.solo-instrument{width:100%;padding:12px 0;background:linear-gradient(180deg,#233b4b,#172936);border-block:1px solid #496171;box-shadow:0 18px 45px #0006}
+.solo-wood{height:14px;margin:0 0 8px;border-radius:8px;background:linear-gradient(180deg,#d0a06d,#c18c58 28%,#68452e 82%,#39291f);box-shadow:inset 0 2px 3px #ffffff35,0 4px 8px #0007}
+.solo-viewport{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:6px 12px 16px;scrollbar-width:thin;scrollbar-color:#607887 #1a2d3b}
+.solo-board{position:relative;width:max(100%,1080px);height:420px;margin:0 auto}
+.solo-board .natural-row{top:43%;bottom:0;left:0;right:auto;width:100%;grid-template-columns:repeat(15,68px);gap:8px;align-items:start}
+.solo-board .accidental-row{top:0;bottom:62%;left:0;right:auto;width:100%;grid-template-columns:repeat(15,68px);gap:8px;align-items:end}
+.solo-board .key.natural{width:100%;height:var(--natural-height);min-height:0;max-height:none}
+.solo-board .key.acc{width:48px;height:var(--acc-height);top:auto;align-self:end;justify-self:center;position:relative}
+.solo-board .key .note{font-size:13px}.solo-board .key .oct{font-size:10px}
+@media(orientation:landscape) and (max-height:520px){
+ .solo-play-view{gap:4px;padding:4px 0}
+ .solo-instrument{padding:6px 0}
+ .solo-board{height:300px}
+ .solo-board .natural-row{top:35%}
+ .solo-board .accidental-row{bottom:66%}
+ .solo-board .key.natural{height:calc(var(--natural-height)*.72)}
+ .solo-board .key.acc{height:calc(var(--acc-height)*.72)}
+}
+</style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
     <div class="orientation-icon" aria-hidden="true">↻</div>
@@ -306,7 +332,7 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 </div>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
-<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
+<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button><button class="action" id="soloModeButton" type="button">♫ Tocar libremente</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
   <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,*/*" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
@@ -317,6 +343,16 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
   <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
 <div class="status" id="status" aria-live="polite">Toca una lámina para escuchar su nota.</div><footer>Metalófono · Recurso musical educativo</footer></div>
+<section id="soloPlayView" class="solo-play-view" hidden aria-label="Metalófono para tocar libremente">
+ <button id="soloBackButton" class="solo-back-button" type="button" aria-label="Volver a la pantalla principal">← Volver</button>
+ <div class="solo-instrument">
+  <div class="solo-wood"></div>
+  <div class="solo-viewport" id="soloViewport">
+   <div class="solo-board" id="soloBoard"><div class="natural-row" id="soloNaturals"></div><div class="accidental-row" id="soloAccidentals"></div></div>
+  </div>
+  <div class="solo-wood"></div>
+ </div>
+</section>
 <dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><div class="manualNav"><button id="manualPrev" type="button" disabled>← Anterior</button><span class="manualPageCount" id="manualPageCount" aria-live="polite">Página 1 de 2</span><button id="manualNext" type="button">Siguiente →</button></div><button class="manualClose" id="closeManual" type="button">✕ Volver al instrumento</button></div><img class="manualPage" id="manualPageImage" src="./manual-instrucciones.png" alt="Manual de instrucciones del Metalófono LDM, página 1 de 2."></dialog>
 <dialog id="settings"><div class="modal-head"><span>Configuración</span><button class="close" id="closeSettings" aria-label="Cerrar">×</button></div>
 <div class="setting"><div><strong>Sistema de colores</strong><small>Selecciona la correspondencia cromática.</small></div><select id="palette"><option value="ldm">Boomwhackers (LDM)</option><option value="musicacolores">Música en Colores (Estela Cabezas)</option><option value="chroma">Boomwhackers (Chroma-Notes)</option><option value="mono">Monocromático</option></select></div>
@@ -392,6 +428,18 @@ function colorFor(midi,acc){const pc=midi%12;if(palette==='mono')return '#9aaab2
 function refreshKey(b){const m=Number(b.dataset.midi),acc=b.dataset.acc==='1',sounding=m+octaveShift*12,c=colorFor(m,acc);b.querySelector('.note').textContent=pitchName(sounding,acc);b.querySelector('.oct').textContent=Math.floor(sounding/12)-1;b.setAttribute('aria-label',labelFor(sounding,acc));b.style.background=`linear-gradient(145deg,${mix(c,'#ffffff',.22)},${c} 55%,${mix(c,'#000000',.2)})`;b.querySelector('.kbd').textContent=b.dataset.kbd}
 function addKey(m,acc,parent,i){const b=document.createElement('button');b.type='button';b.disabled=!soundfontReady;b.className='key '+(acc?'acc':'natural');b.dataset.midi=m;b.dataset.acc=acc?'1':'0';b.dataset.kbd=(acc?accidentalKeys:naturalKeys)[i];if(acc){const after=accidentalAfter[i];b.style.gridColumn=`${after+1} / span 2`;b.style.setProperty('--acc-height',`${Math.round(151-i*2.7)}px`)}else{const h=244-i*5.2;b.style.setProperty('--natural-height',`${h}px`)}b.innerHTML='<span class="shine"></span><span class="kbd"></span><span class="note"></span><span class="oct"></span>';let pointerStart=null;b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};playNote(m,b)});b.addEventListener('pointerup',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;pointerStart=null});b.addEventListener('pointercancel',()=>{pointerStart=null});b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();playNote(m,b)}});parent.appendChild(b);refreshKey(b)}
 naturalMidis.forEach((m,i)=>addKey(m,false,naturalsEl,i));accidentalMidis.forEach((m,i)=>addKey(m,true,accidentalsEl,i));
+const soloNaturalsEl=document.getElementById('soloNaturals'),soloAccidentalsEl=document.getElementById('soloAccidentals');
+naturalMidis.forEach((m,i)=>addKey(m,false,soloNaturalsEl,i));
+accidentalMidis.forEach((m,i)=>addKey(m,true,soloAccidentalsEl,i));
+const soloPlayView=document.getElementById('soloPlayView');
+document.getElementById('soloModeButton').addEventListener('click',()=>{
+ soloPlayView.hidden=false;document.body.classList.add('solo-play-active');
+ document.getElementById('soloViewport').scrollLeft=0;
+});
+document.getElementById('soloBackButton').addEventListener('click',()=>{
+ document.body.classList.remove('solo-play-active');soloPlayView.hidden=true;
+});
+
 // Control de desplazamiento: solo aparece cuando el ancho real del teclado excede el viewport.
 const instrumentViewport=document.getElementById('viewport'),instrumentNavigation=document.getElementById('instrumentNavigation'),instrumentScroll=document.getElementById('instrumentScroll'),instrumentLock=document.getElementById('instrumentLock');
 let instrumentScrollLocked=false;
