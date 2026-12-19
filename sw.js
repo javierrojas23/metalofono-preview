@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v75-zoom-next-to-back';
+const CACHE = 'metalofono-preview-v76-official-icon';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
