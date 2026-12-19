@@ -96,8 +96,6 @@
         }
       }
     }
-    const sourceMeasureStarts=Array(measureCount).fill(0);
-    for(let i=1;i<measureCount;i++)sourceMeasureStarts[i]=sourceMeasureStarts[i-1]+(globalMeasureLengths[i-1]||0);
     const measureOccurrences=new Map();
     let globalBeat=0;
     playOrder.forEach(measureIndex=>{
@@ -132,13 +130,14 @@
     };
 
     const all=[];
+    const tieDiagnostics={starts:0,stops:0,merged:0,unmatchedStops:0,unmatchedStarts:0};
     parts.forEach((part,index)=>{
-      const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
+      const partId=part.getAttribute('id')||String(index);
+      const meta=metadata.get(partId)||{channel:index%16,program:0,semitones:0};
       let divisions=1;
       const raw=[];
       [...part.children].filter(el=>el.localName==='measure').forEach((measure,measureIndex)=>{
         let cursor=0,previousNoteStart=0;
-        const measureStart=0; // El inicio absoluto se asigna al expandir cada aparición del compás.
         for(const child of [...measure.children]){
           const tag=child.localName;
           if(tag==='attributes'){
@@ -157,14 +156,17 @@
               const pcs={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
               if(pcs[step]!==undefined&&Number.isFinite(octave)){
                 const tieTypes=[...child.querySelectorAll('tie,notations tied')].map(t=>t.getAttribute('type'));
+                const tieStart=tieTypes.includes('start'),tieStop=tieTypes.includes('stop');
+                if(tieStart)tieDiagnostics.starts++;
+                if(tieStop)tieDiagnostics.stops++;
                 raw.push({
-                  channel:meta.channel,program:meta.program,
+                  partId,channel:meta.channel,program:meta.program,
                   note:(octave+1)*12+pcs[step]+alter+meta.semitones,
-                  velocity:100,startBeat:sourceMeasureStarts[measureIndex]+start,sourceMeasureIndex:measureIndex,
+                  velocity:100,startBeat:start,sourceMeasureIndex:measureIndex,
                   durationBeats:Math.max(.03,duration),
                   voice:child.querySelector('voice')?.textContent||'1',
                   staff:child.querySelector('staff')?.textContent||'1',
-                  tieStart:tieTypes.includes('start'),tieStop:tieTypes.includes('stop')
+                  tieStart,tieStop
                 });
               }
             }
@@ -172,35 +174,42 @@
           }
         }
       });
-      // Las ligaduras se unen en la línea de tiempo original (sin expandir),
-      // para que las que cruzan barras de compás conserven su duración.
-      raw.sort((a,b)=>a.startBeat-b.startBeat);
+
+      // Primero expandimos cada nota a todas sus apariciones en la secuencia.
+      // Luego resolvemos las ligaduras sobre esa línea temporal reproducida:
+      // así cada pasada de una repetición conserva su propia continuidad.
+      const expandedRaw=[];
+      raw.forEach(ev=>{
+        const occurrences=measureOccurrences.get(ev.sourceMeasureIndex)||[];
+        occurrences.forEach(measureStart=>{
+          expandedRaw.push({...ev,startBeat:measureStart+ev.startBeat});
+        });
+      });
+      expandedRaw.sort((a,b)=>a.startBeat-b.startBeat);
       const merged=[],pendingTies=new Map();
-      for(const ev of raw){
-        const key=[ev.channel,ev.program,ev.note,ev.voice,ev.staff].join(':');
+      for(const ev of expandedRaw){
+        const key=[ev.partId,ev.channel,ev.program,ev.note,ev.voice,ev.staff].join(':');
         const previous=pendingTies.get(key);
-        if(ev.tieStop&&previous&&Math.abs(previous.startBeat+previous.durationBeats-ev.startBeat)<0.001){
+        if(ev.tieStop&&previous&&Math.abs(previous.startBeat+previous.durationBeats-ev.startBeat)<0.02){
           previous.durationBeats+=ev.durationBeats;
           previous.tieStart=ev.tieStart;
+          tieDiagnostics.merged++;
           if(!ev.tieStart)pendingTies.delete(key);
           continue;
         }
+        if(ev.tieStop)tieDiagnostics.unmatchedStops++;
         const clean={...ev};
         delete clean.tieStart;delete clean.tieStop;
         merged.push(clean);
         if(ev.tieStart)pendingTies.set(key,clean);
         else pendingTies.delete(key);
       }
+      tieDiagnostics.unmatchedStarts+=pendingTies.size;
       merged.forEach(ev=>{
-        const occurrences=measureOccurrences.get(ev.sourceMeasureIndex)||[];
-        occurrences.forEach(measureStart=>{
-          const localStart=ev.startBeat-sourceMeasureStarts[ev.sourceMeasureIndex];
-          const startBeat=measureStart+localStart;
-          all.push({
-            ...ev,startBeat,
-            start:secondsAt(startBeat),
-            duration:Math.max(.045,secondsAt(startBeat+ev.durationBeats)-secondsAt(startBeat))
-          });
+        all.push({
+          ...ev,
+          start:secondsAt(ev.startBeat),
+          duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))
         });
       });
     });
@@ -215,7 +224,8 @@
       playbackBeats:globalBeat,
       eventCount:sorted.length,
       lastEventEndSeconds:Number(lastEventEnd.toFixed(3)),
-      repeatedMeasureCount:playOrder.length-measureCount
+      repeatedMeasureCount:playOrder.length-measureCount,
+      ties:tieDiagnostics
     };
     console.info('[Metalófono MusicXML playback]',window.musicXmlPlaybackDiagnostics);
     return sorted;
