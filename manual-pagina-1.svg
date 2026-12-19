@@ -38,8 +38,12 @@
 <path d="M850 378H1480" stroke="#66899b" stroke-width="1.5"/>
 <text class="goldtxt" x="855" y="418">MIDI</text><text class="body" x="855" y="451">Las láminas siguen las notas</text><text class="body" x="855" y="480">del canal seleccionado al reproducir.</text>
 <text class="goldtxt" x="855" y="520">MusicXML</text><text class="small" x="970" y="520">Muestra la partitura sincronizada con la música.</text>
-<!-- Ilustración de carga basada en el control real de la interfaz -->
-<g transform="translate(1320 260)"><rect x="12" y="0" width="78" height="88" rx="9" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><path d="M28 22H74M28 34H74M28 46H61" stroke="#29495c" stroke-width="2"/><text x="29" y="76" font-family="serif" font-size="31" fill="#29495c">♫</text><rect class="pill" x="-24" y="102" width="150" height="48" rx="12"/><text class="small" x="51" y="132" text-anchor="middle">♫ Cargar archivo</text><text class="tiny" x="51" y="173" text-anchor="middle">MIDI · MusicXML</text></g>
+<!-- Representación fiel del botón real de carga de index.html -->
+<g transform="translate(1270 305)">
+ <rect class="pill" width="205" height="58" rx="13"/>
+ <text x="102" y="37" text-anchor="middle" class="small">♫ Cargar archivo</text>
+ <text x="102" y="86" text-anchor="middle" class="tiny">Selector del dispositivo</text>
+</g>
 <rect class="panel" x="810" y="575" width="712" height="190" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="618" r="27"/><text class="numtxt" x="858" y="627">8</text><text class="head" x="925" y="618">Reproducir, pausar y detener</text>
 <text class="body" x="855" y="653">Controla la reproducción del archivo cargado.</text>
 <g transform="translate(855 680)"><rect class="pill" width="165" height="54" rx="13"/><path d="M70 14v26l23-13z" fill="#f0c51c"/><text class="small" x="120" y="34">Reproducir</text><rect class="pill" x="180" width="150" height="54" rx="13"/><path d="M228 14v26m13-26v26" stroke="#f0c51c" stroke-width="5"/><text class="small" x="270" y="34">Pausar</text><rect class="pill" x="345" width="150" height="54" rx="13"/><rect x="393" y="16" width="22" height="22" rx="2" fill="#f0c51c"/><text class="small" x="430" y="34">Detener</text></g>

@@ -33,11 +33,35 @@
 <rect class="panel" x="810" y="195" width="712" height="340" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="250">Uso pedagógico del Metalófono LDM</text><text class="body" x="855" y="294">Un recurso versátil para la enseñanza musical. Permite:</text>
 <text class="small" x="855" y="342">• Explorar la altura y la relación entre los sonidos.</text><text class="small" x="855" y="378">• Aprender y practicar repertorio escolar.</text><text class="small" x="855" y="414">• Trabajar la lectura musical con apoyo visual.</text><text class="small" x="855" y="450">• Estudiar obras por partes mediante canales MIDI.</text><text class="small" x="855" y="486">• Acompañar el ensamble de diversas instrumentaciones.</text>
-<g transform="translate(1350 390)"><rect width="145" height="104" rx="9" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/><g stroke="#29495c" stroke-width="1.5"><path d="M12 24H133"/><path d="M12 36H133"/><path d="M12 48H133"/><path d="M12 60H133"/><path d="M12 72H133"/></g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
+<g transform="translate(1350 390)">
+ <rect width="145" height="104" rx="9" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/>
+ <g stroke="#29495c" stroke-width="1.7">
+  <path d="M12 27H133 M12 37H133 M12 47H133 M12 57H133 M12 67H133"/>
+ </g>
+ <text x="14" y="72" font-family="serif" font-size="58" fill="#183748">𝄞</text>
+ <g fill="#183748" stroke="#183748" stroke-width="2">
+  <ellipse cx="91" cy="57" rx="7" ry="5" transform="rotate(-18 91 57)"/>
+  <path d="M97 57V28"/>
+  <ellipse cx="115" cy="47" rx="7" ry="5" transform="rotate(-18 115 47)"/>
+  <path d="M121 47V18"/>
+ </g>
+</g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="610">Sugerencias de uso en el aula</text>
 <text class="goldtxt" x="855" y="662">Interpretación guiada</text><text class="small" x="855" y="694">Reproduce la obra y sigue la melodía observando las láminas.</text><path d="M855 716H1475" stroke="#66899b" stroke-width="1.5"/>
 <text class="goldtxt" x="855" y="758">Trabajo por secciones</text><text class="small" x="855" y="790">Selecciona un canal para estudiar una línea melódica.</text><path d="M855 812H1475" stroke="#66899b" stroke-width="1.5"/>
-<text class="goldtxt" x="855" y="844">Creación y arreglos</text><text class="small" x="855" y="866">Adapta el repertorio al nivel de tus estudiantes.</text>
+<text class="goldtxt" x="855" y="844">Creación y arreglos</text><text class="small" x="855" y="862">Adapta el repertorio al nivel de tus estudiantes.</text>
 <rect class="panel" x="810" y="890" width="712" height="155" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="940">Repertorio</text><text class="small" x="855" y="978">Encuentra obras y arreglos en formatos</text><text class="small" x="855" y="1008">MIDI y MusicXML para el Metalófono LDM.</text>
-<g transform="translate(1360 920)"><rect width="140" height="104" rx="9" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/><g stroke="#29495c" stroke-width="1.5"><path d="M12 24H128"/><path d="M12 36H128"/><path d="M12 48H128"/><path d="M12 60H128"/><path d="M12 72H128"/></g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+<g transform="translate(1360 920)">
+ <rect width="140" height="104" rx="9" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/>
+ <g stroke="#29495c" stroke-width="1.7">
+  <path d="M12 27H128 M12 37H128 M12 47H128 M12 57H128 M12 67H128"/>
+ </g>
+ <text x="14" y="72" font-family="serif" font-size="58" fill="#183748">𝄞</text>
+ <g fill="#183748" stroke="#183748" stroke-width="2">
+  <ellipse cx="88" cy="57" rx="7" ry="5" transform="rotate(-18 88 57)"/>
+  <path d="M94 57V28"/>
+  <ellipse cx="111" cy="47" rx="7" ry="5" transform="rotate(-18 111 47)"/>
+  <path d="M117 47V18"/>
+ </g>
+</g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
