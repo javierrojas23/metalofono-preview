@@ -39,10 +39,25 @@
 <text class="goldtxt" x="855" y="418">MIDI</text><text class="body" x="855" y="451">Las láminas se iluminan siguiendo las notas</text><text class="body" x="855" y="480">del canal seleccionado durante la reproducción.</text>
 <text class="goldtxt" x="855" y="520">MusicXML</text><text class="small" x="970" y="520">Abre la partitura y sincroniza el cursor con la música.</text>
 <!-- Ilustración de carga basada en el control real de la interfaz -->
-<g transform="translate(1320 260)"><rect x="12" y="0" width="78" height="88" rx="9" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><path d="M28 22H74M28 34H74M28 46H61" stroke="#29495c" stroke-width="2"/><text x="29" y="76" font-family="serif" font-size="31" fill="#29495c">♫</text><rect class="pill" x="-24" y="102" width="150" height="48" rx="12"/><text class="small" x="51" y="132" text-anchor="middle">♫ Cargar archivo</text><text class="tiny" x="51" y="173" text-anchor="middle">MIDI · MusicXML</text></g>
+<g transform="translate(1305 258)">
+ <rect x="0" y="0" width="132" height="104" rx="15" fill="#102532" stroke="#7896a5" stroke-width="2"/>
+ <path d="M24 35h31l10 10h47v39H24z" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M78 25v34m-13-13 13 13 13-13" stroke="#f0c51c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect class="pill" x="-8" y="116" width="148" height="42" rx="12"/>
+ <text class="small" x="66" y="143" text-anchor="middle">Cargar archivo</text>
+ <text class="tiny" x="66" y="181" text-anchor="middle">MIDI · MusicXML</text>
+ </g>
 <rect class="panel" x="810" y="575" width="712" height="190" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="618" r="27"/><text class="numtxt" x="858" y="627">8</text><text class="head" x="904" y="618">Reproducir, pausar y detener</text>
 <text class="body" x="855" y="653">Controla la reproducción del archivo cargado.</text>
-<g transform="translate(855 680)"><rect class="pill" width="165" height="54" rx="13"/><text class="small" x="82" y="34" text-anchor="middle">Reproducir</text><rect class="pill" x="180" width="150" height="54" rx="13"/><text class="small" x="255" y="34" text-anchor="middle">Pausar</text><rect class="pill" x="345" width="150" height="54" rx="13"/><text class="small" x="420" y="34" text-anchor="middle">Detener</text></g>
+<g transform="translate(855 680)">
+ <rect class="pill" width="165" height="54" rx="13"/>
+ <path d="M68 16L68 38L88 27Z" fill="#f0c51c"/>
+ <rect class="pill" x="180" width="150" height="54" rx="13"/>
+ <rect x="237" y="15" width="8" height="24" rx="1" fill="#f0c51c"/><rect x="251" y="15" width="8" height="24" rx="1" fill="#f0c51c"/>
+ <rect class="pill" x="345" width="150" height="54" rx="13"/>
+ <rect x="411" y="15" width="24" height="24" rx="3" fill="#f0c51c"/>
+ <text class="tiny" x="82" y="49" text-anchor="middle">Reproducir</text><text class="tiny" x="255" y="49" text-anchor="middle">Pausar</text><text class="tiny" x="420" y="49" text-anchor="middle">Detener</text>
+ </g>
 <rect class="panel" x="810" y="785" width="712" height="260" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="828" r="27"/><text class="numtxt" x="858" y="837">9</text><text class="head" x="904" y="828">Canal del metalófono</text>
 <text class="body" x="855" y="863">Selecciona qué canal MIDI se ilumina en las</text><text class="body" x="855" y="892">láminas. Los demás canales siguen sonando.</text>
 <g transform="translate(855 930)"><text class="small" x="0" y="-8">Canal del metalófono</text><rect class="pill" width="170" height="52" rx="13"/><text class="small" x="85" y="33" text-anchor="middle">Canal 1⌄</text><text class="small" x="195" y="20">Elige entre los 16 canales MIDI.</text><text class="small" x="195" y="45">El canal 10 está reservado para percusión GM.</text></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
