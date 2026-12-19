@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v72-solo-play-view';
+const CACHE = 'metalofono-preview-v73-chromatic-free-layout';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
