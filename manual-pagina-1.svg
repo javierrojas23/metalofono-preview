@@ -36,8 +36,8 @@
 <rect class="panel" x="810" y="195" width="712" height="360" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="238" r="27"/><text class="numtxt" x="858" y="247">7</text><text class="head" x="925" y="238">Cargar una obra</text>
 <text class="body" x="925" y="273">Abre repertorio desde tu dispositivo.</text><text class="goldtxt" x="925" y="323">Formatos compatibles</text><text class="small" x="925" y="352">.mid · .midi · .xml · .musicxml · .mxl</text>
 <path d="M850 378H1480" stroke="#66899b" stroke-width="1.5"/>
-<text class="goldtxt" x="925" y="396">MIDI</text><text class="body" x="925" y="429">Las láminas siguen las notas</text><text class="body" x="925" y="458">del canal seleccionado al reproducir.</text>
-<text class="goldtxt" x="925" y="498">MusicXML</text><text x="925" y="526" font-family="Arial,sans-serif" font-size="17" fill="#d5e2e8">La partitura se muestra sincronizada con la reproducción.</text>
+<text class="goldtxt" x="925" y="404">MIDI</text><text class="body" x="925" y="437">Las láminas siguen las notas</text><text class="body" x="925" y="466">del canal seleccionado al reproducir.</text>
+<text class="goldtxt" x="925" y="506">MusicXML</text><text x="925" y="534" font-family="Arial,sans-serif" font-size="17" fill="#d5e2e8">La partitura se muestra sincronizada con la reproducción.</text>
 <!-- Representación fiel del botón real de carga de index.html -->
 <g transform="translate(1270 305)">
  <rect class="pill" width="205" height="58" rx="13"/>
