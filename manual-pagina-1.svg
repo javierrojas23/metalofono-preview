@@ -42,7 +42,7 @@
 <g transform="translate(1270 305)">
  <rect class="pill" width="205" height="58" rx="13"/>
  <text x="102" y="37" text-anchor="middle" class="small">♫ Cargar archivo</text>
- <text x="102" y="86" text-anchor="middle" class="tiny">Selector del dispositivo</text>
+ <rect x="35" y="63" width="135" height="19" rx="4" fill="#1b3546"/><text x="102" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#d5e2e8">Selector del dispositivo</text>
 </g>
 <rect class="panel" x="810" y="575" width="712" height="190" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="618" r="27"/><text class="numtxt" x="858" y="627">8</text><text class="head" x="925" y="618">Reproducir, pausar y detener</text>
 <text class="body" x="925" y="653">Controla el archivo cargado con estos botones.</text>
