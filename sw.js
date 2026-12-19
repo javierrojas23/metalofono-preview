@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v69-ties-expanded-sequence';
+const CACHE = 'metalofono-preview-v70-mobile-key-spacing';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
