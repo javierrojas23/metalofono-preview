@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v82-manual-final-art';
+const CACHE = 'metalofono-preview-v83-manual-final-art';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
