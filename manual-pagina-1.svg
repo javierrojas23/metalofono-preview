@@ -5,6 +5,7 @@
  <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#29495c"/><stop offset="1" stop-color="#1b3546"/></linearGradient>
  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#d49a43"/></linearGradient>
  <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".18"/></filter>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 .9 0 1 0 0 .65 0 0 1 0 .08 0 0 0 1 0" result="goldglow"/><feMerge><feMergeNode in="goldglow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <style>
  .title{font:700 46px Arial,sans-serif;fill:#f4f7f8}.subtitle{font:24px Arial,sans-serif;fill:#b9cbd4}
  .panel{fill:url(#panel);stroke:#66899b;stroke-width:2}.num{fill:url(#gold)}.numtxt{font:700 27px Arial,sans-serif;fill:#1b2b35;text-anchor:middle}
@@ -17,7 +18,22 @@
 <rect width="1600" height="1240" rx="34" fill="url(#bg)"/><rect x="42" y="38" width="1516" height="1164" rx="28" fill="none" stroke="#66899b" stroke-width="3"/><text x="90" y="112" class="title">CONTROLES DEL INSTRUMENTO</text><text x="92" y="158" class="subtitle">Funciones principales para tocar, configurar y reproducir repertorio.</text>
 <rect class="panel" x="78" y="195" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="238" r="27"/><text class="numtxt" x="126" y="247">1</text><text class="head" x="190" y="238">Láminas de colores</text>
 <text class="body" x="190" y="273">Toca una lámina con el mouse</text><text class="body" x="190" y="302">o la pantalla táctil para escucharla.</text>
-<g transform="translate(540 239) scale(.78)"><g transform="translate(0 0)"><rect x="0" y="0" width="27" height="52" rx="6" fill="#1685d5" stroke="#d9e9f4" stroke-width="1.5"/><rect x="31" y="0" width="27" height="52" rx="6" fill="#234d9d" stroke="#d9e9f4" stroke-width="1.5"/><rect x="62" y="0" width="27" height="52" rx="6" fill="#7138a5" stroke="#d9e9f4" stroke-width="1.5"/><rect x="93" y="0" width="27" height="52" rx="6" fill="#e52d4e" stroke="#d9e9f4" stroke-width="1.5"/><rect x="124" y="0" width="27" height="52" rx="6" fill="#ef741e" stroke="#d9e9f4" stroke-width="1.5"/><rect x="155" y="0" width="27" height="52" rx="6" fill="#f0c923" stroke="#d9e9f4" stroke-width="1.5"/><rect x="186" y="0" width="27" height="52" rx="6" fill="#28a45c" stroke="#d9e9f4" stroke-width="1.5"/><rect x="217" y="0" width="27" height="52" rx="6" fill="#1685d5" stroke="#d9e9f4" stroke-width="1.5"/></g></g>
+<g transform="translate(525 220)">
+ <rect x="8" y="20" width="230" height="10" rx="5" fill="#d99b59" stroke="#f5cf9a" stroke-width="2"/>
+ <g filter="url(#glow)"><rect x="72" y="25" width="34" height="75" rx="7" fill="#bd35e8" opacity=".72"/></g>
+ <g stroke="#d9e9f4" stroke-width="1.8">
+  <rect x="8" y="38" width="31" height="64" rx="6" fill="#10a9e6"/>
+  <rect x="45" y="31" width="31" height="71" rx="6" fill="#8136c8"/>
+  <rect x="82" y="24" width="34" height="78" rx="6" fill="#c63be9" stroke="#f5c8ff" stroke-width="3"/>
+  <rect x="122" y="38" width="31" height="64" rx="6" fill="#ed463e"/>
+  <rect x="159" y="43" width="31" height="59" rx="6" fill="#f0c51c"/>
+  <rect x="196" y="48" width="31" height="54" rx="6" fill="#24a94e"/>
+ </g>
+ <g stroke="#ffd52d" stroke-width="4" stroke-linecap="round">
+  <path d="M99 3V-10 M78 8L69-2 M120 8L129-2 M63 20L52 15 M135 20L146 15"/>
+ </g>
+ <path d="M111 74 C105 61 101 57 97 60 C94 62 97 72 99 78 L88 72 C83 69 79 75 84 80 L104 103 C109 109 120 109 126 102 L137 89 C142 83 136 77 131 81 L123 87 L124 69 C124 62 117 61 114 67Z" fill="#fff" stroke="#102532" stroke-width="3" stroke-linejoin="round"/>
+</g>
 <rect class="panel" x="78" y="341" width="700" height="112" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="384" r="27"/><text class="numtxt" x="126" y="393">2</text><text class="head" x="190" y="384">Volumen</text>
 <text class="body" x="190" y="419">Ajusta el nivel general del sonido.</text>
 <g transform="translate(510 387)"><text class="small" x="0" y="-10">Volumen</text><path d="M0 12H170" stroke="#7896a5" stroke-width="4" stroke-linecap="round"/><path d="M0 12H122" stroke="#f0c51c" stroke-width="6" stroke-linecap="round"/><circle cx="122" cy="12" r="9" fill="url(#gold)"/><text class="small" x="182" y="18">72%</text></g>
@@ -32,21 +48,59 @@
 <g transform="translate(520 728)"><rect class="pill" width="230" height="122" rx="14"/><circle cx="16" cy="18" r="6" fill="#f0c51c"/><text x="30" y="24" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Boomwhackers LDM</text><circle cx="16" cy="42" r="6" fill="none" stroke="#b9cbd4" stroke-width="2"/><text x="30" y="48" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Música en Colores</text><text x="30" y="65" font-family="Arial,sans-serif" font-size="13" fill="#d5e2e8">(Estela Cabezas)</text><circle cx="16" cy="83" r="6" fill="none" stroke="#b9cbd4" stroke-width="2"/><text x="30" y="89" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Chroma-Notes</text><circle cx="16" cy="102" r="6" fill="none" stroke="#b9cbd4" stroke-width="2"/><text x="30" y="108" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Monocromático</text></g>
 <rect class="panel" x="78" y="875" width="700" height="170" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="918" r="27"/><text class="numtxt" x="126" y="927">6</text><text class="head" x="190" y="918">Teclado QWERTY</text>
 <text class="body" x="190" y="953">Toca las láminas con las letras asignadas</text><text class="body" x="190" y="982">del teclado del computador.</text>
-<g transform="translate(505 997)"><rect x="0" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="11" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">A</text><rect x="25" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="36" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">S</text><rect x="50" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="61" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">D</text><rect x="75" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="86" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">F</text><rect x="100" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="111" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">G</text><rect x="125" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="136" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">H</text><rect x="150" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="161" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">J</text><rect x="175" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="186" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">K</text><rect x="200" y="0" width="22" height="29" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="211" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">L</text></g>
-<rect class="panel" x="810" y="195" width="712" height="360" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="238" r="27"/><text class="numtxt" x="858" y="247">7</text><text class="head" x="925" y="238">Cargar una obra</text>
+<g transform="translate(505 997)">
+ <g filter="url(#glow)"><rect x="73" y="-3" width="27" height="35" rx="6" fill="#f0c51c" opacity=".38"/></g>
+ <g fill="#dce7eb" stroke="#91aab6" stroke-width="1.2">
+  <rect x="0" y="0" width="22" height="29" rx="5"/><rect x="25" y="0" width="22" height="29" rx="5"/><rect x="50" y="0" width="22" height="29" rx="5"/>
+  <rect x="75" y="0" width="22" height="29" rx="5" stroke="#f6d24b" stroke-width="2.5"/><rect x="100" y="0" width="22" height="29" rx="5"/>
+  <rect x="125" y="0" width="22" height="29" rx="5"/><rect x="150" y="0" width="22" height="29" rx="5"/><rect x="175" y="0" width="22" height="29" rx="5"/><rect x="200" y="0" width="22" height="29" rx="5"/>
+ </g>
+ <g font-size="15" font-weight="700" fill="#183748" text-anchor="middle"><text x="11" y="20">A</text><text x="36" y="20">S</text><text x="61" y="20">D</text><text x="86" y="20">F</text><text x="111" y="20">G</text><text x="136" y="20">H</text><text x="161" y="20">J</text><text x="186" y="20">K</text><text x="211" y="20">L</text></g>
+ <g stroke="#ffd52d" stroke-width="3.5" stroke-linecap="round"><path d="M86 -12V-23 M72 -8L65-17 M100 -8L107-17"/></g>
+</g>
+<rect class="panel" x="810" y="195" width="712" height="420" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="238" r="27"/><text class="numtxt" x="858" y="247">7</text><text class="head" x="925" y="238">Cargar una obra</text>
 <text class="body" x="925" y="273">Abre repertorio desde tu dispositivo.</text><text class="goldtxt" x="925" y="323">Formatos compatibles</text><text class="small" x="925" y="352">.mid · .midi · .xml · .musicxml · .mxl</text>
 <path d="M850 378H1480" stroke="#66899b" stroke-width="1.5"/>
-<text class="goldtxt" x="925" y="404">MIDI</text><text class="body" x="925" y="437">Las láminas siguen las notas</text><text class="body" x="925" y="466">del canal seleccionado al reproducir.</text>
-<text class="goldtxt" x="925" y="506">MusicXML</text><text x="925" y="534" font-family="Arial,sans-serif" font-size="17" fill="#d5e2e8">La partitura se muestra sincronizada con la reproducción.</text>
+<text class="goldtxt" x="925" y="405">Archivos MIDI (.mid / .midi)</text>
+<text x="925" y="434" font-family="Arial,sans-serif" font-size="17" fill="#e1ebef">Al reproducir, las láminas se iluminan</text>
+<text x="925" y="457" font-family="Arial,sans-serif" font-size="17" fill="#e1ebef">siguiendo las notas del canal seleccionado.</text>
+<text class="goldtxt" x="925" y="492">Archivos MusicXML (.xml / .musicxml / .mxl)</text>
+<text x="925" y="520" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">Se abre la partitura; el cursor avanza con la música</text>
+<text x="925" y="543" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">y las láminas se iluminan según el canal elegido.</text>
+<g transform="translate(1320 394)">
+ <path d="M0 0h43l17 17v48H0z" fill="#edf3f6" stroke="#9eb7c4" stroke-width="2"/><path d="M43 0v17h17" fill="#c9dbe4" stroke="#9eb7c4" stroke-width="1.5"/>
+ <text x="29" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#7436a5">♫</text>
+ <rect x="4" y="48" width="51" height="17" rx="5" fill="#7138a5"/><text x="29" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">MIDI</text>
+ <g transform="translate(78 14)">
+  <rect x="0" y="0" width="100" height="53" rx="8" fill="#102532" stroke="#7896a5" stroke-width="1.5"/>
+  <rect x="7" y="9" width="11" height="37" rx="3" fill="#1685d5"/><rect x="21" y="5" width="13" height="41" rx="3" fill="#8136c8"/>
+  <rect x="37" y="0" width="15" height="46" rx="3" fill="#c63be9" stroke="#ffe1ff" stroke-width="2" filter="url(#glow)"/>
+  <rect x="55" y="9" width="11" height="37" rx="3" fill="#ed463e"/><rect x="69" y="13" width="11" height="33" rx="3" fill="#f0c51c"/><rect x="83" y="16" width="10" height="30" rx="3" fill="#24a94e"/>
+  <g stroke="#ffd52d" stroke-width="2"><path d="M44 -5v-7 M34 -2l-5-6 M54 -2l5-6"/></g>
+ </g>
+</g>
+<g transform="translate(1320 482)">
+ <path d="M0 0h43l17 17v48H0z" fill="#edf3f6" stroke="#9eb7c4" stroke-width="2"/><path d="M43 0v17h17" fill="#c9dbe4" stroke="#9eb7c4" stroke-width="1.5"/>
+ <text x="29" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1765a3">♫</text>
+ <rect x="4" y="48" width="51" height="17" rx="5" fill="#1765a3"/><text x="29" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">XML</text>
+ <g transform="translate(73 0)">
+  <rect width="106" height="67" rx="7" fill="#eaf1f4" stroke="#7896a5" stroke-width="2"/>
+  <rect width="106" height="10" rx="6" fill="#19394d"/>
+  <circle cx="8" cy="5" r="2" fill="#e85c65"/><circle cx="16" cy="5" r="2" fill="#f0c51c"/><circle cx="24" cy="5" r="2" fill="#39b77a"/>
+  <g stroke="#38566a" stroke-width="1"><path d="M8 27H98 M8 34H98 M8 41H98 M8 48H98 M8 55H98"/></g>
+  <path d="M38 14V57" stroke="#25a9d8" stroke-width="3"/>
+  <g fill="#183748"><ellipse cx="27" cy="48" rx="4" ry="3"/><ellipse cx="51" cy="41" rx="4" ry="3"/><ellipse cx="73" cy="34" rx="4" ry="3"/><ellipse cx="91" cy="48" rx="4" ry="3"/></g>
+ </g>
+</g>
 <!-- Representación fiel del botón real de carga de index.html -->
 <g transform="translate(1270 305)">
  <rect class="pill" width="205" height="58" rx="13"/>
  <text x="102" y="37" text-anchor="middle" class="small">♫ Cargar archivo</text>
  <rect x="35" y="63" width="135" height="19" rx="4" fill="#1b3546"/><text x="102" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#d5e2e8">Selector del dispositivo</text>
 </g>
-<rect class="panel" x="810" y="575" width="712" height="190" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="618" r="27"/><text class="numtxt" x="858" y="627">8</text><text class="head" x="925" y="618">Reproducir, pausar y detener</text>
-<text class="body" x="925" y="653">Controla el archivo cargado con estos botones.</text>
-<g transform="translate(925 680)"><rect class="pill" width="178" height="54" rx="13"/><path d="M16 15v24l21-12z" fill="#f0c51c"/><text x="47" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Reproducir</text><rect class="pill" x="190" width="145" height="54" rx="13"/><path d="M207 15v24m9-24v24" stroke="#f0c51c" stroke-width="4"/><text x="226" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Pausar</text><rect class="pill" x="347" width="145" height="54" rx="13"/><rect x="364" y="16" width="20" height="20" rx="2" fill="#f0c51c"/><text x="393" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Detener</text></g>
-<rect class="panel" x="810" y="785" width="712" height="260" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="828" r="27"/><text class="numtxt" x="858" y="837">9</text><text class="head" x="925" y="828">Canal del metalófono</text>
-<text class="body" x="925" y="863">Elige el canal MIDI que se ilumina en las</text><text class="body" x="925" y="892">láminas. Los demás canales continúan sonando.</text>
-<g transform="translate(925 925)"><text class="small" x="0" y="-8">Canal del metalófono</text><rect class="pill" width="170" height="52" rx="13"/><text class="small" x="85" y="33" text-anchor="middle">Canal 1⌄</text><text x="185" y="17" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">Selecciona uno de los</text><text x="185" y="38" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">16 canales MIDI.</text><text x="185" y="59" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">Canal 10: percusión GM.</text></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+<rect class="panel" x="810" y="635" width="712" height="190" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="678" r="27"/><text class="numtxt" x="858" y="687">8</text><text class="head" x="925" y="678">Reproducir, pausar y detener</text>
+<text class="body" x="925" y="713">Controla el archivo cargado con estos botones.</text>
+<g transform="translate(925 740)"><rect class="pill" width="178" height="54" rx="13"/><path d="M16 15v24l21-12z" fill="#f0c51c"/><text x="47" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Reproducir</text><rect class="pill" x="190" width="145" height="54" rx="13"/><path d="M207 15v24m9-24v24" stroke="#f0c51c" stroke-width="4"/><text x="226" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Pausar</text><rect class="pill" x="347" width="145" height="54" rx="13"/><rect x="364" y="16" width="20" height="20" rx="2" fill="#f0c51c"/><text x="393" y="33" font-family="Arial,sans-serif" font-size="15" fill="#d5e2e8">Detener</text></g>
+<rect class="panel" x="810" y="845" width="712" height="260" rx="22" filter="url(#shadow)"/><circle class="num" cx="858" cy="888" r="27"/><text class="numtxt" x="858" y="897">9</text><text class="head" x="925" y="888">Canal del metalófono</text>
+<text class="body" x="925" y="923">Elige el canal MIDI que se ilumina en las</text><text class="body" x="925" y="952">láminas. Los demás canales continúan sonando.</text>
+<g transform="translate(925 985)"><text class="small" x="0" y="-8">Canal del metalófono</text><rect class="pill" width="170" height="52" rx="13"/><text class="small" x="85" y="33" text-anchor="middle">Canal 1⌄</text><text x="185" y="17" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">Selecciona uno de los</text><text x="185" y="38" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">16 canales MIDI.</text><text x="185" y="59" font-family="Arial,sans-serif" font-size="16" fill="#d5e2e8">Canal 10: percusión GM.</text></g><text x="800" y="1160" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
