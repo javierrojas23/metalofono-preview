@@ -871,3 +871,10 @@ refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEven
 <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@3.0.0/build/opensheetmusicdisplay.min.js"></script>
 <script src="./score-viewer.js"></script>
 </body></html>
+
+<style id="mobile-v43-key-spacing">
+/* V43: separación ligeramente mayor entre láminas, solo en dispositivos táctiles. */
+@media(pointer:coarse) and (max-width:1366px){
+ .natural-row,.accidental-row{column-gap:4px!important;}
+}
+</style>
