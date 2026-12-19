@@ -26,7 +26,7 @@
 <g transform="translate(600 545)"><rect class="pill" width="145" height="58" rx="14"/><path d="M18 27v-8a9 9 0 0 1 18 0v8" class="line"/><rect x="16" y="27" width="22" height="22" rx="4" fill="none" stroke="#d5e2e8" stroke-width="2"/><text class="tiny" x="47" y="35">Bloqueo</text><text class="tiny" x="47" y="50">activado</text></g>
 <rect class="panel" x="78" y="651" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="694" r="27"/><text class="numtxt" x="126" y="703">13</text><text class="head" x="190" y="694">Orientación del dispositivo</text>
 <text class="body" x="190" y="729">En teléfonos y tabletas, utiliza el instrumento</text><text class="body" x="190" y="758">en orientación horizontal (paisaje).</text>
-<g transform="translate(585 738) scale(.88)"><rect x="0" y="0" width="34" height="57" rx="6" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M49 29h27m-8-8 8 8-8 8" class="line"/><rect x="88" y="6" width="92" height="46" rx="7" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M98 18h72M98 29h72M98 40h72" stroke="#1685d5" stroke-width="4"/></g>
+<g transform="translate(585 720) scale(.88)"><rect x="0" y="0" width="34" height="57" rx="6" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M49 29h27m-8-8 8 8-8 8" class="line"/><rect x="88" y="6" width="92" height="46" rx="7" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M98 18h72M98 29h72M98 40h72" stroke="#1685d5" stroke-width="4"/></g>
 <rect class="panel" x="78" y="797" width="700" height="248" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="840" r="27"/><text class="numtxt" x="126" y="849">14</text><text class="head" x="190" y="840">Otros controles útiles</text>
 <text class="small" x="190" y="875">Silenciar o activar el audio del</text><text class="small" x="190" y="901">metalófono.</text><text class="small" x="190" y="927">Ajustar el volumen general.</text><text class="small" x="190" y="953">Cambiar el canal MIDI para</text><text class="small" x="190" y="979">estudiar una línea por separado.</text>
 <g transform="translate(585 842)"><rect class="pill" width="165" height="54" rx="12"/><text class="tiny" x="82" y="22" text-anchor="middle">Silenciar metalófono</text><path d="M20 39H145" stroke="#7896a5" stroke-width="4" stroke-linecap="round"/><path d="M20 39H95" stroke="#f0c51c" stroke-width="4" stroke-linecap="round"/><circle cx="95" cy="39" r="7" fill="url(#gold)"/><text class="tiny" x="82" y="77" text-anchor="middle">Volumen general</text></g>
@@ -38,7 +38,10 @@
  <g stroke="#29495c" stroke-width="1.7">
   <path d="M12 27H133 M12 37H133 M12 47H133 M12 57H133 M12 67H133"/>
  </g>
- <text x="14" y="72" font-family="serif" font-size="58" fill="#183748">𝄞</text>
+ <g transform="translate(15 5)" fill="none" stroke="#183748" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M29 5 C26 22 26 43 28 61 C30 77 29 89 24 97"/>
+ <path d="M29 13 C13 17 7 34 15 46 C21 56 37 55 41 44 C45 33 37 23 28 24 C18 25 16 37 23 43 C31 50 42 57 43 70 C45 86 32 98 18 94 C7 91 5 78 13 71 C20 65 31 68 33 77"/>
+</g>
  <g fill="#183748" stroke="#183748" stroke-width="2">
   <ellipse cx="91" cy="57" rx="7" ry="5" transform="rotate(-18 91 57)"/>
   <path d="M97 57V28"/>
