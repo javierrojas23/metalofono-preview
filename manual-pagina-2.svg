@@ -45,7 +45,7 @@
   <ellipse cx="115" cy="47" rx="7" ry="5" transform="rotate(-18 115 47)"/>
   <path d="M121 47V18"/>
  </g>
-</g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
+</g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="610">Sugerencias de uso en el aula</text>
 <text class="goldtxt" x="855" y="662">Interpretación guiada</text><text class="small" x="855" y="694">Reproduce la obra y sigue la melodía observando las láminas.</text><path d="M855 716H1475" stroke="#66899b" stroke-width="1.5"/>
 <text class="goldtxt" x="855" y="758">Trabajo por secciones</text><text class="small" x="855" y="790">Selecciona un canal para estudiar una línea melódica.</text><path d="M855 812H1475" stroke="#66899b" stroke-width="1.5"/>
@@ -64,4 +64,4 @@
   <ellipse cx="111" cy="47" rx="7" ry="5" transform="rotate(-18 111 47)"/>
   <path d="M117 47V18"/>
  </g>
-</g><text x="13" y="76" font-family="serif" font-size="68" fill="#183748">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="112" cy="60" rx="7" ry="5" transform="rotate(-18 112 60)"/><path d="M119 60V25"/><ellipse cx="151" cy="48" rx="7" ry="5" transform="rotate(-18 151 48)"/><path d="M158 48V13"/><ellipse cx="190" cy="36" rx="7" ry="5" transform="rotate(-18 190 36)"/><path d="M197 36V1"/></g></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+</g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
