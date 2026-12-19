@@ -1,55 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
-<title id="title">Metalófono LDM — Manual de instrucciones, página 1</title><desc id="desc">Guía de uso con controles de láminas, volumen, octava, sostenidos y bemoles, colores, teclado QWERTY, carga de archivos, reproducción y selección de canal MIDI.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+<title id="title">Metalófono LDM — CONTROLES DEL INSTRUMENTO</title>
+<desc id="desc">Manual de instrucciones del Metalófono LDM. Diseño minimalista coherente con la página 3, con ilustraciones vectoriales sobrias y contenido explicativo.</desc>
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#062d3b"/><stop offset=".55" stop-color="#003143"/><stop offset="1" stop-color="#001d2a"/></linearGradient>
- <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#06465a"/><stop offset="1" stop-color="#002c3b"/></linearGradient>
- <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe45a"/><stop offset="1" stop-color="#e8a900"/></linearGradient>
- <linearGradient id="blueKey" x2="0" y2="1"><stop stop-color="#477fc1"/><stop offset=".5" stop-color="#1e4f91"/><stop offset="1" stop-color="#102d61"/></linearGradient>
- <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#edc18b"/><stop offset=".5" stop-color="#a96c39"/><stop offset="1" stop-color="#57351f"/></linearGradient>
- <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".38"/></filter>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#183748"/><stop offset="1" stop-color="#0d202d"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#29495c"/><stop offset="1" stop-color="#1b3546"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#d49a43"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d0a06d"/><stop offset=".28" stop-color="#c18c58"/><stop offset=".82" stop-color="#68452e"/><stop offset="1" stop-color="#39291f"/></linearGradient>
+ <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity=".22"/></filter>
  <style>
- .title{font:700 47px Arial,sans-serif;fill:#fff}.subtitle{font:24px Arial,sans-serif;fill:#d2e5ec}
- .head{font:700 27px Arial,sans-serif;fill:#fff}.body{font:21px Arial,sans-serif;fill:#f0f5f7}
- .small{font:17px Arial,sans-serif;fill:#e6f0f3}.goldtxt{font:700 21px Arial,sans-serif;fill:#ffdf58}
- .num{font:700 28px Arial,sans-serif;fill:#132b35;text-anchor:middle}
- .note{font:700 15px Arial,sans-serif;fill:#fff;text-anchor:middle}.oct{font:14px Arial,sans-serif;fill:#f3f6f8;text-anchor:middle}
- .card{fill:url(#panel);stroke:#38b9d1;stroke-width:2.5}.cardGold{fill:url(#panel);stroke:#f5d23e;stroke-width:3}
+ .pageTitle{font:700 45px Arial,sans-serif;fill:#f4f7f8;letter-spacing:.3px}
+ .sub{font:24px Arial,sans-serif;fill:#b9cbd4}
+ .panel{fill:url(#panel);stroke:#59798b;stroke-width:2}
+ .num{fill:url(#gold)}
+ .numText{font:700 26px Arial,sans-serif;fill:#1b2b35;text-anchor:middle}
+ .head{font:700 27px Arial,sans-serif;fill:#fff}
+ .body{font:22px Arial,sans-serif;fill:#e1ebef}
+ .small{font:18px Arial,sans-serif;fill:#d5e2e8}
+ .goldText{font:700 21px Arial,sans-serif;fill:#f7d98d}
+ .line{stroke:#b9cbd4;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .key{stroke:#d6e8ee;stroke-width:1.5}
+ .keyLabel{font:700 14px Arial,sans-serif;fill:#f4f7f8;text-anchor:middle}
  </style>
 </defs>
-<rect width="1536" height="1024" fill="url(#bg)"/>
-<path d="M0 915 C180 875 265 938 430 910 S700 885 860 916 S1190 940 1536 890" fill="none" stroke="#26c6e7" stroke-width="3" opacity=".7"/>
-<path d="M0 925 C180 885 265 948 430 920 S700 895 860 926 S1190 950 1536 900" fill="none" stroke="#b8f7ff" stroke-width="1.5" opacity=".8"/>
-<rect x="18" y="16" width="1500" height="878" rx="26" fill="none" stroke="#1a91aa" stroke-width="2" opacity=".65"/>
+<rect width="1600" height="1100" rx="34" fill="url(#bg)"/>
+<rect x="42" y="38" width="1516" height="1024" rx="28" fill="none" stroke="#66899b" stroke-width="3"/>
+<text x="90" y="118" class="pageTitle">CONTROLES DEL INSTRUMENTO</text>
+<text x="92" y="166" class="sub">Funciones principales para tocar, configurar y reproducir repertorio.</text>
 
-<rect x="28" y="25" width="92" height="78" rx="20" fill="url(#gold)" filter="url(#shadow)"/><text x="74" y="80" text-anchor="middle" font-size="54" fill="#073342">♫</text>
-<text x="145" y="66" class="title">Metalófono LDM</text><text x="147" y="96" fill="#ffe04e" font-size="27" font-weight="700">Manual de instrucciones</text>
-<path d="M650 24v80" stroke="#ffe02e" stroke-width="5"/><text x="685" y="55" class="subtitle">Un instrumento musical virtual para</text><text x="685" y="87" class="subtitle">explorar, tocar y estudiar repertorio con apoyo visual.</text>
-<rect x="24" y="125" width="680" height="128" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="165" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="174" class="num">1</text><text x="106" y="173" class="head">Láminas de colores</text><text x="108" y="203" class="body">Toca con el mouse o en la</text><text x="108" y="228" class="body">pantalla cada lámina para escuchar su sonido.</text>
-<rect x="420" y="164" width="237.79999999999998" height="73.8" rx="13" fill="#001e2a" stroke="#8bd9e7" stroke-width="2"/><rect x="428.2" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#1596d2" stroke="#d5edf3" stroke-width="1.5"/><rect x="460.18" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#7138a6" stroke="#d5edf3" stroke-width="1.5"/><rect x="492.15999999999997" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#e62e4d" stroke="#d5edf3" stroke-width="1.5"/><rect x="524.14" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#ed741d" stroke="#d5edf3" stroke-width="1.5"/><rect x="556.12" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#f1ca22" stroke="#d5edf3" stroke-width="1.5"/><rect x="588.1" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#28a45c" stroke="#d5edf3" stroke-width="1.5"/><rect x="620.0799999999999" y="178.76" width="27.88" height="49.199999999999996" rx="5" fill="#1596d2" stroke="#d5edf3" stroke-width="1.5"/><rect x="456.9" y="168.1" width="168.1" height="4.1" rx="3" fill="url(#wood)"/>
-<rect x="24" y="267" width="680" height="112" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="307" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="316" class="num">2</text><text x="106" y="315" class="head">Volumen</text><text x="108" y="345" class="body">Ajusta el nivel de sonido.</text>
-<g><rect x="375" y="310" width="295" height="48" rx="14" fill="#002a39" stroke="#c9e7ef" stroke-width="2"/><text x="394" y="341" class="small">◖)) Volumen</text><rect x="500" y="328" width="110" height="8" rx="4" fill="#f3c900"/><circle cx="565" cy="332" r="12" fill="url(#gold)"/><text x="622" y="341" class="small">72%</text></g>
-<rect x="24" y="393" width="680" height="112" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="433" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="442" class="num">3</text><text x="106" y="441" class="head">Octava − / +</text><text x="108" y="471" class="body">Baja (−) o sube (+) la altura de todas</text><text x="108" y="496" class="body">las notas una octava.</text>
-<g><rect x="445" y="433" width="220" height="48" rx="14" fill="#002a39" stroke="#c9e7ef" stroke-width="2"/><text x="466" y="466" class="head">−   Octava 0   +</text></g>
-<rect x="24" y="519" width="680" height="104" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="559" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="568" class="num">4</text><text x="106" y="567" class="head">Sostenidos / Bemoles</text><text x="108" y="597" class="body">Alterna la forma de nombrar las notas alteradas.</text>
-<g><rect x="410" y="560" width="120" height="42" rx="12" fill="#002a39" stroke="#bde5ee" stroke-width="2"/><text x="425" y="588" class="small">♯ Sostenidos</text><text x="535" y="589" class="goldtxt">⇄</text><rect x="575" y="560" width="105" height="42" rx="12" fill="#002a39" stroke="#bde5ee" stroke-width="2"/><text x="590" y="588" class="small">♭ Bemoles</text></g>
-<rect x="24" y="637" width="680" height="112" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="677" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="686" class="num">5</text><text x="106" y="685" class="head">Colores</text><text x="108" y="715" class="body">Abre la configuración para elegir</text><text x="108" y="740" class="body">el sistema de colores de las láminas.</text>
-<g><rect x="475" y="650" width="205" height="88" rx="12" fill="#002a39" stroke="#f4d339" stroke-width="2"/><text x="490" y="674" class="small">◉ Boomwhackers LDM</text><text x="490" y="697" class="small">○ Música en Colores</text><text x="490" y="720" class="small">○ Chroma-Notes / Mono</text></g>
-<rect x="24" y="763" width="680" height="112" rx="19" class="card" filter="url(#shadow)"/><circle cx="67" cy="803" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="67" y="812" class="num">6</text><text x="106" y="811" class="head">Teclado QWERTY</text><text x="108" y="841" class="body">Activa las letras del computador para tocar</text><text x="108" y="866" class="body">las láminas. Al presionarlo se muestran las teclas.</text>
-<g><rect x="430" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="442" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">A</text><rect x="457" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="469" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">S</text><rect x="484" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="496" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">D</text><rect x="511" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="523" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">F</text><rect x="538" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="550" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">G</text><rect x="565" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="577" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">H</text><rect x="592" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="604" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">J</text><rect x="619" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="631" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">K</text><rect x="646" y="817" width="24" height="30" rx="5" fill="#edf3f5" stroke="#829aa6"/><text x="658" y="839" text-anchor="middle" font-size="18" font-weight="700" fill="#183342">L</text></g>
-<rect x="724" y="125" width="788" height="750" rx="22" class="cardGold" filter="url(#shadow)"/>
-<circle cx="770" cy="168" r="25" fill="url(#gold)" stroke="#fff1a8" stroke-width="1.2" filter="url(#shadow)"/><text x="770" y="177" class="num">7</text><text x="812" y="178" class="head">Cargar una obra</text><text x="746" y="213" class="body">Permite abrir archivos de repertorio en distintos formatos.</text>
-<rect x="1260" y="145" width="225" height="54" rx="16" fill="#00384a" stroke="#d9edf2" stroke-width="2"/><text x="1372" y="180" text-anchor="middle" class="head">▣ Cargar archivo</text>
-<rect x="748" y="235" width="738" height="66" rx="15" fill="#003142" stroke="#5bb8c9" stroke-width="1.5"/>
-<text x="770" y="263" class="goldtxt">Formatos compatibles</text><text x="770" y="288" class="small">.mid     .midi     .xml     .musicxml     .mxl</text>
-<rect x="748" y="314" width="738" height="390" rx="18" fill="#003142" stroke="#f1d044" stroke-width="2"/>
-<text x="1117" y="350" text-anchor="middle" class="head">¿Qué ocurre al cargar cada tipo de archivo?</text>
-<path d="M1117 365v320" stroke="#3a8292" stroke-width="1.5"/>
-<text x="775" y="401" class="goldtxt">Archivos MIDI (.mid / .midi)</text><text x="775" y="435" class="body">Al reproducir la obra, las láminas</text><text x="775" y="466" class="body">se iluminan siguiendo las notas</text><text x="775" y="497" class="body">del canal seleccionado.</text>
-<rect x="1280" y="385" width="170" height="102" rx="14" fill="#092a39" stroke="#75c9d8" stroke-width="2"/><text x="1365" y="425" text-anchor="middle" font-size="47" fill="#fff">♫</text><text x="1365" y="460" text-anchor="middle" class="goldtxt">MIDI</text><rect x="1250" y="495" width="188.5" height="58.5" rx="13" fill="#001e2a" stroke="#8bd9e7" stroke-width="2"/><rect x="1256.5" y="506.7" width="22.1" height="39" rx="5" fill="#1596d2" stroke="#d5edf3" stroke-width="1.5"/><rect x="1281.85" y="506.7" width="22.1" height="39" rx="5" fill="#7138a6" stroke="#d5edf3" stroke-width="1.5"/><rect x="1307.2" y="506.7" width="22.1" height="39" rx="5" fill="#e62e4d" stroke="#d5edf3" stroke-width="1.5"/><rect x="1332.55" y="506.7" width="22.1" height="39" rx="5" fill="#ed741d" stroke="#d5edf3" stroke-width="1.5"/><rect x="1357.9" y="506.7" width="22.1" height="39" rx="5" fill="#f1ca22" stroke="#d5edf3" stroke-width="1.5"/><rect x="1383.25" y="506.7" width="22.1" height="39" rx="5" fill="#28a45c" stroke="#d5edf3" stroke-width="1.5"/><rect x="1408.6" y="506.7" width="22.1" height="39" rx="5" fill="#1596d2" stroke="#d5edf3" stroke-width="1.5"/><rect x="1279.25" y="498.25" width="133.25" height="3.25" rx="3" fill="url(#wood)"/>
-<text x="775" y="555" class="goldtxt">Archivos MusicXML (.xml / .musicxml / .mxl)</text><text x="775" y="590" class="body">Se despliega una ventana con la partitura.</text><text x="775" y="621" class="body">Durante la reproducción, el cursor avanza</text><text x="775" y="652" class="body">por la notación y las láminas se iluminan</text><text x="775" y="683" class="body">según el canal seleccionado.</text>
-<g transform="translate(1245 555)"><rect width="220" height="125" rx="12" fill="#e9f0f2" stroke="#8bd9e7" stroke-width="3"/><path d="M20 28h180M20 50h180M20 72h180M20 94h180" stroke="#263f4c" stroke-width="2"/><path d="M55 22v82M110 22v82M165 22v82" stroke="#263f4c" stroke-width="1"/><text x="30" y="78" font-size="45" fill="#172d3a">𝄞</text><path d="M92 38v55" stroke="#1a93c7" stroke-width="7"/></g>
-<rect x="748" y="710" width="738" height="48" rx="14" fill="#cceaf2" stroke="#fff" stroke-width="2"/><text x="770" y="741" font-size="20" fill="#073344">ⓘ En MIDI y MusicXML puedes controlar reproducción, tempo y canal.</text>
-<rect x="748" y="768" width="738" height="48" rx="14" fill="#003142" stroke="#38b9d1" stroke-width="2"/><circle cx="785" cy="792" r="22" fill="url(#gold)"/><text x="785" y="801" class="num">8</text><text x="825" y="800" class="head">Reproducir, Pausar y Detener</text><text x="825" y="815" class="small">Controla la reproducción del archivo cargado.</text><rect x="1260" y="775" width="205" height="36" rx="11" fill="#06465a" stroke="#c8e6ef" stroke-width="1.5"/><text x="1362" y="800" text-anchor="middle" class="small">▶  Reproducir   Ⅱ   ■</text>
-<rect x="748" y="826" width="738" height="48" rx="14" fill="#003142" stroke="#38b9d1" stroke-width="2"/><circle cx="785" cy="850" r="22" fill="url(#gold)"/><text x="785" y="859" class="num">9</text><text x="825" y="856" class="head">Canal del metalófono</text><text x="825" y="872" class="small">Elige qué canal MIDI se ilumina visualmente en las láminas.</text><rect x="1260" y="832" width="205" height="36" rx="11" fill="#06465a" stroke="#c8e6ef" stroke-width="1.5"/><text x="1362" y="857" text-anchor="middle" class="small">Canal 1   ▾</text>
+<!-- columna izquierda: controles 1 a 6 -->
+<g filter="url(#shadow)">
+ <rect class="panel" x="78" y="205" width="700" height="116" rx="22"/>
+ <rect class="panel" x="78" y="335" width="700" height="98" rx="22"/>
+ <rect class="panel" x="78" y="447" width="700" height="108" rx="22"/>
+ <rect class="panel" x="78" y="569" width="700" height="108" rx="22"/>
+ <rect class="panel" x="78" y="691" width="700" height="128" rx="22"/>
+ <rect class="panel" x="78" y="833" width="700" height="176" rx="22"/>
+</g>
+<circle class="num" cx="126" cy="250" r="27"/><text class="numText" x="126" y="259">1</text>
+<text class="head" x="174" y="250">Láminas de colores</text>
+<text class="body" x="174" y="286">Toca una lámina con el mouse o la pantalla</text><text class="body" x="174" y="314">para escuchar su sonido.</text>
+<g transform="translate(525 238)">
+ <rect x="0" y="0" width="25" height="60" rx="5" fill="#1685d5" class="key"/>
+ <rect x="28" y="0" width="25" height="60" rx="5" fill="#173b9b" class="key"/>
+ <rect x="56" y="0" width="25" height="60" rx="5" fill="#6734a5" class="key"/>
+ <rect x="84" y="0" width="25" height="60" rx="5" fill="#df293d" class="key"/>
+ <rect x="112" y="0" width="25" height="60" rx="5" fill="#ed741f" class="key"/>
+ <rect x="140" y="0" width="25" height="60" rx="5" fill="#f0c51c" class="key"/>
+ <rect x="168" y="0" width="25" height="60" rx="5" fill="#229b49" class="key"/>
+ <rect x="196" y="0" width="25" height="60" rx="5" fill="#1685d5" class="key"/>
+</g>
+<circle class="num" cx="126" cy="384" r="27"/><text class="numText" x="126" y="393">2</text>
+<text class="head" x="174" y="385">Volumen</text><text class="body" x="174" y="416">Ajusta el nivel general del sonido.</text>
+<g transform="translate(492 378)"><path class="line" d="M0 12h220"/><path d="M0 12h150" stroke="#f0c51c" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="12" r="10" fill="url(#gold)"/><text class="small" x="0" y="-7">Volumen</text><text class="small" x="230" y="18">72%</text></g>
+<circle class="num" cx="126" cy="501" r="27"/><text class="numText" x="126" y="510">3</text>
+<text class="head" x="174" y="497">Octava − / +</text><text class="body" x="174" y="531">Baja o sube la altura de todas las notas</text><text class="body" x="174" y="557" visibility="hidden">.</text>
+<g transform="translate(535 480)"><rect x="0" y="0" width="205" height="48" rx="14" fill="#102532" stroke="#6b8796" stroke-width="2"/><text class="head" x="20" y="32">−</text><text class="small" x="102" y="30" text-anchor="middle">Octava 0</text><text class="head" x="177" y="32">+</text></g>
+<circle class="num" cx="126" cy="623" r="27"/><text class="numText" x="126" y="632">4</text>
+<text class="head" x="174" y="619">Sostenidos / Bemoles</text><text class="body" x="174" y="654">Alterna la forma de nombrar las notas alteradas.</text>
+<g transform="translate(548 600)"><rect x="0" y="0" width="92" height="48" rx="13" fill="#102532" stroke="#6b8796" stroke-width="2"/><text class="small" x="46" y="30" text-anchor="middle">♯</text><path d="M104 24h35m-8 -8 8 8-8 8" class="line"/><rect x="148" y="0" width="82" height="48" rx="13" fill="#102532" stroke="#6b8796" stroke-width="2"/><text class="small" x="189" y="30" text-anchor="middle">♭</text></g>
+<circle class="num" cx="126" cy="738" r="27"/><text class="numText" x="126" y="747">5</text>
+<text class="head" x="174" y="735">Colores</text><text class="body" x="174" y="770">Elige el sistema de colores de las láminas</text><text class="body" x="174" y="798">desde la configuración.</text>
+<g transform="translate(535 711)"><rect x="0" y="0" width="205" height="88" rx="14" fill="#102532" stroke="#6b8796" stroke-width="2"/><circle cx="18" cy="20" r="6" fill="#f0c51c"/><text class="small" x="32" y="26">Boomwhackers LDM</text><circle cx="18" cy="43" r="6" fill="none" stroke="#b9cbd4" stroke-width="2"/><text class="small" x="32" y="49">Música en Colores</text><circle cx="18" cy="66" r="6" fill="none" stroke="#b9cbd4" stroke-width="2"/><text class="small" x="32" y="72">Chroma-Notes / Mono</text></g>
+<circle class="num" cx="126" cy="880" r="27"/><text class="numText" x="126" y="889">6</text>
+<text class="head" x="174" y="879">Teclado QWERTY</text><text class="body" x="174" y="915">Activa las letras del computador para tocar.</text><text class="body" x="174" y="944">Al presionarlo, se muestran las teclas asignadas.</text>
+<g transform="translate(492 965)"><rect x="0" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="11.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">A</text><rect x="27" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="38.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">S</text><rect x="54" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="65.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">D</text><rect x="81" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="92.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">F</text><rect x="108" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="119.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">G</text><rect x="135" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="146.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">H</text><rect x="162" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="173.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">J</text><rect x="189" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="200.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">K</text><rect x="216" y="0" width="23" height="28" rx="5" fill="#dce7eb" stroke="#91aab6"/><text x="227.5" y="20" font-size="15" font-weight="700" fill="#183748" text-anchor="middle">L</text></g>
+
+<!-- columna derecha: carga y reproducción -->
+<g filter="url(#shadow)">
+ <rect class="panel" x="810" y="205" width="712" height="590" rx="22"/>
+ <rect class="panel" x="810" y="811" width="712" height="88" rx="22"/>
+ <rect class="panel" x="810" y="915" width="712" height="94" rx="22"/>
+</g>
+<circle class="num" cx="858" cy="252" r="27"/><text class="numText" x="858" y="261">7</text>
+<text class="head" x="906" y="252">Cargar una obra</text>
+<text class="body" x="850" y="299">Abre archivos de repertorio en distintos formatos.</text>
+<text class="goldText" x="850" y="348">Formatos compatibles</text>
+<text class="small" x="850" y="379">.mid · .midi · .xml · .musicxml · .mxl</text>
+<path d="M850 405H1480" stroke="#66899b" stroke-width="1.5"/>
+<text class="goldText" x="850" y="447">Archivos MIDI</text>
+<text class="body" x="850" y="482">Al reproducir, las láminas se iluminan</text><text class="body" x="850" y="512">siguiendo las notas del canal seleccionado.</text>
+<g transform="translate(1328 430)"><rect x="0" y="0" width="126" height="94" rx="14" fill="#102532" stroke="#66899b" stroke-width="2"/><text x="63" y="52" font-size="42" fill="#e1ebef" text-anchor="middle">♫</text><text x="63" y="77" class="goldText" text-anchor="middle">MIDI</text></g>
+<path d="M850 548H1480" stroke="#66899b" stroke-width="1.5"/>
+<text class="goldText" x="850" y="590">Archivos MusicXML</text>
+<text class="body" x="850" y="625">Abren una ventana con la partitura. Durante la</text><text class="body" x="850" y="655">reproducción, el cursor avanza por la notación</text><text class="body" x="850" y="685">y las láminas se iluminan según el canal elegido.</text>
+<g transform="translate(1322 572)"><rect x="0" y="0" width="145" height="106" rx="12" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><path d="M15 30H130M15 49H130M15 68H130M15 87H130" stroke="#29495c" stroke-width="1.5"/><path d="M30 18v78M70 18v78M110 18v78" stroke="#29495c" stroke-width="1.5"/><path d="M75 24v72" stroke="#1685d5" stroke-width="5"/></g>
+<text class="small" x="850" y="750">En ambos formatos puedes controlar reproducción, tempo y canal MIDI.</text>
+<circle class="num" cx="858" cy="855" r="27"/><text class="numText" x="858" y="864">8</text>
+<text class="head" x="906" y="850">Reproducir, pausar y detener</text><text class="small" x="906" y="879">Controla la reproducción del archivo cargado.</text>
+<g transform="translate(1350 832)"><circle cx="0" cy="20" r="17" fill="#102532" stroke="#8aa5b2" stroke-width="2"/><path d="M-5 10l16 10-16 10z" fill="#e1ebef"/><circle cx="48" cy="20" r="17" fill="#102532" stroke="#8aa5b2" stroke-width="2"/><path d="M43 10v20m10-20v20" stroke="#e1ebef" stroke-width="4"/><circle cx="96" cy="20" r="17" fill="#102532" stroke="#8aa5b2" stroke-width="2"/><rect x="88" y="12" width="16" height="16" fill="#e1ebef"/></g>
+<circle class="num" cx="858" cy="962" r="27"/><text class="numText" x="858" y="971">9</text>
+<text class="head" x="906" y="958">Canal del metalófono</text><text class="small" x="906" y="986">Selecciona qué canal MIDI se ilumina; los demás siguen sonando.</text>
+<g transform="translate(1370 935)"><rect width="112" height="48" rx="14" fill="#102532" stroke="#8aa5b2" stroke-width="2"/><text x="56" y="30" class="small" text-anchor="middle">Canal 1⌄</text></g>
+<text x="800" y="1040" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="17">Metalófono LDM · Guía de uso</text>
 </svg>
