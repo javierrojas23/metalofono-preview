@@ -526,7 +526,7 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
  if(source==='touch')statusEl.textContent='Nota: '+labelFor(midi,button?.dataset.acc==='1');
 }
 function playNote(m,b){if(!soundfontReady)return;triggerTone(m+octaveShift*12,b,170,'touch')}
-const byKeyboard=new Map();document.querySelectorAll('.key').forEach(b=>byKeyboard.set(b.dataset.kbd.toLocaleLowerCase('es-CL'),b));
+const byKeyboard=new Map();document.querySelectorAll('#naturals .key,#accidentals .key').forEach(b=>byKeyboard.set(b.dataset.kbd.toLocaleLowerCase('es-CL'),b));
 window.addEventListener('keydown',e=>{if(!soundfontReady||!keyboardMode||e.repeat||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const key=e.key.toLocaleLowerCase('es-CL'),b=byKeyboard.get(key);if(b){e.preventDefault();if(!pressed.has(key)){pressed.add(key);playNote(Number(b.dataset.midi),b)}}});window.addEventListener('keyup',e=>pressed.delete(e.key.toLocaleLowerCase('es-CL')));window.addEventListener('blur',()=>pressed.clear());
 
 // MIDI Standard File reader. Only MIDI channel 1 (status low nibble 0) is played.
