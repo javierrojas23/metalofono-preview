@@ -395,6 +395,8 @@ naturalMidis.forEach((m,i)=>addKey(m,false,naturalsEl,i));accidentalMidis.forEac
 // Control de desplazamiento: solo aparece cuando el ancho real del teclado excede el viewport.
 const instrumentViewport=document.getElementById('viewport'),instrumentNavigation=document.getElementById('instrumentNavigation'),instrumentScroll=document.getElementById('instrumentScroll'),instrumentLock=document.getElementById('instrumentLock');
 let instrumentScrollLocked=false;
+let lockedInstrumentScrollLeft=0;
+let instrumentTouchStart=null;
 function updateInstrumentNavigation(){
  const max=Math.max(0,instrumentViewport.scrollWidth-instrumentViewport.clientWidth);
  const needed=max>2;
@@ -404,9 +406,11 @@ function updateInstrumentNavigation(){
  if(!needed&&instrumentScrollLocked)setInstrumentScrollLocked(false);
 }
 function setInstrumentScrollLocked(locked){
+ if(locked)lockedInstrumentScrollLeft=instrumentViewport.scrollLeft;
  instrumentScrollLocked=locked;
  instrumentViewport.classList.toggle('scroll-locked',locked);
  instrumentScroll.disabled=locked;
+ if(locked)instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
  instrumentLock.setAttribute('aria-pressed',String(locked));
  instrumentLock.textContent=locked?'🔒':'🔓';
  instrumentLock.setAttribute('aria-label',locked?'Desbloquear posición del instrumento':'Bloquear posición del instrumento');
@@ -416,8 +420,31 @@ instrumentScroll.addEventListener('input',()=>{
  if(!instrumentScrollLocked)instrumentViewport.scrollLeft=Number(instrumentScroll.value);
 });
 instrumentViewport.addEventListener('scroll',()=>{
- if(!instrumentScrollLocked)instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
+ if(instrumentScrollLocked){
+  if(Math.abs(instrumentViewport.scrollLeft-lockedInstrumentScrollLeft)>0.5)
+   instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
+  return;
+ }
+ instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
 },{passive:true});
+// En iOS, overflow-x:hidden por sí solo no siempre cancela el gesto horizontal
+// iniciado sobre espacios entre láminas. Bloquear el desplazamiento táctil
+// horizontal sin impedir el desplazamiento vertical de la página.
+instrumentViewport.addEventListener('touchstart',e=>{
+ if(!instrumentScrollLocked||e.touches.length!==1)return;
+ instrumentTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+instrumentViewport.addEventListener('touchmove',e=>{
+ if(!instrumentScrollLocked||!instrumentTouchStart||e.touches.length!==1)return;
+ const dx=e.touches[0].clientX-instrumentTouchStart.x;
+ const dy=e.touches[0].clientY-instrumentTouchStart.y;
+ if(Math.abs(dx)>Math.abs(dy)+2){
+  e.preventDefault();
+  instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
+ }
+},{passive:false});
+instrumentViewport.addEventListener('touchend',()=>{instrumentTouchStart=null;},{passive:true});
+instrumentViewport.addEventListener('touchcancel',()=>{instrumentTouchStart=null;},{passive:true});
 instrumentLock.addEventListener('click',()=>setInstrumentScrollLocked(!instrumentScrollLocked));
 if('ResizeObserver'in window){
  const instrumentResizeObserver=new ResizeObserver(updateInstrumentNavigation);
