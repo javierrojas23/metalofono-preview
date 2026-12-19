@@ -64,9 +64,9 @@
 <text class="goldtxt" x="925" y="405">Archivos MIDI (.mid / .midi)</text>
 <text x="925" y="434" font-family="Arial,sans-serif" font-size="17" fill="#e1ebef">Al reproducir, las láminas se iluminan</text>
 <text x="925" y="457" font-family="Arial,sans-serif" font-size="17" fill="#e1ebef">siguiendo las notas del canal seleccionado.</text>
-<text class="goldtxt" x="925" y="492">Archivos MusicXML (.xml / .musicxml / .mxl)</text>
-<text x="925" y="520" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">Se abre la partitura; el cursor avanza con la música</text>
-<text x="925" y="543" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">y las láminas se iluminan según el canal elegido.</text>
+<text class="goldtxt" x="925" y="492">Archivos MusicXML</text><text x="925" y="512" font-family="Arial,sans-serif" font-size="14" fill="#d5e2e8">(.xml / .musicxml / .mxl)</text>
+<text x="925" y="538" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">Se abre la partitura; el cursor avanza con la música</text>
+<text x="925" y="561" font-family="Arial,sans-serif" font-size="16" fill="#e1ebef">y las láminas se iluminan según el canal elegido.</text>
 <g transform="translate(1320 394)">
  <path d="M0 0h43l17 17v48H0z" fill="#edf3f6" stroke="#9eb7c4" stroke-width="2"/><path d="M43 0v17h17" fill="#c9dbe4" stroke="#9eb7c4" stroke-width="1.5"/>
  <text x="29" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#7436a5">♫</text>
