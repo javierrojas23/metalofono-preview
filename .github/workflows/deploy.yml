@@ -27,7 +27,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js midi-soundfont.js score-viewer.js manual-pagina-1.svg manual-pagina-2.svg manual-pagina-3.svg _site/
+          cp index.html manifest.webmanifest sw.js midi-soundfont.js score-viewer.js manual-pagina-1.svg manual-pagina-2.svg manual-pagina-3.svg manual-pagina-3-v80.svg _site/
           cp -R icons vendor _site/
           cp README-METALOFONO.md THIRD-PARTY-LICENSES.txt LICENSE-MUSESCORE-GENERAL.txt _site/
 
