@@ -1,58 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img" aria-labelledby="title desc">
-<title id="title">REPRODUCCIÓN Y USO PEDAGÓGICO</title><desc id="desc">Manual de instrucciones Metalófono LDM. Diseño sobrio coherente con la página 3, con diagramas vectoriales fieles a los controles actuales.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img">
 <defs>
  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#183748"/><stop offset="1" stop-color="#0d202d"/></linearGradient>
  <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#29495c"/><stop offset="1" stop-color="#1b3546"/></linearGradient>
  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#d49a43"/></linearGradient>
- <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".2"/></filter>
+ <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".18"/></filter>
  <style>
- .title{font:700 46px Arial,sans-serif;fill:#f4f7f8}
- .subtitle{font:24px Arial,sans-serif;fill:#b9cbd4}
- .panel{fill:url(#panel);stroke:#59798b;stroke-width:2}
- .num{fill:url(#gold)}
- .numtxt{font:700 27px Arial,sans-serif;fill:#1b2b35;text-anchor:middle}
- .head{font:700 27px Arial,sans-serif;fill:#fff}
- .body{font:21px Arial,sans-serif;fill:#e1ebef}
- .small{font:18px Arial,sans-serif;fill:#d5e2e8}
- .goldtxt{font:700 20px Arial,sans-serif;fill:#f7d98d}
- .line{stroke:#b9cbd4;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
- .pill{fill:#102532;stroke:#7896a5;stroke-width:2}
- .staff{stroke:#29495c;stroke-width:2}
+ .title{font:700 46px Arial,sans-serif;fill:#f4f7f8}.subtitle{font:24px Arial,sans-serif;fill:#b9cbd4}
+ .panel{fill:url(#panel);stroke:#66899b;stroke-width:2}.num{fill:url(#gold)}.numtxt{font:700 27px Arial,sans-serif;fill:#1b2b35;text-anchor:middle}
+ .head{font:700 27px Arial,sans-serif;fill:#fff}.body{font:21px Arial,sans-serif;fill:#e1ebef}
+ .small{font:18px Arial,sans-serif;fill:#d5e2e8}.tiny{font:15px Arial,sans-serif;fill:#d5e2e8}
+ .goldtxt{font:700 20px Arial,sans-serif;fill:#f7d98d}.line{stroke:#b9cbd4;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .pill{fill:#102532;stroke:#7896a5;stroke-width:2}.soft{fill:#102532;stroke:#66899b;stroke-width:2}
  </style>
 </defs>
-<rect width="1600" height="1240" rx="34" fill="url(#bg)"/>
-<rect x="42" y="38" width="1516" height="1164" rx="28" fill="none" stroke="#66899b" stroke-width="3"/>
-<text x="90" y="112" class="title">REPRODUCCIÓN Y USO PEDAGÓGICO</text><text x="92" y="158" class="subtitle">Herramientas para estudiar obras, navegar por el instrumento y trabajar en el aula.</text>
-<!-- izquierda: controles 10 a 14 -->
-<rect class="panel" x="78" y="195" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="238" r="27"/><text class="numtxt" x="126" y="247">10</text><text class="head" x="172" y="238">Tempo (velocidad)</text><text class="body" x="172" y="273">Ajusta la velocidad de reproducción.</text>
-<g transform="translate(520 252)"><rect class="pill" width="220" height="55" rx="14"/><text class="small" x="18" y="34">Tempo</text><text class="head" x="115" y="35" text-anchor="middle">−   100%   +</text></g>
-<rect class="panel" x="78" y="341" width="700" height="150" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="384" r="27"/><text class="numtxt" x="126" y="393">11</text><text class="head" x="172" y="384">Desplazamiento horizontal</text><text class="body" x="172" y="419">Si no ves todas las láminas,</text><text class="body" x="172" y="448">desliza el control horizontal para</text><text class="body" x="172" y="477">desplazarte por el instrumento.</text>
-<g transform="translate(525 432)"><path d="M0 0H180" stroke="#7896a5" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="0" r="11" fill="url(#gold)" stroke="#f6e2ae" stroke-width="2"/><path d="M0 25h180" class="line"/><path d="M0 18v14M180 18v14" class="line"/></g>
-<rect class="panel" x="78" y="505" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="548" r="27"/><text class="numtxt" x="126" y="557">12</text><text class="head" x="172" y="548">Bloqueo de desplazamiento</text><text class="body" x="172" y="583">Evita movimientos accidentales</text><text class="body" x="172" y="612">del instrumento en pantallas táctiles.</text>
-<g transform="translate(600 545)"><rect class="pill" width="135" height="58" rx="14"/><path d="M20 26v-8a9 9 0 0 1 18 0v8" class="line"/><rect x="18" y="26" width="22" height="22" rx="4" fill="none" stroke="#d5e2e8" stroke-width="2"/><text class="small" x="55" y="36">Posición bloqueada</text></g>
-<rect class="panel" x="78" y="651" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="694" r="27"/><text class="numtxt" x="126" y="703">13</text><text class="head" x="172" y="694">Orientación del dispositivo</text><text class="body" x="172" y="729">Utiliza el Metalófono LDM en</text><text class="body" x="172" y="758">orientación horizontal (paisaje).</text>
-<g transform="translate(590 681)"><rect x="0" y="0" width="42" height="70" rx="7" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M62 35h42m-9-9 9 9-9 9" class="line"/><rect x="120" y="10" width="100" height="52" rx="7" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M132 23h76M132 36h76M132 49h76" stroke="#1685d5" stroke-width="4"/></g>
-<rect class="panel" x="78" y="797" width="700" height="248" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="840" r="27"/><text class="numtxt" x="126" y="849">14</text><text class="head" x="172" y="840">Otros controles útiles</text><text class="body" x="172" y="875">• Silenciar o activar el audio del metalófono.</text><text class="body" x="172" y="904">• Ajustar el volumen general del instrumento.</text><text class="body" x="172" y="933">• Cambiar el canal MIDI y estudiar una línea</text><text class="body" x="172" y="962">  seleccionando un solo canal.</text>
-<g transform="translate(590 845)"><rect class="pill" width="145" height="70" rx="14"/><text class="small" x="14" y="26">🔊 Silenciar</text><path d="M14 47h110" stroke="#f0c51c" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="8" fill="url(#gold)"/></g>
-
-<!-- derecha: uso pedagógico y recursos -->
+<rect width="1600" height="1240" rx="34" fill="url(#bg)"/><rect x="42" y="38" width="1516" height="1164" rx="28" fill="none" stroke="#66899b" stroke-width="3"/><text x="90" y="112" class="title">REPRODUCCIÓN Y USO PEDAGÓGICO</text><text x="92" y="158" class="subtitle">Herramientas para estudiar obras, navegar por el instrumento y trabajar en el aula.</text>
+<rect class="panel" x="78" y="195" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="238" r="27"/><text class="numtxt" x="126" y="247">10</text><text class="head" x="172" y="238">Tempo (velocidad)</text>
+<text class="body" x="172" y="273">Ajusta la velocidad de reproducción.</text>
+<g transform="translate(520 238)"><rect class="pill" width="220" height="58" rx="14"/><text class="small" x="16" y="35">Tempo</text><text class="head" x="105" y="36" text-anchor="middle">−</text><text class="small" x="150" y="35" text-anchor="middle">100%</text><text class="head" x="199" y="36" text-anchor="middle">+</text></g>
+<rect class="panel" x="78" y="341" width="700" height="150" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="384" r="27"/><text class="numtxt" x="126" y="393">11</text><text class="head" x="172" y="384">Desplazamiento horizontal</text>
+<text class="body" x="172" y="419">Si no ves todas las láminas, desliza el control</text><text class="body" x="172" y="448">horizontal para desplazarte por el instrumento.</text>
+<g transform="translate(535 460)"><text class="tiny" x="0" y="-18">Desplazar instrumento</text><path d="M0 0H190" stroke="#7896a5" stroke-width="7" stroke-linecap="round"/><path d="M0 16v9M190 16v9" class="line"/><circle cx="68" cy="0" r="10" fill="url(#gold)" stroke="#f6e2ae" stroke-width="2"/></g>
+<rect class="panel" x="78" y="505" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="548" r="27"/><text class="numtxt" x="126" y="557">12</text><text class="head" x="172" y="548">Bloqueo de desplazamiento</text>
+<text class="body" x="172" y="583">Evita movimientos accidentales del instrumento</text><text class="body" x="172" y="612">en pantallas táctiles.</text>
+<g transform="translate(600 545)"><rect class="pill" width="145" height="58" rx="14"/><path d="M18 27v-8a9 9 0 0 1 18 0v8" class="line"/><rect x="16" y="27" width="22" height="22" rx="4" fill="none" stroke="#d5e2e8" stroke-width="2"/><text class="tiny" x="47" y="35">Bloqueo</text><text class="tiny" x="47" y="50">activado</text></g>
+<rect class="panel" x="78" y="651" width="700" height="132" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="694" r="27"/><text class="numtxt" x="126" y="703">13</text><text class="head" x="172" y="694">Orientación del dispositivo</text>
+<text class="body" x="172" y="729">Utiliza el Metalófono LDM en orientación</text><text class="body" x="172" y="758">horizontal (paisaje).</text>
+<g transform="translate(590 686)"><rect x="0" y="0" width="34" height="57" rx="6" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M49 29h27m-8-8 8 8-8 8" class="line"/><rect x="88" y="6" width="92" height="46" rx="7" fill="none" stroke="#d5e2e8" stroke-width="3"/><path d="M98 18h72M98 29h72M98 40h72" stroke="#1685d5" stroke-width="4"/></g>
+<rect class="panel" x="78" y="797" width="700" height="248" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="840" r="27"/><text class="numtxt" x="126" y="849">14</text><text class="head" x="172" y="840">Otros controles útiles</text>
+<text class="small" x="172" y="875">Silenciar o activar el audio del metalófono.</text><text class="small" x="172" y="905">Ajustar el volumen general del instrumento.</text><text class="small" x="172" y="935">Cambiar el canal MIDI y estudiar una línea</text><text class="small" x="172" y="965">seleccionando un solo canal.</text>
+<g transform="translate(585 842)"><rect class="pill" width="165" height="54" rx="12"/><text class="tiny" x="82" y="22" text-anchor="middle">Silenciar metalófono</text><path d="M20 39H145" stroke="#7896a5" stroke-width="4" stroke-linecap="round"/><path d="M20 39H95" stroke="#f0c51c" stroke-width="4" stroke-linecap="round"/><circle cx="95" cy="39" r="7" fill="url(#gold)"/><text class="tiny" x="82" y="77" text-anchor="middle">Volumen general</text></g>
 <rect class="panel" x="810" y="195" width="712" height="340" rx="22" filter="url(#shadow)"/>
-<text class="head" x="855" y="250">Uso pedagógico del Metalófono LDM</text>
-<text class="body" x="855" y="294">Un recurso versátil para la enseñanza musical. Permite:</text>
-<text class="body" x="855" y="345">• Explorar la altura y la relación entre los sonidos.</text><text class="body" x="855" y="382">• Aprender y practicar repertorio escolar.</text><text class="body" x="855" y="419">• Trabajar la lectura musical con apoyo visual.</text><text class="body" x="855" y="456">• Estudiar obras por partes mediante canales MIDI.</text><text class="body" x="855" y="493">• Acompañar el ensamble de diversas instrumentaciones.</text>
-<!-- pentagrama real, clave de sol y notas -->
-<g transform="translate(1335 365)"><rect x="0" y="0" width="145" height="105" rx="12" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><g class="staff"><path d="M12 25H133M12 38H133M12 51H133M12 64H133M12 77H133"/></g><text x="16" y="72" font-family="serif" font-size="63" fill="#29495c">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="2"><ellipse cx="72" cy="64" rx="6" ry="4" transform="rotate(-20 72 64)"/><path d="M78 64V30"/><ellipse cx="99" cy="51" rx="6" ry="4" transform="rotate(-20 99 51)"/><path d="M105 51V18"/><ellipse cx="122" cy="38" rx="6" ry="4" transform="rotate(-20 122 38)"/><path d="M128 38V12"/></g></g>
-<rect class="panel" x="810" y="555" width="712" height="300" rx="22" filter="url(#shadow)"/>
+<text class="head" x="855" y="250">Uso pedagógico del Metalófono LDM</text><text class="body" x="855" y="294">Un recurso versátil para la enseñanza musical. Permite:</text>
+<text class="small" x="855" y="342">• Explorar la altura y la relación entre los sonidos.</text><text class="small" x="855" y="378">• Aprender y practicar repertorio escolar.</text><text class="small" x="855" y="414">• Trabajar la lectura musical con apoyo visual.</text><text class="small" x="855" y="450">• Estudiar obras por partes mediante canales MIDI.</text><text class="small" x="855" y="486">• Acompañar el ensamble de diversas instrumentaciones.</text>
+<!-- Partitura realista: pentagrama, clave de sol y notas -->
+<g transform="translate(1360 365)"><rect x="0" y="0" width="120" height="96" rx="11" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><g stroke="#29495c" stroke-width="1.5"><path d="M10 24H110M10 36H110M10 48H110M10 60H110M10 72H110"/></g><text x="12" y="69" font-family="serif" font-size="56" fill="#29495c">𝄞</text><g fill="#183748" stroke="#183748" stroke-width="1.5"><ellipse cx="63" cy="60" rx="5" ry="3.5" transform="rotate(-20 63 60)"/><path d="M68 60V32"/><ellipse cx="84" cy="48" rx="5" ry="3.5" transform="rotate(-20 84 48)"/><path d="M89 48V20"/><ellipse cx="103" cy="36" rx="5" ry="3.5" transform="rotate(-20 103 36)"/><path d="M108 36V13"/></g></g>
+<rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="610">Sugerencias de uso en el aula</text>
-<text class="goldtxt" x="855" y="662">Interpretación guiada</text><text class="body" x="855" y="694">Reproduce la obra y sigue la melodía observando las láminas.</text>
-<path d="M855 716H1475" stroke="#66899b" stroke-width="1.5"/>
-<text class="goldtxt" x="855" y="758">Trabajo por secciones</text><text class="body" x="855" y="790">Selecciona un canal para estudiar una línea melódica.</text>
-<path d="M855 812H1475" stroke="#66899b" stroke-width="1.5"/>
-<text class="goldtxt" x="855" y="840">Creación y arreglos</text>
-<rect class="panel" x="810" y="875" width="712" height="170" rx="22" filter="url(#shadow)"/>
-<text class="head" x="855" y="930">Repertorio</text>
-<text class="body" x="855" y="972">En el sitio web encontrarás obras y arreglos en formato</text>
-<text class="body" x="855" y="1003">MIDI y MusicXML, diseñados para el Metalófono LDM.</text>
-<g transform="translate(1370 915)"><rect x="0" y="0" width="90" height="92" rx="8" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><path d="M12 23H78M12 37H78M12 51H78M12 65H78" stroke="#29495c" stroke-width="1.5"/><text x="13" y="62" font-family="serif" font-size="42" fill="#29495c">𝄞</text><ellipse cx="56" cy="51" rx="5" ry="4" fill="#183748"/><path d="M61 51V24" stroke="#183748" stroke-width="2"/></g>
-<text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+<text class="goldtxt" x="855" y="662">Interpretación guiada</text><text class="small" x="855" y="694">Reproduce la obra y sigue la melodía observando las láminas.</text><path d="M855 716H1475" stroke="#66899b" stroke-width="1.5"/>
+<text class="goldtxt" x="855" y="758">Trabajo por secciones</text><text class="small" x="855" y="790">Selecciona un canal para estudiar una línea melódica.</text><path d="M855 812H1475" stroke="#66899b" stroke-width="1.5"/>
+<text class="goldtxt" x="855" y="844">Creación y arreglos</text><text class="small" x="855" y="866">Adapta el repertorio al nivel de tus estudiantes.</text>
+<rect class="panel" x="810" y="890" width="712" height="155" rx="22" filter="url(#shadow)"/>
+<text class="head" x="855" y="940">Repertorio</text><text class="small" x="855" y="978">En el sitio web encontrarás obras y arreglos en formato</text><text class="small" x="855" y="1008">MIDI y MusicXML, diseñados para el Metalófono LDM.</text>
+<g transform="translate(1390 920)"><rect x="0" y="0" width="78" height="90" rx="8" fill="#dceaf0" stroke="#8ab7c6" stroke-width="2"/><path d="M10 18H67M10 31H67M10 44H67M10 57H67" stroke="#29495c" stroke-width="1.5"/><text x="9" y="70" font-family="serif" font-size="35" fill="#29495c">𝄞</text><ellipse cx="53" cy="55" rx="4" ry="3" fill="#183748"/><path d="M57 55V29" stroke="#183748" stroke-width="2"/></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
