@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v74-solo-zoom-controls';
+const CACHE = 'metalofono-preview-v75-zoom-next-to-back';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
