@@ -11,4 +11,6 @@ La documentación completa sobre la obra, sus funciones, tecnologías, autoría 
 
 **Sitio oficial:** https://javierrojas.cl/metalofono/
 
+**Uso gratuito:** los aportes voluntarios para apoyar el proyecto pueden realizarse en [Ko-fi](https://ko-fi.com/javierrojas23). No son requisito para utilizar la aplicación.
+
 © 2026 Javier Andrés Rojas Rojas. Todos los derechos reservados.
