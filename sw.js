@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v104-about-license-registration';
+const CACHE = 'metalofono-preview-v105-definitive-legal-info';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
