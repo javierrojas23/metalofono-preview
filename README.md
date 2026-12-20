@@ -7,6 +7,7 @@ La documentación completa sobre la obra, sus funciones, tecnologías, autoría 
 - [Licencia de uso](./LICENSE)
 - [Licencias de componentes de terceros](./THIRD-PARTY-LICENSES.txt)
 - [Licencia MuseScore General SF3](./LICENSE-MUSESCORE-GENERAL.txt)
+- [Licencia OpenSheetMusicDisplay](./LICENSE-OPENSHEETMUSICDISPLAY.txt)
 
 **Sitio oficial:** https://javierrojas.cl/metalofono/
 
