@@ -24,3 +24,10 @@ Third-party components included in this build
    Copyright and license notice: vendor/stb-vorbis/LICENSE
 
 All bundled third-party notices are retained in their respective vendor folders.
+
+6. OpenSheetMusicDisplay 3.0.0
+   Copyright: PhonicScore.
+   License: BSD-3-Clause.
+   Used to render MusicXML sheet music in the browser. Loaded from jsDelivr CDN.
+   Project: https://github.com/opensheetmusicdisplay/opensheetmusicdisplay
+   License: https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/LICENSE
