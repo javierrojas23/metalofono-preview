@@ -32,7 +32,7 @@
  <g stroke="#ffd52d" stroke-width="4" stroke-linecap="round">
   <path d="M99 3V-10 M78 8L69-2 M120 8L129-2 M63 20L52 15 M135 20L146 15"/>
  </g>
- <path d="M111 74 C105 61 101 57 97 60 C94 62 97 72 99 78 L88 72 C83 69 79 75 84 80 L104 103 C109 109 120 109 126 102 L137 89 C142 83 136 77 131 81 L123 87 L124 69 C124 62 117 61 114 67Z" transform="translate(41.8 31.2) scale(.62)" fill="#fff" stroke="#102532" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M111 74 L111 112 L121 102 L130 119 L138 115 L129 98 L143 96 Z" transform="translate(41.8 31.2) scale(.62)" fill="#fff" stroke="#102532" stroke-width="4" stroke-linejoin="round"/>
 </g>
 <rect class="panel" x="78" y="341" width="700" height="112" rx="22" filter="url(#shadow)"/><circle class="num" cx="126" cy="384" r="27"/><text class="numtxt" x="126" y="393">2</text><text class="head" x="190" y="384">Volumen</text>
 <text class="body" x="190" y="419">Ajusta el nivel general del sonido.</text>
