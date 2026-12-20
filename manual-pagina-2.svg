@@ -41,4 +41,10 @@
 <rect class="panel" x="810" y="890" width="712" height="155" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="940">Repertorio</text><text class="small" x="855" y="978">Encuentra obras y arreglos en formatos</text><text class="small" x="855" y="1008">MIDI y MusicXML para el Metalófono LDM.</text>
 
-<image x="1390" y="920" width="78" height="84" href="data:image/jpeg;base64,BASE64" preserveAspectRatio="xMidYMid meet"/><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+<g transform="translate(1390 920)">
+<rect x="0" y="0" width="78" height="90" rx="9" fill="#087b98" stroke="#8ab7c6" stroke-width="2"/>
+<path d="M13 10H51L67 26V78H13Z" fill="none" stroke="#f4fbfd" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M51 10V26H67" fill="none" stroke="#f4fbfd" stroke-width="4.2" stroke-linejoin="round"/>
+<path d="M23 34H49M23 43H49M23 52H39" fill="none" stroke="#f4fbfd" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M49 56V70C45 67 38 69 38 75C38 80 45 82 49 78C51 76 52 73 52 70V61L64 58V69C60 66 53 68 53 74C53 79 60 81 64 77C66 75 67 72 67 69V52Z" fill="#f4fbfd" stroke="#f4fbfd" stroke-width="1.1" stroke-linejoin="round"/>
+</g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
