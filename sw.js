@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-preview-v105-definitive-legal-info';
+const CACHE = 'metalofono-preview-v106-dual-synth-experiment';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
@@ -15,7 +15,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js?v=67',
+  './midi-soundfont-dual.js?v=1',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
