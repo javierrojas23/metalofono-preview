@@ -34,17 +34,18 @@
 <text class="head" x="855" y="250">Uso pedagógico del Metalófono LDM</text><text class="body" x="855" y="294">Un recurso versátil para la enseñanza musical. Permite:</text>
 <g fill="#f0c51c"><path d="M856 332l7 7 13-15 4 4-17 19-11-11z"/><path d="M856 368l7 7 13-15 4 4-17 19-11-11z"/><path d="M856 404l7 7 13-15 4 4-17 19-11-11z"/><path d="M856 440l7 7 13-15 4 4-17 19-11-11z"/><path d="M856 476l7 7 13-15 4 4-17 19-11-11z"/></g><text class="small" x="890" y="342">Explorar la altura y la relación entre los sonidos.</text><text class="small" x="890" y="378">Aprender y practicar repertorio escolar.</text><text class="small" x="890" y="414">Trabajar la lectura musical con apoyo visual.</text><text class="small" x="890" y="450">Estudiar obras por partes mediante canales MIDI.</text><text class="small" x="890" y="486">Acompañar distintos ensambles musicales.</text>
 
-<g transform="translate(1350 390)">
+<g transform="translate(1360 390)">
  <rect width="145" height="104" rx="10" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/>
- <g stroke="#29495c" stroke-width="1.6">
-  <path d="M12 27H133 M12 37H133 M12 47H133 M12 57H133 M12 67H133"/>
- </g>
- <path d="M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341 1252.5Q362 1288 385.5 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 907.5Q496 837 459.5 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 467.5Q604 433 632.5 377Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164.5Q544 -182 545 -195Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376Q414 -398 363 -398Q311 -398 271 -378.5Q231 -359 208 -324.5Q185 -290 185 -245Q185 -197 211.5 -165Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -159.5Q503 -131 493 -91Q483 -51 477.5 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192.5 675Q253 741 314 801ZM341 826Q364 838 390 870.5Q416 903 440 945Q464 987 479 1029.5Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398.5 1162Q376 1140 358.5 1103.5Q341 1067 331 1022Q321 977 321 930Q321 898 327.5 872Q334 846 341 826ZM398 379Q371 373 347 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370Q271 410 302.5 442Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154 156Q188 100 247 65.5Q306 31 380 31Q400 31 420.5 35Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571 305.5Q549 341 512 362Q475 383 429 383Z" transform="translate(15 75) scale(.045 -.045)" fill="#183748"/>
- <g fill="#183748" stroke="#183748" stroke-linejoin="round">
-  <ellipse cx="97" cy="57" rx="8.5" ry="5.8" transform="rotate(-18 97 57)" stroke="none"/>
-  <ellipse cx="121" cy="47" rx="8.5" ry="5.8" transform="rotate(-18 121 47)" stroke="none"/>
-  <path d="M105 57V32 M129 47V22" fill="none" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M105 32L129 22L129 32L105 42Z" stroke="none"/>
+ <g stroke="#29495c" stroke-width="1.6"><path d="M12 27H133 M12 37H133 M12 47H133 M12 57H133 M12 67H133"/></g>
+ <text x="8" y="78" font-family="serif" font-size="66" fill="#29495c">𝄞</text>
+ <g fill="#183748" stroke="#183748" stroke-width="1.8" stroke-linejoin="round">
+  <ellipse cx="76" cy="62" rx="8.5" ry="5.8" transform="rotate(-18 76 62)"/>
+  <path d="M84 62V35" fill="none" stroke-width="3"/>
+  <ellipse cx="101" cy="51" rx="8.5" ry="5.8" transform="rotate(-18 101 51)"/>
+  <path d="M109 51V24" fill="none" stroke-width="3"/>
+  <path d="M84 35L109 24" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="126" cy="41" rx="8.5" ry="5.8" transform="rotate(-18 126 41)"/>
+  <path d="M134 41V14" fill="none" stroke-width="3"/>
  </g>
 </g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="610">Sugerencias de uso en el aula</text>
@@ -54,14 +55,15 @@
 
 <g transform="translate(1360 920)">
  <rect width="140" height="104" rx="10" fill="#e7f0f3" stroke="#8ab7c6" stroke-width="2"/>
- <g stroke="#29495c" stroke-width="1.6">
-  <path d="M12 27H128 M12 37H128 M12 47H128 M12 57H128 M12 67H128"/>
- </g>
- <path d="M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341 1252.5Q362 1288 385.5 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 907.5Q496 837 459.5 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 467.5Q604 433 632.5 377Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164.5Q544 -182 545 -195Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376Q414 -398 363 -398Q311 -398 271 -378.5Q231 -359 208 -324.5Q185 -290 185 -245Q185 -197 211.5 -165Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -159.5Q503 -131 493 -91Q483 -51 477.5 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192.5 675Q253 741 314 801ZM341 826Q364 838 390 870.5Q416 903 440 945Q464 987 479 1029.5Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398.5 1162Q376 1140 358.5 1103.5Q341 1067 331 1022Q321 977 321 930Q321 898 327.5 872Q334 846 341 826ZM398 379Q371 373 347 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370Q271 410 302.5 442Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154 156Q188 100 247 65.5Q306 31 380 31Q400 31 420.5 35Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571 305.5Q549 341 512 362Q475 383 429 383Z" transform="translate(15 75) scale(.045 -.045)" fill="#183748"/>
- <g fill="#183748" stroke="#183748" stroke-linejoin="round">
-  <ellipse cx="92" cy="57" rx="8.5" ry="5.8" transform="rotate(-18 92 57)" stroke="none"/>
-  <ellipse cx="116" cy="47" rx="8.5" ry="5.8" transform="rotate(-18 116 47)" stroke="none"/>
-  <path d="M100 57V32 M124 47V22" fill="none" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M100 32L124 22L124 32L100 42Z" stroke="none"/>
+ <g stroke="#29495c" stroke-width="1.6"><path d="M12 27H128 M12 37H128 M12 47H128 M12 57H128 M12 67H128"/></g>
+ <text x="8" y="78" font-family="serif" font-size="66" fill="#29495c">𝄞</text>
+ <g fill="#183748" stroke="#183748" stroke-width="1.8" stroke-linejoin="round">
+  <ellipse cx="72" cy="62" rx="8.5" ry="5.8" transform="rotate(-18 72 62)"/>
+  <path d="M80 62V35" fill="none" stroke-width="3"/>
+  <ellipse cx="97" cy="51" rx="8.5" ry="5.8" transform="rotate(-18 97 51)"/>
+  <path d="M105 51V24" fill="none" stroke-width="3"/>
+  <path d="M80 35L105 24" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="122" cy="41" rx="8.5" ry="5.8" transform="rotate(-18 122 41)"/>
+  <path d="M130 41V14" fill="none" stroke-width="3"/>
  </g>
 </g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
