@@ -47,7 +47,7 @@ Entre los componentes de terceros utilizados se encuentran:
 - **stb-vorbis 0.0.8**, bajo licencia MIT.
 - **OpenSheetMusicDisplay 3.0.0**, utilizado para la visualización de partituras MusicXML y distribuido bajo licencia BSD-3-Clause.
 
-Los avisos y referencias de licencias de terceros se encuentran en `THIRD-PARTY-LICENSES.txt`, en `LICENSE-MUSESCORE-GENERAL.txt` y en los directorios de los componentes correspondientes. Las licencias de terceros se aplican exclusivamente a sus respectivos componentes y no conceden derechos sobre la obra original Metalófono LDM.
+Los avisos y copias de licencias de terceros se encuentran en `THIRD-PARTY-LICENSES.txt`, `LICENSE-MUSESCORE-GENERAL.txt`, `LICENSE-OPENSHEETMUSICDISPLAY.txt` y en los directorios de los componentes correspondientes. Las licencias de terceros se aplican exclusivamente a sus respectivos componentes y no conceden derechos sobre la obra original Metalófono LDM.
 
 ## 5. Autoría y propiedad intelectual
 
