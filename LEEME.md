@@ -80,5 +80,17 @@ Esta licencia se refiere a los elementos originales de Metalófono LDM. Los comp
 **Año:** 2026  
 **Departamento de Derechos Intelectuales (DDI):** número de inscripción pendiente de asignación.
 
+
+## 8. Antecedentes para la inscripción de la obra
+
+Este documento identifica la aplicación, describe sus funciones y deja constancia de la autoría y de los componentes de terceros utilizados. Para la inscripción de programas computacionales, el Departamento de Derechos Intelectuales (DDI) informa que se debe acompañar copia del código fuente, manual de funcionamiento y copias simples de las licencias de uso del software de terceros utilizado. El DDI también indica que los programas computacionales deben clasificarse dentro del género Literatura en el formulario de inscripción.
+
+La versión que se presente a inscripción debe ser la versión definitiva que se desea depositar. Según la información oficial del DDI, una vez efectuado el depósito no es posible reemplazar la obra por una versión posterior; la rectificación se reserva para corregir errores de la inscripción.
+
+Referencias oficiales:
+- https://www.propiedadintelectual.gob.cl/node/1234
+- https://www.propiedadintelectual.gob.cl/servicios/1-inscribe-obras
+- https://www.propiedadintelectual.gob.cl/node/1084
+
 ---
 Documento de identificación, funcionamiento y condiciones de uso de la aplicación Metalófono LDM.
