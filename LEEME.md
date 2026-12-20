@@ -91,7 +91,7 @@ Los aportes son completamente voluntarios. No constituyen un requisito para acce
 **Departamento de Derechos Intelectuales (DDI):** número de inscripción pendiente de asignación.
 
 
-## 8. Antecedentes para la inscripción de la obra
+## 9. Antecedentes para la inscripción de la obra
 
 Este documento identifica la aplicación, describe sus funciones y deja constancia de la autoría y de los componentes de terceros utilizados. Para la inscripción de programas computacionales, el Departamento de Derechos Intelectuales (DDI) informa que se debe acompañar copia del código fuente, manual de funcionamiento y copias simples de las licencias de uso del software de terceros utilizado. El DDI también indica que los programas computacionales deben clasificarse dentro del género Literatura en el formulario de inscripción.
 
