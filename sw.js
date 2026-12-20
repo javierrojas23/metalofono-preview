@@ -1,8 +1,13 @@
-const CACHE = 'metalofono-preview-v103-manual-natural-scale';
+const CACHE = 'metalofono-preview-v104-about-license-registration';
 // Experimental branch: isolated validation of scheduled MIDI audio.
 const FILES = [
   './',
   './index.html',
+  './LEEME.md',
+  './LICENSE',
+  './README.md',
+  './THIRD-PARTY-LICENSES.txt',
+  './LICENSE-MUSESCORE-GENERAL.txt',
   './manual-pagina-1.svg',
   './manual-pagina-2-aprobada.svg',
   './manual-pagina-3.svg',
