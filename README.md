@@ -1,5 +1,13 @@
-# Metalófono LDM — Previsualización experimental
+# Metalófono LDM
 
-Este repositorio aloja una versión de prueba independiente. No corresponde a la versión estable publicada en javierrojas.cl.
+Aplicación web progresiva de instrumento musical virtual y recurso educativo digital.
 
-La versión estable V13 permanece en el repositorio original.
+La documentación completa sobre la obra, sus funciones, tecnologías, autoría y condiciones de uso se encuentra en **[LEEME.md](./LEEME.md)**.
+
+- [Licencia de uso](./LICENSE)
+- [Licencias de componentes de terceros](./THIRD-PARTY-LICENSES.txt)
+- [Licencia MuseScore General SF3](./LICENSE-MUSESCORE-GENERAL.txt)
+
+**Sitio oficial:** https://javierrojas.cl/metalofono/
+
+© 2026 Javier Andrés Rojas Rojas. Todos los derechos reservados.
