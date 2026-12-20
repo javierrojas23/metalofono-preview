@@ -8,6 +8,7 @@ const FILES = [
   './README.md',
   './THIRD-PARTY-LICENSES.txt',
   './LICENSE-MUSESCORE-GENERAL.txt',
+  './LICENSE-OPENSHEETMUSICDISPLAY.txt',
   './manual-pagina-1.svg',
   './manual-pagina-2-aprobada.svg',
   './manual-pagina-3.svg',
