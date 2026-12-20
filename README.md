@@ -1,5 +1,7 @@
 # Metalófono LDM
 
+> Rama experimental: validación de dos motores SpessaSynth independientes. Esta variante no reemplaza la versión oficial.
+
 Aplicación web progresiva de instrumento musical virtual y recurso educativo digital.
 
 La documentación completa sobre la obra, sus funciones, tecnologías, autoría y condiciones de uso se encuentra en **[LEEME.md](./LEEME.md)**.
