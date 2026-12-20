@@ -2,7 +2,7 @@ name: Deploy Metalofono Preview # updated manual pages 1 and 2
 
 on:
   push:
-    branches: [main, audio-doble-sintetizador-experimental]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
