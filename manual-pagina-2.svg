@@ -39,14 +39,15 @@
  <g stroke="#29495c" stroke-width="1.6">
   <path d="M12 27H133 M12 37H133 M12 47H133 M12 57H133 M12 67H133"/>
  </g>
- <!-- Clave de sol trazada como curva vectorial -->
- <path d="M39 77 C29 79 24 72 28 64 C31 58 40 55 43 48 C47 39 41 27 35 22 C30 18 26 22 28 29 C30 36 38 41 41 48 C46 60 43 72 37 79 C32 85 23 82 22 75 C21 69 26 65 31 66 C36 67 38 72 36 76" fill="none" stroke="#183748" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341 1252.5Q362 1288 385.5 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 907.5Q496 837 459.5 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 467.5Q604 433 632.5 377Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164.5Q544 -182 545 -195Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376Q414 -398 363 -398Q311 -398 271 -378.5Q231 -359 208 -324.5Q185 -290 185 -245Q185 -197 211.5 -165Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -159.5Q503 -131 493 -91Q483 -51 477.5 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192.5 675Q253 741 314 801ZM341 826Q364 838 390 870.5Q416 903 440 945Q464 987 479 1029.5Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398.5 1162Q376 1140 358.5 1103.5Q341 1067 331 1022Q321 977 321 930Q321 898 327.5 872Q334 846 341 826ZM398 379Q371 373 347 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370Q271 410 302.5 442Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154 156Q188 100 247 65.5Q306 31 380 31Q400 31 420.5 35Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571 305.5Q549 341 512 362Q475 383 429 383Z" transform="translate(15 75) scale(.045 -.045)" fill="#183748"/>
  <g fill="#183748" stroke="#183748" stroke-width="1.5">
-  <ellipse cx="86" cy="57" rx="7.5" ry="5.3" transform="rotate(-18 86 57)"/>
-  <ellipse cx="113" cy="47" rx="7.5" ry="5.3" transform="rotate(-18 113 47)"/>
-  <path d="M93 55 V25 M120 45 V15" fill="none"/>
-  <path d="M93 25 L120 15 L120 22 L93 32 Z" stroke="none"/>
- </g></g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
+  <ellipse cx="97" cy="57" rx="7.5" ry="5.3" transform="rotate(-18 97 57)"/>
+  <path d="M104 57V28"/>
+  <ellipse cx="121" cy="47" rx="7.5" ry="5.3" transform="rotate(-18 121 47)"/>
+  <path d="M128 47V18"/>
+  <path d="M104 28 L128 18 L128 23 L104 33 Z" fill="#183748" stroke="none"/>
+ </g>
+</g><rect class="panel" x="810" y="555" width="712" height="315" rx="22" filter="url(#shadow)"/>
 <text class="head" x="855" y="610">Sugerencias de uso en el aula</text>
 <g><rect x="842" y="630" width="648" height="64" rx="16" fill="#dce9ee"/><circle cx="880" cy="662" r="23" fill="#f4d98c"/><circle cx="872" cy="655" r="5.5" fill="#183748"/><circle cx="888" cy="655" r="5.5" fill="#183748"/><path d="M862 675q1-12 10-12t10 12M878 675q1-12 10-12t10 12" fill="none" stroke="#183748" stroke-width="3.5" stroke-linecap="round"/><text x="920" y="655" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183748">Interpretación guiada:</text><text x="920" y="679" font-family="Arial,sans-serif" font-size="17" fill="#183748">sigue la melodía observando la iluminación de las láminas.</text><rect x="842" y="704" width="648" height="64" rx="16" fill="#dce9ee"/><circle cx="880" cy="736" r="23" fill="#f4d98c"/><path d="M875 720v27q-11-5-13 4t13 5v-23l18-5v18q-11-5-13 4t13 5v-37z" fill="#183748"/><text x="920" y="729" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183748">Trabajo por secciones:</text><text x="920" y="753" font-family="Arial,sans-serif" font-size="17" fill="#183748">selecciona un canal para estudiar una línea melódica.</text><rect x="842" y="778" width="648" height="64" rx="16" fill="#dce9ee"/><circle cx="880" cy="810" r="23" fill="#f4d98c"/><path d="M880 791l18 10-18 10-18-10zM862 808l18 10 18-10M862 816l18 10 18-10" fill="none" stroke="#183748" stroke-width="4" stroke-linejoin="round"/><text x="920" y="803" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183748">Creación y arreglos:</text><text x="920" y="827" font-family="Arial,sans-serif" font-size="17" fill="#183748">adapta el repertorio al nivel de tus estudiantes.</text></g>
 <rect class="panel" x="810" y="890" width="712" height="155" rx="22" filter="url(#shadow)"/>
@@ -57,11 +58,12 @@
  <g stroke="#29495c" stroke-width="1.6">
   <path d="M12 27H128 M12 37H128 M12 47H128 M12 57H128 M12 67H128"/>
  </g>
- <!-- Clave de sol trazada como curva vectorial -->
- <path d="M39 77 C29 79 24 72 28 64 C31 58 40 55 43 48 C47 39 41 27 35 22 C30 18 26 22 28 29 C30 36 38 41 41 48 C46 60 43 72 37 79 C32 85 23 82 22 75 C21 69 26 65 31 66 C36 67 38 72 36 76" fill="none" stroke="#183748" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341 1252.5Q362 1288 385.5 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 907.5Q496 837 459.5 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 467.5Q604 433 632.5 377Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164.5Q544 -182 545 -195Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376Q414 -398 363 -398Q311 -398 271 -378.5Q231 -359 208 -324.5Q185 -290 185 -245Q185 -197 211.5 -165Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -159.5Q503 -131 493 -91Q483 -51 477.5 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192.5 675Q253 741 314 801ZM341 826Q364 838 390 870.5Q416 903 440 945Q464 987 479 1029.5Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398.5 1162Q376 1140 358.5 1103.5Q341 1067 331 1022Q321 977 321 930Q321 898 327.5 872Q334 846 341 826ZM398 379Q371 373 347 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370Q271 410 302.5 442Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154 156Q188 100 247 65.5Q306 31 380 31Q400 31 420.5 35Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571 305.5Q549 341 512 362Q475 383 429 383Z" transform="translate(15 75) scale(.045 -.045)" fill="#183748"/>
  <g fill="#183748" stroke="#183748" stroke-width="1.5">
-  <ellipse cx="83" cy="57" rx="7.5" ry="5.3" transform="rotate(-18 83 57)"/>
-  <ellipse cx="109" cy="47" rx="7.5" ry="5.3" transform="rotate(-18 109 47)"/>
-  <path d="M90 55 V25 M116 45 V15" fill="none"/>
-  <path d="M90 25 L116 15 L116 22 L90 32 Z" stroke="none"/>
- </g></g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
+  <ellipse cx="92" cy="57" rx="7.5" ry="5.3" transform="rotate(-18 92 57)"/>
+  <path d="M99 57V28"/>
+  <ellipse cx="116" cy="47" rx="7.5" ry="5.3" transform="rotate(-18 116 47)"/>
+  <path d="M123 47V18"/>
+  <path d="M99 28 L123 18 L123 23 L99 33 Z" fill="#183748" stroke="none"/>
+ </g>
+</g><text x="800" y="1145" text-anchor="middle" fill="#9fb5c0" font-family="Arial,sans-serif" font-size="18">Metalófono LDM · Guía de uso</text></svg>
