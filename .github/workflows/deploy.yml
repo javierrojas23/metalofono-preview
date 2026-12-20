@@ -2,7 +2,7 @@ name: Deploy Metalofono Preview # updated manual pages 1 and 2
 
 on:
   push:
-    branches: [main]
+    branches: [main, audio-doble-sintetizador-experimental]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js midi-soundfont.js score-viewer.js manual-pagina-1.svg manual-pagina-2-aprobada.svg manual-pagina-3-aprobada.svg manual-pagina-3.svg manual-pagina-3-v80.svg manual-pagina-3-v82.svg manual-pagina-3-v84.svg _site/
+          cp index.html manifest.webmanifest sw.js midi-soundfont.js midi-soundfont-dual.js score-viewer.js manual-pagina-1.svg manual-pagina-2-aprobada.svg manual-pagina-3-aprobada.svg manual-pagina-3.svg manual-pagina-3-v80.svg manual-pagina-3-v82.svg manual-pagina-3-v84.svg _site/
           test -s _site/manual-pagina-3.svg
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('_site/manual-pagina-3.svg'); print('SVG página 3: XML válido')"
           cp -R icons vendor _site/
