@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Metalófono LDM — Experimental",
-  "short_name": "Metalófono Exp.",
-  "description": "Versión experimental del Metalófono LDM para pruebas de carga SoundFont y desarrollo MusicXML.",
+  "name": "Metalófono LDM",
+  "short_name": "Metalófono",
+  "description": "Instrumento musical virtual de 25 láminas cromáticas con reproducción MIDI, visor de partituras MusicXML y modo Tocar libremente.",
   "lang": "es-CL",
   "start_url": "./",
   "scope": "./",
