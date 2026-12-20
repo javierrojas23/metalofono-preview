@@ -73,7 +73,17 @@ No se autoriza, sin consentimiento previo y por escrito del autor:
 
 Esta licencia se refiere a los elementos originales de Metalófono LDM. Los componentes de terceros mantienen sus licencias respectivas, detalladas en los avisos correspondientes.
 
-## 7. Identificación registral
+## 7. Gratuidad y aportes voluntarios
+
+Metalófono LDM es una aplicación gratuita. Todas sus funciones pueden utilizarse sin pagar, sin suscripción y sin que sea necesario realizar aportes.
+
+Si el recurso resulta útil y el usuario desea apoyar voluntariamente su desarrollo, mantenimiento y continuidad, puede realizar un aporte a través de **Ko-fi**:
+
+https://ko-fi.com/javierrojas23
+
+Los aportes son completamente voluntarios. No constituyen un requisito para acceder a la aplicación, no habilitan funciones adicionales ni otorgan derechos especiales sobre la obra. La decisión de aportar o no hacerlo no modifica las condiciones de uso gratuito.
+
+## 8. Identificación registral
 
 **Obra:** Metalófono LDM  
 **Autor/titular:** Javier Andrés Rojas Rojas  
