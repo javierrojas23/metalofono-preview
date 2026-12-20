@@ -296,6 +296,16 @@ body.solo-play-active #soloPlayView{display:flex!important}
  .solo-play-view{padding-bottom:max(62px,calc(env(safe-area-inset-bottom) + 62px))}
 }
 </style>
+<style id="about-dialog-styles">
+#aboutDialog{width:min(94vw,760px);max-height:88dvh;overflow:hidden}
+#aboutDialog .about-copy{padding:4px 20px 20px;max-height:calc(88dvh - 76px);overflow:auto;color:#34434b;font-size:14px;line-height:1.55}
+#aboutDialog .about-copy h3{margin:18px 0 6px;color:#203b4d;font-size:15px}
+#aboutDialog .about-copy p{margin:10px 0}
+#aboutDialog .about-copy ul{padding-left:22px;margin:8px 0}
+#aboutDialog .about-copy li{margin:5px 0}
+#aboutDialog .about-links{padding-top:10px;border-top:1px solid #dce3e7}
+#aboutDialog .about-links a{color:#17628a;font-weight:650}
+</style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
     <div class="orientation-icon" aria-hidden="true">↻</div>
@@ -335,7 +345,7 @@ body.solo-play-active #soloPlayView{display:flex!important}
 </div>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
-<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button><button class="action" id="soloModeButton" type="button">♫ Tocar libremente</button></section>
+<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button><button class="action" id="aboutButton" type="button">ⓘ Acerca de…</button><button class="action" id="soloModeButton" type="button">♫ Tocar libremente</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
   <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,*/*" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
@@ -365,6 +375,29 @@ body.solo-play-active #soloPlayView{display:flex!important}
 <div class="setting"><div><strong>Sistema de colores</strong><small>Selecciona la correspondencia cromática.</small></div><select id="palette"><option value="ldm">Boomwhackers (LDM)</option><option value="musicacolores">Música en Colores (Estela Cabezas)</option><option value="chroma">Boomwhackers (Chroma-Notes)</option><option value="mono">Monocromático</option></select></div>
 <div class="setting"><div><strong>Vista de teclado</strong><small>Mostrar las teclas QWERTY sobre las láminas (computador).</small></div><span id="keyboardSettingState">Táctil</span></div>
 <div class="modal-note">Los colores de Boomwhackers (LDM) reproducen la codificación de los metalófonos del Liceo de Música.</div></dialog>
+<dialog id="aboutDialog" aria-label="Acerca de Metalófono LDM">
+ <div class="modal-head"><span>Acerca de Metalófono LDM</span><button class="close" id="closeAbout" aria-label="Cerrar">×</button></div>
+ <div class="about-copy">
+  <p><strong>Metalófono LDM</strong> es un instrumento musical virtual y recurso educativo digital desarrollado por <strong>Javier Andrés Rojas Rojas</strong>.</p>
+  <p>La aplicación reproduce un metalófono cromático virtual de 25 láminas, organizado en una extensión de SOL5 a SOL7. Está diseñada para apoyar la exploración sonora, la práctica musical y el trabajo pedagógico con partituras digitales.</p>
+  <h3>Funciones principales</h3>
+  <ul>
+   <li>Interpretación táctil o mediante teclado QWERTY en computadores.</li>
+   <li>Distribución compacta de las láminas para dispositivos móviles y modo independiente «Tocar libremente», con controles de ampliación y reducción.</li>
+   <li>Selección de distintos sistemas de colores para las láminas.</li>
+   <li>Carga y reproducción de archivos MIDI y MusicXML, con visualización de partituras.</li>
+   <li>Reproducción por canales MIDI, selección del canal asociado al metalófono y tratamiento del canal 10 como percusión General MIDI.</li>
+   <li>Controles de volumen, octava y tempo, además de funciones de reproducción, pausa y detención.</li>
+   <li>Instalación como aplicación web progresiva (PWA) en dispositivos compatibles.</li>
+  </ul>
+  <h3>Autoría y condiciones de uso</h3>
+  <p>© 2026 Javier Andrés Rojas Rojas. Todos los derechos reservados.</p>
+  <p>Se autoriza el acceso y uso gratuito de la aplicación exclusivamente mediante su ejecución en el sitio web oficial del autor. No se autoriza copiar, descargar, modificar, redistribuir ni alojar la aplicación o su código en sitios de terceros sin autorización previa y por escrito.</p>
+  <p>Los componentes de terceros conservan sus respectivas licencias. Sus avisos se identifican en el documento de licencias y en los directorios correspondientes.</p>
+  <p><strong>Inscripción en el Departamento de Derechos Intelectuales (DDI):</strong> número pendiente de asignación.</p>
+  <p class="about-links"><a href="./LEEME.md" target="_blank" rel="noopener">Documento LEEME</a> · <a href="./LICENSE" target="_blank" rel="noopener">Licencia de uso</a> · <a href="./THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">Licencias de terceros</a></p>
+ </div>
+</dialog>
 <script>
 // En móviles y tablets, la interfaz solo se habilita en orientación horizontal.
 const mobileDeviceQuery=window.matchMedia('(pointer: coarse) and (max-width: 1366px)');
@@ -963,6 +996,7 @@ document.getElementById('volume').addEventListener('input',e=>{volume=Number(e.t
 document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=Math.max(-2,octaveShift-1);refreshAll()});document.getElementById('octaveUp').addEventListener('click',()=>{octaveShift=Math.min(2,octaveShift+1);refreshAll()});
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
+const aboutDialog=document.getElementById('aboutDialog');document.getElementById('aboutButton').addEventListener('click',()=>aboutDialog.showModal());document.getElementById('closeAbout').addEventListener('click',()=>aboutDialog.close());aboutDialog.addEventListener('click',e=>{if(e.target===aboutDialog)aboutDialog.close()});
 const manualDialog=document.getElementById('manualDialog'),manualPageImage=document.getElementById('manualPageImage'),manualPageCount=document.getElementById('manualPageCount'),manualPrev=document.getElementById('manualPrev'),manualNext=document.getElementById('manualNext');let manualPage=1;const manualPages=['','./manual-pagina-1.svg','./manual-pagina-2-aprobada.svg','./manual-pagina-3.svg'];function showManualPage(page){manualPage=Math.max(1,Math.min(3,page));manualPageImage.src=manualPages[manualPage];manualPageImage.alt='Manual de instrucciones del Metalófono LDM, página '+manualPage+' de 3.';manualPageCount.textContent='Página '+manualPage+' de 3';manualPrev.disabled=manualPage===1;manualNext.disabled=manualPage===3;manualNext.textContent=manualPage===3?'Última página':'Siguiente →';}document.getElementById('manualButton').addEventListener('click',()=>{showManualPage(1);manualDialog.showModal();});manualPrev.addEventListener('click',()=>showManualPage(manualPage-1));manualNext.addEventListener('click',()=>showManualPage(manualPage+1));document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});manualDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showManualPage(manualPage-1);if(e.key==='ArrowRight')showManualPage(manualPage+1);});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script>
