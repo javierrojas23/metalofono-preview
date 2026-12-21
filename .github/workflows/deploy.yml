@@ -1,4 +1,4 @@
-name: Deploy Metalofono Preview # updated manual pages 1 and 2
+name: Deploy Metalofono Preview and dual-synth experiment
 
 on:
   push:
@@ -21,8 +21,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout preview repository
         uses: actions/checkout@v4
+
+      - name: Checkout experimental source
+        uses: actions/checkout@v4
+        with:
+          repository: javierrojas23/javierrojas.cl
+          ref: metalofono-doble-sintetizador-experimental
+          path: source
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Install source dependencies
+        working-directory: source
+        run: npm install
+
+      - name: Build experimental source
+        working-directory: source
+        run: npm run build
 
       - name: Prepare static site
         run: |
@@ -32,6 +54,26 @@ jobs:
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('_site/manual-pagina-3.svg'); print('SVG página 3: XML válido')"
           cp -R icons vendor _site/
           cp README-METALOFONO.md THIRD-PARTY-LICENSES.txt LICENSE-MUSESCORE-GENERAL.txt _site/
+
+      - name: Add isolated dual-synth experiment
+        run: |
+          mkdir -p _site/doble-sintetizador
+          cp -R source/dist/metalofono/. _site/doble-sintetizador/
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('_site/doble-sintetizador/manifest.webmanifest')
+          manifest = json.loads(path.read_text(encoding='utf-8'))
+          base = '/metalofono-preview/doble-sintetizador/'
+          manifest['id'] = base
+          manifest['start_url'] = base
+          manifest['scope'] = base
+          path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          print('Manifest experimental configurado para GitHub Pages.')
+          PY
+          test -s _site/doble-sintetizador/midi-soundfont-dual.js
+          grep -q 'midi-soundfont-dual.js?v=1' _site/doble-sintetizador/index.html
+          test -s _site/doble-sintetizador/vendor/spessasynth_lib/dist/spessasynth_processor.min.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -55,4 +97,3 @@ jobs:
           curl --fail --silent --show-error "${{ steps.deployment.outputs.page_url }}manual-pagina-3.svg" -o /tmp/manual-pagina-3.svg
           test -s /tmp/manual-pagina-3.svg
           python3 -c "import xml.etree.ElementTree as ET; ET.parse('/tmp/manual-pagina-3.svg'); print('Página 3 publicada y XML válido')"
-
