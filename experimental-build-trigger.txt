@@ -1,0 +1,2 @@
+Deploy source commit: bef61fc596361ac806e0aa7d30f2ce52e1787c27
+Purpose: publish updated low-latency manual note path in the isolated dual-synth experiment.
